@@ -1,0 +1,252 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'boldambrose@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+        'companyName', 'shortName', 'welcomeGreeting', 'heroHeadline', 'heroSubheadline',
+        'heroPhoto', 'mainLogo', 'tagline', 'vision', 'mission',
+        'footprintTitle', 'footprintSummary', 'centralRegionTitle', 'centralRegionSummary',
+        'greaterAccraTitle', 'greaterAccraSummary', 'registrationNo', 'tin',
+        'companyType', 'incorporatedDate', 'registeredIn', 'isicCode',
+        'registeredAddress', 'digitalAddress', 'postalAddress', 'email',
+        'primaryPhoneDisplay', 'primaryPhoneRaw', 'secondaryPhoneDisplay', 'secondaryPhoneRaw',
+        'founderName', 'founderRole', 'founderBio',
+        'secretaryName', 'secretaryRole', 'secretaryBio',
+        'estateAcreageLabel', 'estateAcreageDesc',
+        'strategicPriorities', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'companyName', 'shortName', 'welcomeGreeting', 'heroHeadline', 'heroSubheadline',
+        'heroPhoto', 'mainLogo', 'tagline', 'vision', 'mission',
+        'footprintTitle', 'footprintSummary', 'centralRegionTitle', 'centralRegionSummary',
+        'greaterAccraTitle', 'greaterAccraSummary', 'registrationNo', 'tin',
+        'companyType', 'incorporatedDate', 'registeredIn', 'isicCode',
+        'registeredAddress', 'digitalAddress', 'postalAddress', 'email',
+        'primaryPhoneDisplay', 'primaryPhoneRaw', 'secondaryPhoneDisplay', 'secondaryPhoneRaw',
+        'founderName', 'founderRole', 'founderBio',
+        'secretaryName', 'secretaryRole', 'secretaryBio',
+        'estateAcreageLabel', 'estateAcreageDesc',
+        'strategicPriorities', 'updatedBy', 'updatedAt'
+      ]) &&
+      isValidStr(data.companyName, 2, 120) &&
+      isValidStr(data.shortName, 2, 80) &&
+      isValidStr(data.welcomeGreeting, 2, 140) &&
+      isValidStr(data.heroHeadline, 5, 220) &&
+      isValidStr(data.heroSubheadline, 5, 500) &&
+      isValidStr(data.heroPhoto, 1, 600) &&
+      isValidStr(data.mainLogo, 1, 600) &&
+      isValidStr(data.tagline, 2, 200) &&
+      isValidStr(data.vision, 5, 600) &&
+      isValidStr(data.mission, 5, 600) &&
+      isValidStr(data.footprintTitle, 5, 200) &&
+      isValidStr(data.footprintSummary, 5, 600) &&
+      isValidStr(data.centralRegionTitle, 2, 120) &&
+      isValidStr(data.centralRegionSummary, 5, 400) &&
+      isValidStr(data.greaterAccraTitle, 2, 120) &&
+      isValidStr(data.greaterAccraSummary, 5, 400) &&
+      isValidStr(data.registrationNo, 2, 60) &&
+      isValidStr(data.tin, 2, 60) &&
+      isValidStr(data.companyType, 2, 80) &&
+      isValidStr(data.incorporatedDate, 2, 60) &&
+      isValidStr(data.registeredIn, 2, 80) &&
+      isValidStr(data.isicCode, 2, 180) &&
+      isValidStr(data.registeredAddress, 2, 250) &&
+      isValidStr(data.digitalAddress, 2, 40) &&
+      isValidStr(data.postalAddress, 2, 120) &&
+      isValidStr(data.email, 3, 120) &&
+      isValidStr(data.primaryPhoneDisplay, 5, 40) &&
+      isValidStr(data.primaryPhoneRaw, 5, 30) &&
+      isValidStr(data.secondaryPhoneDisplay, 5, 40) &&
+      isValidStr(data.secondaryPhoneRaw, 5, 30) &&
+      isValidStr(data.founderName, 2, 120) &&
+      isValidStr(data.founderRole, 2, 120) &&
+      isValidStr(data.founderBio, 5, 500) &&
+      isValidStr(data.secretaryName, 2, 120) &&
+      isValidStr(data.secretaryRole, 2, 120) &&
+      isValidStr(data.secretaryBio, 5, 500) &&
+      isValidStr(data.estateAcreageLabel, 2, 40) &&
+      isValidStr(data.estateAcreageDesc, 2, 120) &&
+      data.strategicPriorities is list &&
+      data.strategicPriorities.size() >= 1 &&
+      data.strategicPriorities.size() <= 10 &&
+      data.strategicPriorities[0] is string &&
+      data.updatedBy == request.auth.uid &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidDivision(data) {
+      return data.keys().hasAll([
+        'order', 'index', 'name', 'shortName', 'sector', 'location', 'region',
+        'tagline', 'logo', 'photo', 'photoAlt', 'summary',
+        'keyMetricLabel', 'keyMetricValue', 'capabilities', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'order', 'index', 'name', 'shortName', 'sector', 'location', 'region',
+        'tagline', 'logo', 'photo', 'photoAlt', 'summary',
+        'keyMetricLabel', 'keyMetricValue', 'capabilities', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.order is number &&
+      data.order >= 0 &&
+      data.order <= 100 &&
+      isValidStr(data.index, 1, 10) &&
+      isValidStr(data.name, 2, 120) &&
+      isValidStr(data.shortName, 2, 60) &&
+      isValidStr(data.sector, 2, 120) &&
+      isValidStr(data.location, 2, 120) &&
+      isValidStr(data.region, 2, 120) &&
+      isValidStr(data.tagline, 2, 180) &&
+      isValidStr(data.logo, 1, 600) &&
+      isValidStr(data.photo, 1, 600) &&
+      isValidStr(data.photoAlt, 2, 240) &&
+      isValidStr(data.summary, 5, 700) &&
+      isValidStr(data.keyMetricLabel, 2, 80) &&
+      isValidStr(data.keyMetricValue, 2, 120) &&
+      data.capabilities is list &&
+      data.capabilities.size() >= 1 &&
+      data.capabilities.size() <= 12 &&
+      data.capabilities[0] is string &&
+      data.updatedBy == request.auth.uid &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidInquiryCreate(data) {
+      return data.keys().hasAll([
+        'name', 'organization', 'contact', 'division', 'message', 'status', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'name', 'organization', 'contact', 'division', 'message', 'status', 'createdAt'
+      ]) &&
+      isValidStr(data.name, 2, 120) &&
+      data.organization is string &&
+      data.organization.size() <= 140 &&
+      isValidStr(data.contact, 5, 140) &&
+      isValidStr(data.division, 2, 120) &&
+      isValidStr(data.message, 10, 2000) &&
+      data.status == 'new' &&
+      data.createdAt == request.time;
+    }
+
+    function isValidInquiryUpdate(data) {
+      return data.keys().hasAll([
+        'name', 'organization', 'contact', 'division', 'message', 'status', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'name', 'organization', 'contact', 'division', 'message', 'status', 'createdAt'
+      ]) &&
+      data.name == existing().name &&
+      data.organization == existing().organization &&
+      data.contact == existing().contact &&
+      data.division == existing().division &&
+      data.message == existing().message &&
+      data.createdAt == existing().createdAt &&
+      data.status in ['new', 'reviewed', 'archived'];
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+      data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+      isValidStr(data.email, 3, 120) &&
+      data.role == 'admin' &&
+      data.createdAt == request.time;
+    }
+
+    // --- Collection Rules ---
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'corporate';
+      allow create: if isVerifiedUser() && isValidId(settingId) && settingId == 'corporate' &&
+        isValidSiteSettings(incoming()) && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(settingId) && settingId == 'corporate' &&
+        isValidSiteSettings(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'shortName', 'welcomeGreeting', 'heroHeadline', 'heroSubheadline',
+          'heroPhoto', 'mainLogo', 'tagline', 'vision', 'mission',
+          'footprintTitle', 'footprintSummary', 'centralRegionTitle', 'centralRegionSummary',
+          'greaterAccraTitle', 'greaterAccraSummary', 'registrationNo', 'tin',
+          'companyType', 'incorporatedDate', 'registeredIn', 'isicCode',
+          'registeredAddress', 'digitalAddress', 'postalAddress', 'email',
+          'primaryPhoneDisplay', 'primaryPhoneRaw', 'secondaryPhoneDisplay', 'secondaryPhoneRaw',
+          'founderName', 'founderRole', 'founderBio',
+          'secretaryName', 'secretaryRole', 'secretaryBio',
+          'estateAcreageLabel', 'estateAcreageDesc',
+          'strategicPriorities', 'updatedBy', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if false;
+    }
+
+    match /divisions/{divisionId} {
+      allow get: if isValidId(divisionId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(divisionId) && isValidDivision(incoming()) && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(divisionId) && isValidDivision(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order', 'index', 'name', 'shortName', 'sector', 'location', 'region',
+          'tagline', 'logo', 'photo', 'photoAlt', 'summary',
+          'keyMetricLabel', 'keyMetricValue', 'capabilities', 'updatedBy', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(divisionId) && isAdmin();
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isVerifiedUser() && isValidId(inquiryId) && isAdmin();
+      allow list: if isVerifiedUser() && isAdmin();
+      allow create: if isValidId(inquiryId) && isValidInquiryCreate(incoming());
+      allow update: if isVerifiedUser() && isValidId(inquiryId) && isValidInquiryUpdate(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(inquiryId) && isAdmin();
+    }
+
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isVerifiedUser() && isAdmin();
+      allow create: if isVerifiedUser() && isValidId(userId) && isValidAdminUser(incoming()) && isAdmin();
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(userId) && isAdmin();
+    }
+  }
+}

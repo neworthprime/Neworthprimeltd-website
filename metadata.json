@@ -1,0 +1,6 @@
+{
+  "name": "Neworth Prime Limited",
+  "description": "Diversified Ghanaian enterprise spanning Cake Farms (Agona Asafo Odumase), Eulogia Transport & Logistics, Doxa Prime Stores, and Doxa Essentials across Greater Accra and Central Region.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

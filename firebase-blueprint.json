@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable corporate identity, hero banner, leadership, regional footprint, and contact details for Neworth Prime Limited.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "shortName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "welcomeGreeting": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "heroHeadline": { "type": "string", "minLength": 5, "maxLength": 220 },
+        "heroSubheadline": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "heroPhoto": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "mainLogo": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "vision": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "mission": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "footprintTitle": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "footprintSummary": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "centralRegionTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "centralRegionSummary": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "greaterAccraTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "greaterAccraSummary": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "registrationNo": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "tin": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "companyType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "incorporatedDate": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "registeredIn": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "isicCode": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "registeredAddress": { "type": "string", "minLength": 2, "maxLength": 250 },
+        "digitalAddress": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "postalAddress": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "primaryPhoneDisplay": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "primaryPhoneRaw": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "secondaryPhoneDisplay": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "secondaryPhoneRaw": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "founderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "founderRole": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "founderBio": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "secretaryName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "secretaryRole": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "secretaryBio": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "estateAcreageLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "estateAcreageDesc": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "strategicPriorities": { "type": "array" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyName",
+        "shortName",
+        "welcomeGreeting",
+        "heroHeadline",
+        "heroSubheadline",
+        "heroPhoto",
+        "mainLogo",
+        "tagline",
+        "vision",
+        "mission",
+        "footprintTitle",
+        "footprintSummary",
+        "centralRegionTitle",
+        "centralRegionSummary",
+        "greaterAccraTitle",
+        "greaterAccraSummary",
+        "registrationNo",
+        "tin",
+        "companyType",
+        "incorporatedDate",
+        "registeredIn",
+        "isicCode",
+        "registeredAddress",
+        "digitalAddress",
+        "postalAddress",
+        "email",
+        "primaryPhoneDisplay",
+        "primaryPhoneRaw",
+        "secondaryPhoneDisplay",
+        "secondaryPhoneRaw",
+        "founderName",
+        "founderRole",
+        "founderBio",
+        "secretaryName",
+        "secretaryRole",
+        "secretaryBio",
+        "estateAcreageLabel",
+        "estateAcreageDesc",
+        "strategicPriorities",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "Division": {
+      "title": "Division",
+      "description": "Editable operating division record for Neworth Prime Limited.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "index": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "shortName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "sector": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "region": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "logo": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "photo": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "photoAlt": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 700 },
+        "keyMetricLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "keyMetricValue": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "capabilities": { "type": "array" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "order",
+        "index",
+        "name",
+        "shortName",
+        "sector",
+        "location",
+        "region",
+        "tagline",
+        "logo",
+        "photo",
+        "photoAlt",
+        "summary",
+        "keyMetricLabel",
+        "keyMetricValue",
+        "capabilities",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Business enquiry submitted through the website contact form, accessible only to verified admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "organization": { "type": "string", "maxLength": 140 },
+        "contact": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "division": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "organization",
+        "contact",
+        "division",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized site editor record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable corporate profile settings; writable only by verified administrators."
+    },
+    "/divisions/{divisionId}": {
+      "schema": { "$ref": "#/entities/Division" },
+      "description": "Publicly readable operating divisions; writable only by verified administrators."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Customer business enquiries; creatable by site visitors, readable and manageable only by verified administrators."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator access registry."
+    }
+  }
+}

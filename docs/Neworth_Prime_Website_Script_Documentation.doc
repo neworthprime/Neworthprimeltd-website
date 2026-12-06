@@ -1,0 +1,967 @@
+﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8" />
+  <title>Neworth Prime Limited — Website Script Documentation</title>
+  <style>
+    body { font-family: Calibri, Arial, sans-serif; color: #141824; line-height: 1.5; margin: 36px; }
+    h1 { font-family: Georgia, serif; color: #080D1B; font-size: 24pt; margin-bottom: 4pt; border-bottom: 2px solid #B58938; padding-bottom: 6pt; }
+    h2 { font-family: Georgia, serif; color: #080D1B; font-size: 16pt; margin-top: 20pt; margin-bottom: 6pt; }
+    h3 { color: #1B4332; font-size: 12pt; margin-top: 12pt; margin-bottom: 4pt; }
+    p, li { font-size: 10.5pt; }
+    table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 9.5pt; }
+    th { background: #080D1B; color: #ffffff; text-align: left; padding: 8px; border: 1px solid #080D1B; }
+    td { border: 1px solid #d6d3d1; padding: 8px; }
+    .meta { color: #57534e; font-size: 9.5pt; margin-bottom: 16pt; }
+    pre { background: #f4f4f5; border: 1px solid #d4d4d8; padding: 12px; font-family: Consolas, "Courier New", monospace; font-size: 8pt; white-space: pre-wrap; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <h1>Neworth Prime Limited — Website Script &amp; Site Builder Documentation</h1>
+  <p class="meta">
+    Generated: 6 December 2026 &nbsp;|&nbsp;
+    Registration No.: CS070500426 &nbsp;|&nbsp;
+    Format: Site Builder Embed Snippet
+  </p>
+
+  <h2>1. Corporate Profile &amp; Active Divisions</h2>
+  <p>This document records the complete, self-contained HTML, CSS, and JavaScript code required to reproduce the <strong>Neworth Prime Limited</strong> website inside external site builders or static web hosting.</p>
+  <ul>
+    <li><strong>Registered Office:</strong> House No. 35, Adjatekpor Street, Dansoman Estate, Accra, Ghana (Digital GPS: GA-480-9368)</li>
+    <li><strong>Postal Address:</strong> P.O. Box MP 297, Mamprobi–Accra GA/R</li>
+    <li><strong>Phone &amp; WhatsApp:</strong> +233 24 410 0909 / +233 55 919 4142</li>
+    <li><strong>Email:</strong> neworthprime@outlook.com</li>
+    <li><strong>Leadership:</strong> Charles Ambrose Kwadjo Entsuah (Founder &amp; Director) &amp; Tracy Harriet Naa Lamptey Lawson (Director &amp; Company Secretary)</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Division &amp; Sector</th>
+        <th>Location</th>
+        <th>Hosted Media Assets</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Corporate Crest &amp; Hero Banner</strong></td>
+        <td>Accra, Ghana</td>
+        <td style="font-size:11px;word-break:break-all;">
+          <strong>Main Logo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/IMG_20260515_214337_05740d2b.png<br/>
+          <strong>Hero Photo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/hero_accra_ghana_enterprise_1796527655819.jpg
+        </td>
+      </tr>
+      
+      <tr>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;"><strong>01. Cake Farms</strong><br/><span style="color:#57534e;font-size:11px;">Pineapple, Crop &amp; Livestock Farming</span></td>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;">Agona Asafo Odumase, Central Region, Ghana</td>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;font-size:11px;word-break:break-all;">
+          <strong>Logo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_00000000c7dc71fd9afe784b57bf1841_341e5562.png<br/>
+          <strong>Photo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/cake_farms_pineapple_agona_1796527657180.jpg
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;"><strong>02. Eulogia Transport &amp; Logistics</strong><br/><span style="color:#57534e;font-size:11px;">Transport &amp; Freight Logistics</span></td>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;">Accra &amp; Tema Corridor, Greater Accra, Ghana</td>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;font-size:11px;word-break:break-all;">
+          <strong>Logo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_000000004f3071fd872e6a850a56f26f_3addc334.png<br/>
+          <strong>Photo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/eulogia_logistics_tema_corridor_1796527657772.jpg
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;"><strong>03. Doxa Prime Stores</strong><br/><span style="color:#57534e;font-size:11px;">Importation &amp; General Goods Trading</span></td>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;">Dansoman &amp; Greater Accra, Greater Accra, Ghana</td>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;font-size:11px;word-break:break-all;">
+          <strong>Logo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/IMG-20261112-WA0000_9247ebf6.jpg<br/>
+          <strong>Photo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/doxa_prime_stores_accra_1796527656946.jpg
+        </td>
+      </tr>
+      <tr>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;"><strong>04. Doxa Essentials</strong><br/><span style="color:#57534e;font-size:11px;">Hospitality &amp; Hotel Guest Supplies</span></td>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;">Accra Hospitality Belt, Greater Accra, Ghana</td>
+        <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;font-size:11px;word-break:break-all;">
+          <strong>Logo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_00000000337471f89d9de2c1aabfa501_f2c68798.png<br/>
+          <strong>Photo:</strong> https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/doxa_essentials_hotel_amenities_1796527656986.jpg
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. How to Paste Into Popular Site Builders</h2>
+  <h3>WordPress (Block Editor / Elementor / Classic)</h3>
+  <ol>
+    <li>Create or edit a page and choose a <strong>Full-Width / Blank Canvas</strong> page template.</li>
+    <li>Add a <strong>Custom HTML</strong> block (or Elementor <strong>HTML Widget</strong>).</li>
+    <li>Copy the entire code block from <strong>Section 4</strong> below and paste it inside the HTML block.</li>
+    <li>Preview and publish. All CSS rules are prefixed with <code>.np-</code> so they will not override your WordPress theme.</li>
+  </ol>
+
+  <h3>Wix (Embed HTML / iFrame Widget)</h3>
+  <ol>
+    <li>In the Wix Editor, click <strong>Add Elements (+) &rarr; Embed Code &rarr; Embed HTML</strong>.</li>
+    <li>Switch to <strong>Standalone HTML Page</strong> mode if embedding inside an iFrame, paste the code, and stretch the widget container to full page width and height.</li>
+  </ol>
+
+  <h3>Squarespace &amp; Webflow</h3>
+  <ol>
+    <li>Add a <strong>Code Block</strong> (Squarespace) or <strong>Embed Element</strong> (Webflow) on a full-width section.</li>
+    <li>Paste the <strong>Site Builder Embed Snippet</strong> from Section 4 and save.</li>
+  </ol>
+
+  <h3>Direct cPanel / Static Web Hosting</h3>
+  <ol>
+    <li>Choose <strong>Full Standalone HTML Page</strong> mode, save the code as <code>index.html</code>, and upload it to <code>public_html/</code>.</li>
+  </ol>
+
+  <h2>3. Script Architecture &amp; Interactive Features</h2>
+  <ul>
+    <li><strong>Scoped Visual Styling (<code>.np-root</code>, <code>.np-*</code>):</strong> Encapsulates typography (<em>Cormorant Garamond</em>, <em>Plus Jakarta Sans</em>, <em>IBM Plex Mono</em>), responsive mobile/desktop grids, measured contrast scrims, and the Ghanaian Kente &amp; Adinkra SVG motifs.</li>
+    <li><strong>Hero Visual Mosaic (<code>[data-np-jump]</code>):</strong> Clicking any of the four division tiles smoothly scrolls to the Divisions section and activates that division's filter tab.</li>
+    <li><strong>Division Filter Tabs (<code>[data-np-filter]</code>):</strong> Dynamically switches between the two-column overview grid and single-division spotlight layout.</li>
+    <li><strong>Enquiry &amp; WhatsApp Routing (<code>#np-enquiry-form</code>):</strong> Validates visitor inputs client-side and builds pre-filled WhatsApp (<code>https://wa.me/233244100909</code>) and email (<code>neworthprime@outlook.com</code>) dispatch links.</li>
+  </ul>
+
+  <h2>4. Complete Copy-and-Paste Website Script</h2>
+  <p>Copy everything inside the box below verbatim:</p>
+  <pre>&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+&lt;style&gt;
+.np-root, .np-root * { box-sizing: border-box; }
+.np-root {
+  font-family: &quot;Plus Jakarta Sans&quot;, system-ui, -apple-system, sans-serif;
+  color: #141824;
+  background-color: #FAF9F6;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.np-root a { color: inherit; text-decoration: none; }
+.np-root button, .np-root input, .np-root select, .np-root textarea { font-family: inherit; }
+.np-display { font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; }
+.np-mono { font-family: &quot;IBM Plex Mono&quot;, ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+.np-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .np-container { padding: 0 16px; } }
+
+/* Header */
+.np-header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(250, 249, 246, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(214, 211, 209, 0.8);
+}
+.np-header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.np-brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; flex-shrink: 0; }
+.np-brand-mark { width: 32px; height: 32px; border-radius: 4px; background: #080D1B; padding: 2px; border: 1px solid #d6d3d1; display: flex; align-items: center; justify-content: center; }
+.np-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+.np-brand-text { font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; font-size: 22px; font-weight: 600; color: #080D1B; letter-spacing: -0.01em; }
+.np-nav { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 500; color: #44403c; }
+.np-nav a { padding: 4px 0; border-bottom: 2px solid transparent; transition: border-color 150ms, color 150ms; white-space: nowrap; }
+.np-nav a:hover { border-bottom-color: #B58938; color: #080D1B; }
+.np-btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px; font-size: 12px; font-weight: 600; color: #fff;
+  background: #080D1B; border: none; border-radius: 6px; cursor: pointer; white-space: nowrap;
+  transition: background-color 150ms;
+}
+.np-btn-primary:hover { background: #162038; }
+.np-mobile-toggle { display: none; width: 44px; height: 44px; border: none; background: transparent; color: #080D1B; cursor: pointer; font-size: 22px; }
+.np-mobile-drawer { display: none; border-top: 1px solid #e7e5e4; background: #FAF9F6; padding: 16px; }
+.np-mobile-drawer.open { display: block; }
+.np-mobile-drawer a { display: block; padding: 10px 12px; font-size: 14px; font-weight: 500; color: #292524; }
+@media (max-width: 768px) {
+  .np-nav, .np-header-cta { display: none; }
+  .np-mobile-toggle { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* Hero */
+.np-hero-wrap { padding: 28px 0 48px; }
+.np-hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: stretch; }
+@media (max-width: 1024px) { .np-hero-grid { grid-template-columns: 1fr; } }
+.np-hero-banner {
+  position: relative; min-height: 540px; border-radius: 12px; overflow: hidden;
+  border: 1px solid #e7e5e4; background: #080D1B;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+@media (max-width: 640px) { .np-hero-banner { min-height: 430px; } }
+.np-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.np-hero-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,13,27,0.95), rgba(8,13,27,0.65) 55%, rgba(8,13,27,0.35)); pointer-events: none; }
+.np-hero-top { position: relative; z-index: 2; padding: 28px; display: flex; align-items: center; gap: 14px; }
+.np-hero-crest { width: 64px; height: 64px; border-radius: 8px; background: rgba(8,13,27,0.9); border: 1px solid rgba(212,170,84,0.5); padding: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.np-hero-crest img { width: 100%; height: 100%; object-fit: contain; }
+.np-hero-bottom { position: relative; z-index: 2; padding: 28px; color: #fff; }
+.np-hero-h1 { font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; font-size: clamp(2rem, 3.6vw, 3.35rem); font-weight: 600; line-height: 1.06; margin: 0 0 14px; max-width: 640px; color: #fff; }
+.np-hero-sub { font-size: 15px; line-height: 1.6; color: #e7e5e4; max-width: 560px; margin: 0 0 22px; }
+.np-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.np-btn-gold {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px;
+  font-size: 14px; font-weight: 600; color: #080D1B; background: #D4AA54;
+  border: none; border-radius: 6px; cursor: pointer;
+}
+.np-btn-gold:hover { background: #e1ba68; }
+.np-btn-glass {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px;
+  font-size: 14px; font-weight: 600; color: #fff; background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.25); border-radius: 6px;
+}
+.np-btn-glass:hover { background: rgba(255,255,255,0.2); }
+
+.np-mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.np-mosaic-card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 185px; border-radius: 12px; overflow: hidden; border: 1px solid #e7e5e4;
+  background: #080D1B; text-align: left; padding: 0; cursor: pointer;
+}
+.np-mosaic-card img.np-mosaic-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms; }
+.np-mosaic-card:hover img.np-mosaic-bg { transform: scale(1.05); }
+.np-mosaic-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,13,27,0.95), rgba(8,13,27,0.45) 55%, rgba(8,13,27,0.15)); }
+.np-mosaic-top { position: relative; z-index: 2; padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; }
+.np-mosaic-logo { width: 46px; height: 46px; border-radius: 8px; background: rgba(255,255,255,0.96); padding: 4px; display: flex; align-items: center; justify-content: center; }
+.np-mosaic-logo img { width: 100%; height: 100%; object-fit: contain; }
+.np-mosaic-arrow { width: 30px; height: 30px; border-radius: 6px; background: rgba(255,255,255,0.15); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.np-mosaic-bottom { position: relative; z-index: 2; padding: 14px; color: #fff; }
+
+.np-proof-strip {
+  margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: #e7e5e4; border: 1px solid #e7e5e4; border-radius: 12px; overflow: hidden;
+}
+@media (max-width: 1024px) { .np-proof-strip { grid-template-columns: repeat(2, 1fr); } }
+.np-proof-cell { background: #fff; padding: 18px 20px; }
+
+/* Sections */
+.np-section { padding: 72px 0; scroll-margin-top: 64px; }
+.np-section-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 32px; border-bottom: 1px solid #e7e5e4; }
+.np-kicker { font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.08em; color: #B58938; margin: 0 0 8px; }
+.np-h2 { font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; font-size: clamp(1.85rem, 3vw, 2.75rem); font-weight: 600; color: #080D1B; margin: 0; line-height: 1.12; }
+
+/* Tabs &amp; Division Cards */
+.np-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: #F2EFE9; border: 1px solid #e7e5e4; border-radius: 8px; }
+.np-tab { padding: 8px 14px; font-size: 12px; font-weight: 600; border: none; border-radius: 6px; background: transparent; color: #44403c; cursor: pointer; }
+.np-tab.active { background: #080D1B; color: #fff; }
+.np-div-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.np-div-grid.single { grid-template-columns: 1fr; }
+@media (min-width: 1025px) {
+  .np-div-grid.single .np-card { display: grid; grid-template-columns: 5fr 7fr; }
+  .np-div-grid.single .np-card-photo { aspect-ratio: auto; height: 100%; }
+}
+@media (max-width: 1024px) { .np-div-grid { grid-template-columns: 1fr; } }
+.np-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.np-card-photo { aspect-ratio: 4/3; background: #f5f5f4; overflow: hidden; }
+.np-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.np-card-body { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+.np-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.np-card-logo { width: 96px; height: 96px; flex-shrink: 0; background: #fff; border: 1px solid #e7e5e4; border-radius: 6px; padding: 8px; display: flex; align-items: center; justify-content: center; }
+.np-card-logo img { width: 100%; height: 100%; object-fit: contain; }
+.np-metric-bar { padding: 12px 16px; background: #FAF9F6; border: 1px solid #e7e5e4; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 12px; }
+.np-cap-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; font-size: 14px; color: #44403c; }
+.np-cap-list li { display: flex; gap: 8px; align-items: flex-start; }
+.np-card-footer { padding-top: 18px; border-top: 1px solid #e7e5e4; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+
+/* Dark Regional Footprint Section */
+.np-dark-band { background: #080D1B; color: #fff; scroll-margin-top: 64px; }
+.np-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+@media (max-width: 900px) { .np-two-col { grid-template-columns: 1fr; } }
+.np-values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+@media (max-width: 900px) { .np-values-grid { grid-template-columns: 1fr; } }
+
+/* Leadership &amp; Registry */
+.np-stone-band { background: #F2EFE9; padding: 72px 0; scroll-margin-top: 64px; }
+.np-box { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 24px; }
+.np-dl-row { padding: 12px 0; border-bottom: 1px solid #e7e5e4; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+.np-dl-row:last-child { border-bottom: none; }
+@media (max-width: 640px) { .np-dl-row { flex-direction: column; gap: 4px; } }
+
+/* Contact &amp; Footer */
+.np-contact-band { background: #FAF9F6; padding: 72px 0; border-top: 1px solid #e7e5e4; scroll-margin-top: 64px; }
+.np-phone-card { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.np-input { width: 100%; padding: 10px 14px; font-size: 14px; color: #080D1B; background: #FAF9F6; border: 1px solid #d6d3d1; border-radius: 6px; }
+.np-footer { background: #080D1B; color: #d6d3d1; }
+.np-footer-grid { display: grid; grid-template-columns: 5fr 3fr 4fr; gap: 36px; padding: 48px 0 36px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+@media (max-width: 900px) { .np-footer-grid { grid-template-columns: 1fr; } }
+&lt;/style&gt;
+
+&lt;div id=&quot;np-site-root&quot; class=&quot;np-root&quot;&gt;
+  &lt;header class=&quot;np-header&quot;&gt;
+    &lt;div class=&quot;np-container np-header-inner&quot;&gt;
+      &lt;a href=&quot;#np-top&quot; class=&quot;np-brand&quot;&gt;
+        &lt;span class=&quot;np-brand-mark&quot;&gt;&lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/IMG_20260515_214337_05740d2b.png&quot; alt=&quot;Neworth Prime Ltd. logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;&lt;/span&gt;
+        &lt;span class=&quot;np-brand-text&quot;&gt;Neworth Prime Ltd.&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;nav class=&quot;np-nav&quot; aria-label=&quot;Primary navigation&quot;&gt;
+        &lt;a href=&quot;#np-divisions&quot;&gt;Divisions&lt;/a&gt;
+        &lt;a href=&quot;#np-footprint&quot;&gt;Footprint&lt;/a&gt;
+        &lt;a href=&quot;#np-leadership&quot;&gt;Leadership&lt;/a&gt;
+        &lt;a href=&quot;#np-contact&quot;&gt;Contact&lt;/a&gt;
+      &lt;/nav&gt;
+      &lt;div style=&quot;display:flex;align-items:center;gap:8px;&quot;&gt;
+        &lt;a href=&quot;#np-contact&quot; class=&quot;np-btn-primary np-header-cta&quot;&gt;Request Quote&lt;/a&gt;
+        &lt;button type=&quot;button&quot; id=&quot;np-mobile-btn&quot; class=&quot;np-mobile-toggle&quot; aria-label=&quot;Toggle menu&quot;&gt;☰&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;np-mobile-drawer&quot; class=&quot;np-mobile-drawer&quot;&gt;
+      &lt;a href=&quot;#np-divisions&quot;&gt;Divisions&lt;/a&gt;
+      &lt;a href=&quot;#np-footprint&quot;&gt;Footprint&lt;/a&gt;
+      &lt;a href=&quot;#np-leadership&quot;&gt;Leadership&lt;/a&gt;
+      &lt;a href=&quot;#np-contact&quot;&gt;Contact&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;section id=&quot;np-top&quot;&gt;
+    &lt;div class=&quot;np-container np-hero-wrap&quot;&gt;
+      &lt;div class=&quot;np-hero-grid&quot;&gt;
+        &lt;div class=&quot;np-hero-banner&quot;&gt;
+          &lt;img class=&quot;np-hero-bg&quot; src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/hero_accra_ghana_enterprise_1796527655819.jpg&quot; alt=&quot;Accra Ghana Black Star Square and coastline&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;div class=&quot;np-hero-scrim&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;np-hero-top&quot;&gt;
+            &lt;div class=&quot;np-hero-crest&quot;&gt;&lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/IMG_20260515_214337_05740d2b.png&quot; alt=&quot;Neworth Prime Limited crest&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;&lt;/div&gt;
+            &lt;div style=&quot;color:#fff;&quot;&gt;
+              &lt;div class=&quot;np-display&quot; style=&quot;font-size:20px;font-weight:600;&quot;&gt;Neworth Prime Ltd.&lt;/div&gt;
+              &lt;div style=&quot;font-size:12px;color:#D4AA54;&quot;&gt;Accra &amp;amp; Central Region · Ghana&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-hero-bottom&quot;&gt;
+            &lt;p style=&quot;font-size:13px;font-weight:500;color:#D4AA54;margin:0 0 8px;&quot;&gt;Akwaaba — Welcome to Neworth Prime Limited&lt;/p&gt;
+            &lt;h1 class=&quot;np-hero-h1&quot;&gt;Building enduring Ghanaian commerce from farm to hospitality.&lt;/h1&gt;
+            &lt;p class=&quot;np-hero-sub&quot;&gt;Connecting our 20-acre pineapple estate in Agona Asafo Odumase with dependable freight logistics, wholesale general goods, and hotel guest supplies across Greater Accra.&lt;/p&gt;
+            &lt;div class=&quot;np-hero-actions&quot;&gt;
+              &lt;a href=&quot;#np-divisions&quot; class=&quot;np-btn-gold&quot;&gt;Explore Our Divisions →&lt;/a&gt;
+              &lt;a href=&quot;https://wa.me/233244100909?text=Akwaaba%20Neworth%20Prime%20Limited%2C%20I%20would%20like%20to%20make%20a%20business%20enquiry.&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; class=&quot;np-btn-glass&quot;&gt;WhatsApp +233 24 410 0909&lt;/a&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;np-mosaic&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;np-mosaic-card&quot; data-np-jump=&quot;cake-farms&quot;&gt;
+          &lt;img class=&quot;np-mosaic-bg&quot; src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/cake_farms_pineapple_agona_1796527657180.jpg&quot; alt=&quot;Rows of pineapple plants growing in fertile red soil at Cake Farms in Agona Asafo Odumase, Central Region, Ghana&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;div class=&quot;np-mosaic-scrim&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;np-mosaic-top&quot;&gt;
+            &lt;div class=&quot;np-mosaic-logo&quot;&gt;&lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_00000000c7dc71fd9afe784b57bf1841_341e5562.png&quot; alt=&quot;Cake Farms logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;&lt;/div&gt;
+            &lt;span class=&quot;np-mosaic-arrow&quot;&gt;↗&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-mosaic-bottom&quot;&gt;
+            &lt;div class=&quot;np-mono&quot; style=&quot;font-size:11px;color:#D4AA54;&quot;&gt;01 · Pineapple, Crop&lt;/div&gt;
+            &lt;div class=&quot;np-display&quot; style=&quot;font-size:19px;font-weight:600;line-height:1.15;margin-top:2px;&quot;&gt;Cake Farms&lt;/div&gt;
+            &lt;div style=&quot;font-size:11px;color:#d6d3d1;margin-top:4px;&quot;&gt;Agona Asafo Odumase&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;np-mosaic-card&quot; data-np-jump=&quot;eulogia-logistics&quot;&gt;
+          &lt;img class=&quot;np-mosaic-bg&quot; src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/eulogia_logistics_tema_corridor_1796527657772.jpg&quot; alt=&quot;Commercial cargo truck operating along the Accra-Tema motorway near Tema Port in Greater Accra, Ghana&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;div class=&quot;np-mosaic-scrim&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;np-mosaic-top&quot;&gt;
+            &lt;div class=&quot;np-mosaic-logo&quot;&gt;&lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_000000004f3071fd872e6a850a56f26f_3addc334.png&quot; alt=&quot;Eulogia Transport &amp;amp; Logistics logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;&lt;/div&gt;
+            &lt;span class=&quot;np-mosaic-arrow&quot;&gt;↗&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-mosaic-bottom&quot;&gt;
+            &lt;div class=&quot;np-mono&quot; style=&quot;font-size:11px;color:#D4AA54;&quot;&gt;02 · Transport&lt;/div&gt;
+            &lt;div class=&quot;np-display&quot; style=&quot;font-size:19px;font-weight:600;line-height:1.15;margin-top:2px;&quot;&gt;Eulogia Logistics&lt;/div&gt;
+            &lt;div style=&quot;font-size:11px;color:#d6d3d1;margin-top:4px;&quot;&gt;Accra &amp;amp; Tema Corridor&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;np-mosaic-card&quot; data-np-jump=&quot;doxa-prime-stores&quot;&gt;
+          &lt;img class=&quot;np-mosaic-bg&quot; src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/doxa_prime_stores_accra_1796527656946.jpg&quot; alt=&quot;Organized wholesale and retail merchandise showroom of Doxa Prime Stores in Accra, Ghana&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;div class=&quot;np-mosaic-scrim&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;np-mosaic-top&quot;&gt;
+            &lt;div class=&quot;np-mosaic-logo&quot;&gt;&lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/IMG-20261112-WA0000_9247ebf6.jpg&quot; alt=&quot;Doxa Prime Stores logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;&lt;/div&gt;
+            &lt;span class=&quot;np-mosaic-arrow&quot;&gt;↗&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-mosaic-bottom&quot;&gt;
+            &lt;div class=&quot;np-mono&quot; style=&quot;font-size:11px;color:#D4AA54;&quot;&gt;03 · Importation&lt;/div&gt;
+            &lt;div class=&quot;np-display&quot; style=&quot;font-size:19px;font-weight:600;line-height:1.15;margin-top:2px;&quot;&gt;Doxa Prime Stores&lt;/div&gt;
+            &lt;div style=&quot;font-size:11px;color:#d6d3d1;margin-top:4px;&quot;&gt;Dansoman &amp;amp; Greater Accra&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;np-mosaic-card&quot; data-np-jump=&quot;doxa-essentials&quot;&gt;
+          &lt;img class=&quot;np-mosaic-bg&quot; src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/doxa_essentials_hotel_amenities_1796527656986.jpg&quot; alt=&quot;Boutique Ghanaian hotel bathroom featuring folded crisp towels and guest amenities from Doxa Essentials&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;div class=&quot;np-mosaic-scrim&quot;&gt;&lt;/div&gt;
+          &lt;div class=&quot;np-mosaic-top&quot;&gt;
+            &lt;div class=&quot;np-mosaic-logo&quot;&gt;&lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_00000000337471f89d9de2c1aabfa501_f2c68798.png&quot; alt=&quot;Doxa Essentials logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;&lt;/div&gt;
+            &lt;span class=&quot;np-mosaic-arrow&quot;&gt;↗&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-mosaic-bottom&quot;&gt;
+            &lt;div class=&quot;np-mono&quot; style=&quot;font-size:11px;color:#D4AA54;&quot;&gt;04 · Hospitality&lt;/div&gt;
+            &lt;div class=&quot;np-display&quot; style=&quot;font-size:19px;font-weight:600;line-height:1.15;margin-top:2px;&quot;&gt;Doxa Essentials&lt;/div&gt;
+            &lt;div style=&quot;font-size:11px;color:#d6d3d1;margin-top:4px;&quot;&gt;Accra Hospitality Belt&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;np-proof-strip&quot;&gt;
+        &lt;div class=&quot;np-proof-cell&quot;&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:18px;font-weight:500;color:#080D1B;&quot;&gt;04 Divisions&lt;/div&gt;
+          &lt;div style=&quot;font-size:12px;color:#57534e;margin-top:4px;&quot;&gt;Agro-Business, Logistics, Retail &amp;amp; Hospitality&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;np-proof-cell&quot;&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:18px;font-weight:500;color:#080D1B;&quot;&gt;20 Acres&lt;/div&gt;
+          &lt;div style=&quot;font-size:12px;color:#57534e;margin-top:4px;&quot;&gt;Founding Pineapple Estate · Agona Asafo Odumase&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;np-proof-cell&quot;&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:18px;font-weight:500;color:#080D1B;&quot;&gt;02 Regions&lt;/div&gt;
+          &lt;div style=&quot;font-size:12px;color:#57534e;margin-top:4px;&quot;&gt;Central Region Cultivation &amp;amp; Greater Accra Trade&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;np-proof-cell&quot;&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:18px;font-weight:500;color:#080D1B;&quot;&gt;CS070500426&lt;/div&gt;
+          &lt;div style=&quot;font-size:12px;color:#57534e;margin-top:4px;&quot;&gt;Registered Ghanaian Enterprise · Est. 7 April 2026&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+&lt;div class=&quot;np-kente-strip&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 1200 10&quot; preserveAspectRatio=&quot;none&quot; style=&quot;width:100%;height:6px;display:block;&quot;&gt;
+    &lt;defs&gt;
+      &lt;pattern id=&quot;np-kente-weave&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;120&quot; height=&quot;10&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+        &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;40&quot; height=&quot;10&quot; fill=&quot;#080D1B&quot; /&gt;
+        &lt;rect x=&quot;40&quot; y=&quot;0&quot; width=&quot;24&quot; height=&quot;10&quot; fill=&quot;#B58938&quot; /&gt;
+        &lt;rect x=&quot;64&quot; y=&quot;0&quot; width=&quot;28&quot; height=&quot;10&quot; fill=&quot;#1B4332&quot; /&gt;
+        &lt;rect x=&quot;92&quot; y=&quot;0&quot; width=&quot;14&quot; height=&quot;10&quot; fill=&quot;#D4AA54&quot; /&gt;
+        &lt;rect x=&quot;106&quot; y=&quot;0&quot; width=&quot;14&quot; height=&quot;10&quot; fill=&quot;#8C2D19&quot; /&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;5&quot; x2=&quot;120&quot; y2=&quot;5&quot; stroke=&quot;#FAF9F6&quot; stroke-opacity=&quot;0.25&quot; stroke-width=&quot;1&quot; /&gt;
+      &lt;/pattern&gt;
+    &lt;/defs&gt;
+    &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;1200&quot; height=&quot;10&quot; fill=&quot;url(#np-kente-weave)&quot; /&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;np-divisions&quot; class=&quot;np-section&quot;&gt;
+    &lt;div class=&quot;np-container&quot;&gt;
+      &lt;div class=&quot;np-section-header&quot;&gt;
+        &lt;div&gt;
+          &lt;p class=&quot;np-kicker&quot;&gt;OPERATING DIVISIONS&lt;/p&gt;
+          &lt;h2 class=&quot;np-h2&quot;&gt;Complementary Ghanaian ventures built for lasting value.&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;np-tabs&quot; role=&quot;tablist&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;np-tab active&quot; data-np-filter=&quot;all&quot;&gt;All Divisions&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;np-tab&quot; data-np-filter=&quot;cake-farms&quot;&gt;Cake Farms&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;np-tab&quot; data-np-filter=&quot;eulogia-logistics&quot;&gt;Eulogia Logistics&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;np-tab&quot; data-np-filter=&quot;doxa-prime-stores&quot;&gt;Doxa Prime Stores&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;np-tab&quot; data-np-filter=&quot;doxa-essentials&quot;&gt;Doxa Essentials&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div id=&quot;np-div-grid&quot; class=&quot;np-div-grid&quot;&gt;
+        &lt;article class=&quot;np-card&quot; data-np-division=&quot;cake-farms&quot;&gt;
+          &lt;div class=&quot;np-card-photo&quot;&gt;
+            &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/cake_farms_pineapple_agona_1796527657180.jpg&quot; alt=&quot;Rows of pineapple plants growing in fertile red soil at Cake Farms in Agona Asafo Odumase, Central Region, Ghana&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-card-body&quot;&gt;
+            &lt;div&gt;
+              &lt;div class=&quot;np-card-top&quot;&gt;
+                &lt;div&gt;
+                  &lt;div style=&quot;font-size:12px;color:#78716c;&quot;&gt;&lt;span class=&quot;np-mono&quot; style=&quot;color:#080D1B;&quot;&gt;01.&lt;/span&gt; Pineapple, Crop &amp;amp; Livestock Farming&lt;/div&gt;
+                  &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:28px;font-weight:600;color:#080D1B;margin:4px 0;&quot;&gt;Cake Farms&lt;/h3&gt;
+                  &lt;div style=&quot;font-size:12px;color:#57534e;&quot;&gt;Agona Asafo Odumase · Central Region, Ghana&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;np-card-logo&quot;&gt;
+                  &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_00000000c7dc71fd9afe784b57bf1841_341e5562.png&quot; alt=&quot;Cake Farms official logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;p style=&quot;font-size:15px;color:#44403c;line-height:1.65;margin:0 0 20px;&quot;&gt;Rooted in the fertile agricultural belt of Agona Asafo Odumase in Ghana’s Central Region, Cake Farms began with a 20-acre pineapple farm and leads our crop cultivation, animal and livestock farming, agro-marketing, and value-added agro-processing initiatives.&lt;/p&gt;
+              &lt;div class=&quot;np-metric-bar&quot;&gt;
+                &lt;span style=&quot;color:#78716c;font-weight:500;&quot;&gt;Founding Estate &amp;amp; Scope&lt;/span&gt;
+                &lt;span class=&quot;np-mono&quot; style=&quot;color:#080D1B;font-weight:500;&quot;&gt;20 Acres Pineapple · Livestock Farming&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;ul class=&quot;np-cap-list&quot;&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Commercial Sugar Loaf &amp;amp; MD2 pineapple cultivation on our 20-acre Agona Asafo Odumase estate&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Integrated animal and livestock farming supporting protein supply and mixed-farm sustainability&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Crop production and direct farm-to-market agro-marketing across Central and Greater Accra regions&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Development of value-added agro-processing pipelines and community agricultural partnerships&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;np-card-footer&quot;&gt;
+              &lt;span style=&quot;font-size:12px;font-style:italic;color:#78716c;&quot;&gt;“Cultivating Growth. Processing Value. Delivering Quality.”&lt;/span&gt;
+              &lt;button type=&quot;button&quot; class=&quot;np-btn-primary&quot; data-np-enquire=&quot;Cake Farms&quot;&gt;Enquire with Cake Farms ↗&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+
+        &lt;article class=&quot;np-card&quot; data-np-division=&quot;eulogia-logistics&quot;&gt;
+          &lt;div class=&quot;np-card-photo&quot;&gt;
+            &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/eulogia_logistics_tema_corridor_1796527657772.jpg&quot; alt=&quot;Commercial cargo truck operating along the Accra-Tema motorway near Tema Port in Greater Accra, Ghana&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-card-body&quot;&gt;
+            &lt;div&gt;
+              &lt;div class=&quot;np-card-top&quot;&gt;
+                &lt;div&gt;
+                  &lt;div style=&quot;font-size:12px;color:#78716c;&quot;&gt;&lt;span class=&quot;np-mono&quot; style=&quot;color:#080D1B;&quot;&gt;02.&lt;/span&gt; Transport &amp;amp; Freight Logistics&lt;/div&gt;
+                  &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:28px;font-weight:600;color:#080D1B;margin:4px 0;&quot;&gt;Eulogia Transport &amp;amp; Logistics&lt;/h3&gt;
+                  &lt;div style=&quot;font-size:12px;color:#57534e;&quot;&gt;Accra &amp;amp; Tema Corridor · Greater Accra, Ghana&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;np-card-logo&quot;&gt;
+                  &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_000000004f3071fd872e6a850a56f26f_3addc334.png&quot; alt=&quot;Eulogia Transport &amp;amp; Logistics official logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;p style=&quot;font-size:15px;color:#44403c;line-height:1.65;margin:0 0 20px;&quot;&gt;Operating from Greater Accra across Ghana’s primary commercial highways and port gateways, Eulogia Transport &amp;amp; Logistics provides dependable road freight, port-to-warehouse clearance support, and scheduled B2B distribution.&lt;/p&gt;
+              &lt;div class=&quot;np-metric-bar&quot;&gt;
+                &lt;span style=&quot;color:#78716c;font-weight:500;&quot;&gt;Corridor Coverage&lt;/span&gt;
+                &lt;span class=&quot;np-mono&quot; style=&quot;color:#080D1B;font-weight:500;&quot;&gt;Greater Accra · Tema · Regional&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;ul class=&quot;np-cap-list&quot;&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Dedicated road haulage linking Tema Harbour, Accra commercial hubs, and regional markets&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Reliable agricultural produce transport connecting Central Region farms to Greater Accra buyers&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Freight forwarding coordination and commercial delivery scheduling with disciplined tracking&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Tailored fleet logistics for wholesalers, retail chains, and hospitality partners&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;np-card-footer&quot;&gt;
+              &lt;span style=&quot;font-size:12px;font-style:italic;color:#78716c;&quot;&gt;“Moving Goods. Connecting People. Delivering Trust.”&lt;/span&gt;
+              &lt;button type=&quot;button&quot; class=&quot;np-btn-primary&quot; data-np-enquire=&quot;Eulogia Transport &amp;amp; Logistics&quot;&gt;Enquire with Eulogia Logistics ↗&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+
+        &lt;article class=&quot;np-card&quot; data-np-division=&quot;doxa-prime-stores&quot;&gt;
+          &lt;div class=&quot;np-card-photo&quot;&gt;
+            &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/doxa_prime_stores_accra_1796527656946.jpg&quot; alt=&quot;Organized wholesale and retail merchandise showroom of Doxa Prime Stores in Accra, Ghana&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-card-body&quot;&gt;
+            &lt;div&gt;
+              &lt;div class=&quot;np-card-top&quot;&gt;
+                &lt;div&gt;
+                  &lt;div style=&quot;font-size:12px;color:#78716c;&quot;&gt;&lt;span class=&quot;np-mono&quot; style=&quot;color:#080D1B;&quot;&gt;03.&lt;/span&gt; Importation &amp;amp; General Goods Trading&lt;/div&gt;
+                  &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:28px;font-weight:600;color:#080D1B;margin:4px 0;&quot;&gt;Doxa Prime Stores&lt;/h3&gt;
+                  &lt;div style=&quot;font-size:12px;color:#57534e;&quot;&gt;Dansoman &amp;amp; Greater Accra · Greater Accra, Ghana&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;np-card-logo&quot;&gt;
+                  &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/IMG-20261112-WA0000_9247ebf6.jpg&quot; alt=&quot;Doxa Prime Stores official logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;p style=&quot;font-size:15px;color:#44403c;line-height:1.65;margin:0 0 20px;&quot;&gt;Anchored in Greater Accra, Doxa Prime Stores manages strategic importation, wholesale distribution, and retail supply of essential general merchandise and fast-moving consumer products for businesses and households.&lt;/p&gt;
+              &lt;div class=&quot;np-metric-bar&quot;&gt;
+                &lt;span style=&quot;color:#78716c;font-weight:500;&quot;&gt;Trade Scope&lt;/span&gt;
+                &lt;span class=&quot;np-mono&quot; style=&quot;color:#080D1B;font-weight:500;&quot;&gt;Wholesale · Retail · B2B Supply&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;ul class=&quot;np-cap-list&quot;&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Direct importation and sourcing of high-demand general merchandise and consumer essentials&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Wholesale distribution programs for retail traders, institutions, and corporate buyers in Greater Accra&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Structured inventory control and consistent product availability across core consumer lines&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Responsive B2B procurement partnerships built on transparent pricing and reliable replenishment&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;np-card-footer&quot;&gt;
+              &lt;span style=&quot;font-size:12px;font-style:italic;color:#78716c;&quot;&gt;“Wholesale &amp;amp; Retail of General Goods.”&lt;/span&gt;
+              &lt;button type=&quot;button&quot; class=&quot;np-btn-primary&quot; data-np-enquire=&quot;Doxa Prime Stores&quot;&gt;Enquire with Doxa Prime Stores ↗&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+
+        &lt;article class=&quot;np-card&quot; data-np-division=&quot;doxa-essentials&quot;&gt;
+          &lt;div class=&quot;np-card-photo&quot;&gt;
+            &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/src/assets/images/doxa_essentials_hotel_amenities_1796527656986.jpg&quot; alt=&quot;Boutique Ghanaian hotel bathroom featuring folded crisp towels and guest amenities from Doxa Essentials&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;np-card-body&quot;&gt;
+            &lt;div&gt;
+              &lt;div class=&quot;np-card-top&quot;&gt;
+                &lt;div&gt;
+                  &lt;div style=&quot;font-size:12px;color:#78716c;&quot;&gt;&lt;span class=&quot;np-mono&quot; style=&quot;color:#080D1B;&quot;&gt;04.&lt;/span&gt; Hospitality &amp;amp; Hotel Guest Supplies&lt;/div&gt;
+                  &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:28px;font-weight:600;color:#080D1B;margin:4px 0;&quot;&gt;Doxa Essentials&lt;/h3&gt;
+                  &lt;div style=&quot;font-size:12px;color:#57534e;&quot;&gt;Accra Hospitality Belt · Greater Accra, Ghana&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class=&quot;np-card-logo&quot;&gt;
+                  &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/file_00000000337471f89d9de2c1aabfa501_f2c68798.png&quot; alt=&quot;Doxa Essentials official logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+              &lt;p style=&quot;font-size:15px;color:#44403c;line-height:1.65;margin:0 0 20px;&quot;&gt;Serving hotels, resorts, serviced apartments, and institutions across Greater Accra and beyond, Doxa Essentials supplies curated hotel guest amenities, bathroom consumables, and disposable hospitality essentials.&lt;/p&gt;
+              &lt;div class=&quot;np-metric-bar&quot;&gt;
+                &lt;span style=&quot;color:#78716c;font-weight:500;&quot;&gt;Clientele Focus&lt;/span&gt;
+                &lt;span class=&quot;np-mono&quot; style=&quot;color:#080D1B;font-weight:500;&quot;&gt;Hotels · Resorts · Institutions&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;ul class=&quot;np-cap-list&quot;&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Complete room and bath guest amenity kits including soaps, lotions, dental kits, and dispensers&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Institutional hospitality consumables, paper products, and disposable guest-room essentials&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Consistent bulk fulfillment schedules tailored to boutique hotels and executive residences in Accra&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color:#1B4332;font-weight:700;&quot;&gt;✓&lt;/span&gt;&lt;span&gt;Quality-assured home, bathroom, and guest-care items elevating Ghanaian hospitality standards&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;np-card-footer&quot;&gt;
+              &lt;span style=&quot;font-size:12px;font-style:italic;color:#78716c;&quot;&gt;“Quality Essentials. Better Living.”&lt;/span&gt;
+              &lt;button type=&quot;button&quot; class=&quot;np-btn-primary&quot; data-np-enquire=&quot;Doxa Essentials&quot;&gt;Enquire with Doxa Essentials ↗&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;np-footprint&quot; class=&quot;np-dark-band&quot;&gt;
+    
+&lt;div class=&quot;np-kente-strip&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 1200 10&quot; preserveAspectRatio=&quot;none&quot; style=&quot;width:100%;height:6px;display:block;&quot;&gt;
+    &lt;defs&gt;
+      &lt;pattern id=&quot;np-kente-weave&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;120&quot; height=&quot;10&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+        &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;40&quot; height=&quot;10&quot; fill=&quot;#080D1B&quot; /&gt;
+        &lt;rect x=&quot;40&quot; y=&quot;0&quot; width=&quot;24&quot; height=&quot;10&quot; fill=&quot;#B58938&quot; /&gt;
+        &lt;rect x=&quot;64&quot; y=&quot;0&quot; width=&quot;28&quot; height=&quot;10&quot; fill=&quot;#1B4332&quot; /&gt;
+        &lt;rect x=&quot;92&quot; y=&quot;0&quot; width=&quot;14&quot; height=&quot;10&quot; fill=&quot;#D4AA54&quot; /&gt;
+        &lt;rect x=&quot;106&quot; y=&quot;0&quot; width=&quot;14&quot; height=&quot;10&quot; fill=&quot;#8C2D19&quot; /&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;5&quot; x2=&quot;120&quot; y2=&quot;5&quot; stroke=&quot;#FAF9F6&quot; stroke-opacity=&quot;0.25&quot; stroke-width=&quot;1&quot; /&gt;
+      &lt;/pattern&gt;
+    &lt;/defs&gt;
+    &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;1200&quot; height=&quot;10&quot; fill=&quot;url(#np-kente-weave)&quot; /&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+    &lt;div class=&quot;np-container&quot; style=&quot;padding-top:72px;padding-bottom:72px;&quot;&gt;
+      &lt;div class=&quot;np-two-col&quot; style=&quot;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.15);&quot;&gt;
+        &lt;div&gt;
+          &lt;div style=&quot;display:flex;align-items:center;gap:10px;color:#D4AA54;margin-bottom:12px;&quot;&gt;
+            
+&lt;svg viewBox=&quot;0 0 48 48&quot; fill=&quot;none&quot; style=&quot;width:24px;height:24px;flex-shrink:0;&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;circle cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;21&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.25&quot; stroke-opacity=&quot;0.45&quot; /&gt;
+  &lt;rect x=&quot;13&quot; y=&quot;13&quot; width=&quot;22&quot; height=&quot;22&quot; transform=&quot;rotate(45 24 24)&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.25&quot; /&gt;
+  &lt;circle cx=&quot;24&quot; cy=&quot;24&quot; r=&quot;4.5&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.25&quot; /&gt;
+  &lt;path d=&quot;M24 6V12M24 36V42M6 24H12M36 24H42&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.25&quot; /&gt;
+&lt;/svg&gt;
+            &lt;span class=&quot;np-mono&quot; style=&quot;font-size:12px;letter-spacing:0.08em;&quot;&gt;GHANAIAN REGIONAL FOOTPRINT&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;h2 class=&quot;np-display&quot; style=&quot;font-size:clamp(1.85rem,3vw,2.75rem);font-weight:600;color:#fff;margin:0;line-height:1.12;&quot;&gt;Connecting Central Region harvests to Greater Accra commerce.&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;div style=&quot;color:#d6d3d1;font-size:15px;line-height:1.65;&quot;&gt;
+          &lt;p style=&quot;margin:0 0 24px;&quot;&gt;Our operating model unites Ghana’s productive heartlands with its primary commercial gateway. From fertile pineapple acreage in Agona Asafo Odumase to port-linked distribution and hospitality supply in Greater Accra, every division reinforces the next.&lt;/p&gt;
+          &lt;div style=&quot;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);&quot;&gt;
+            &lt;div&gt;
+              &lt;div style=&quot;color:#D4AA54;font-weight:600;font-size:14px;margin-bottom:6px;&quot;&gt;Central Region · Agona Asafo Odumase&lt;/div&gt;
+              &lt;p style=&quot;font-size:13px;margin:0;&quot;&gt;Home to Cake Farms’ founding 20-acre pineapple estate, crop cultivation, and emerging agro-processing activities.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;div style=&quot;color:#D4AA54;font-weight:600;font-size:14px;margin-bottom:6px;&quot;&gt;Greater Accra · Dansoman &amp;amp; Tema Corridor&lt;/div&gt;
+              &lt;p style=&quot;font-size:13px;margin:0;&quot;&gt;Headquarters and operational base for Eulogia Transport &amp;amp; Logistics, Doxa Prime Stores, and Doxa Essentials.&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;np-two-col&quot; style=&quot;padding:48px 0;border-bottom:1px solid rgba(255,255,255,0.15);&quot;&gt;
+        &lt;div&gt;
+          &lt;p class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin:0 0 8px;&quot;&gt;CORPORATE VISION&lt;/p&gt;
+          &lt;p class=&quot;np-display&quot; style=&quot;font-size:26px;color:#fff;margin:0 0 24px;line-height:1.25;&quot;&gt;“To build a diversified, sustainable and trusted Ghanaian enterprise that creates lasting value through commerce, agriculture, logistics and innovation.”&lt;/p&gt;
+          &lt;div style=&quot;padding-top:20px;border-top:1px solid rgba(255,255,255,0.15);&quot;&gt;
+            &lt;p class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin:0 0 8px;&quot;&gt;CORPORATE MISSION&lt;/p&gt;
+            &lt;p style=&quot;font-size:14px;color:#d6d3d1;margin:0;line-height:1.6;&quot;&gt;To deliver quality products and dependable services, develop sustainable business ventures, build strong partnerships, and create long-term value for our customers, partners, investors and communities.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;p class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin:0 0 12px;&quot;&gt;STRATEGIC PRIORITIES&lt;/p&gt;
+          
+      &lt;div style=&quot;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.12);display:flex;gap:14px;align-items:baseline;&quot;&gt;
+        &lt;span class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;&quot;&gt;01.&lt;/span&gt;
+        &lt;span style=&quot;font-size:15px;color:#e7e5e4;&quot;&gt;Develop reliable sourcing and distribution channels across Ghana.&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.12);display:flex;gap:14px;align-items:baseline;&quot;&gt;
+        &lt;span class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;&quot;&gt;02.&lt;/span&gt;
+        &lt;span style=&quot;font-size:15px;color:#e7e5e4;&quot;&gt;Build long-term relationships with hotels, institutions, retailers, and commercial customers.&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.12);display:flex;gap:14px;align-items:baseline;&quot;&gt;
+        &lt;span class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;&quot;&gt;03.&lt;/span&gt;
+        &lt;span style=&quot;font-size:15px;color:#e7e5e4;&quot;&gt;Use effective sales, inventory, financial, and operational monitoring systems.&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.12);display:flex;gap:14px;align-items:baseline;&quot;&gt;
+        &lt;span class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;&quot;&gt;04.&lt;/span&gt;
+        &lt;span style=&quot;font-size:15px;color:#e7e5e4;&quot;&gt;Expand agricultural production in Central Region and develop viable agro-processing opportunities.&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.12);display:flex;gap:14px;align-items:baseline;&quot;&gt;
+        &lt;span class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;&quot;&gt;05.&lt;/span&gt;
+        &lt;span style=&quot;font-size:15px;color:#e7e5e4;&quot;&gt;Grow transport and logistics capacity in line with market demand across Greater Accra and beyond.&lt;/span&gt;
+      &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div style=&quot;padding-top:48px;&quot;&gt;
+        &lt;p class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin:0 0 8px;&quot;&gt;CORE VALUES&lt;/p&gt;
+        &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:28px;color:#fff;margin:0 0 28px;&quot;&gt;Principles guiding every partnership&lt;/h3&gt;
+        &lt;div class=&quot;np-values-grid&quot;&gt;
+      &lt;div style=&quot;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);&quot;&gt;
+        &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin-bottom:4px;&quot;&gt;01&lt;/div&gt;
+        &lt;h4 class=&quot;np-display&quot; style=&quot;font-size:21px;font-weight:600;color:#fff;margin:0 0 6px;&quot;&gt;Integrity&lt;/h4&gt;
+        &lt;p style=&quot;font-size:14px;color:#d6d3d1;margin:0;line-height:1.6;&quot;&gt;Conducting every commercial, agricultural, and logistics engagement transparently and ethically.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);&quot;&gt;
+        &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin-bottom:4px;&quot;&gt;02&lt;/div&gt;
+        &lt;h4 class=&quot;np-display&quot; style=&quot;font-size:21px;font-weight:600;color:#fff;margin:0 0 6px;&quot;&gt;Reliability&lt;/h4&gt;
+        &lt;p style=&quot;font-size:14px;color:#d6d3d1;margin:0;line-height:1.6;&quot;&gt;Delivering on harvest schedules, freight timelines, and wholesale commitments without compromise.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);&quot;&gt;
+        &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin-bottom:4px;&quot;&gt;03&lt;/div&gt;
+        &lt;h4 class=&quot;np-display&quot; style=&quot;font-size:21px;font-weight:600;color:#fff;margin:0 0 6px;&quot;&gt;Growth&lt;/h4&gt;
+        &lt;p style=&quot;font-size:14px;color:#d6d3d1;margin:0;line-height:1.6;&quot;&gt;Pursuing measured expansion from our 20-acre Central Region estate to Greater Accra trade hubs.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);&quot;&gt;
+        &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin-bottom:4px;&quot;&gt;04&lt;/div&gt;
+        &lt;h4 class=&quot;np-display&quot; style=&quot;font-size:21px;font-weight:600;color:#fff;margin:0 0 6px;&quot;&gt;Quality&lt;/h4&gt;
+        &lt;p style=&quot;font-size:14px;color:#d6d3d1;margin:0;line-height:1.6;&quot;&gt;Maintaining rigorous product standards across fresh produce, imported merchandise, and hotel amenities.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);&quot;&gt;
+        &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin-bottom:4px;&quot;&gt;05&lt;/div&gt;
+        &lt;h4 class=&quot;np-display&quot; style=&quot;font-size:21px;font-weight:600;color:#fff;margin:0 0 6px;&quot;&gt;Innovation&lt;/h4&gt;
+        &lt;p style=&quot;font-size:14px;color:#d6d3d1;margin:0;line-height:1.6;&quot;&gt;Adopting modern inventory, agro-processing, and distribution systems for resilient operations.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding-top:18px;border-top:1px solid rgba(255,255,255,0.15);&quot;&gt;
+        &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin-bottom:4px;&quot;&gt;06&lt;/div&gt;
+        &lt;h4 class=&quot;np-display&quot; style=&quot;font-size:21px;font-weight:600;color:#fff;margin:0 0 6px;&quot;&gt;Accountability&lt;/h4&gt;
+        &lt;p style=&quot;font-size:14px;color:#d6d3d1;margin:0;line-height:1.6;&quot;&gt;Practicing disciplined financial administration, corporate governance, and resource stewardship.&lt;/p&gt;
+      &lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+&lt;div class=&quot;np-kente-strip&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 1200 10&quot; preserveAspectRatio=&quot;none&quot; style=&quot;width:100%;height:6px;display:block;&quot;&gt;
+    &lt;defs&gt;
+      &lt;pattern id=&quot;np-kente-weave&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;120&quot; height=&quot;10&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+        &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;40&quot; height=&quot;10&quot; fill=&quot;#080D1B&quot; /&gt;
+        &lt;rect x=&quot;40&quot; y=&quot;0&quot; width=&quot;24&quot; height=&quot;10&quot; fill=&quot;#B58938&quot; /&gt;
+        &lt;rect x=&quot;64&quot; y=&quot;0&quot; width=&quot;28&quot; height=&quot;10&quot; fill=&quot;#1B4332&quot; /&gt;
+        &lt;rect x=&quot;92&quot; y=&quot;0&quot; width=&quot;14&quot; height=&quot;10&quot; fill=&quot;#D4AA54&quot; /&gt;
+        &lt;rect x=&quot;106&quot; y=&quot;0&quot; width=&quot;14&quot; height=&quot;10&quot; fill=&quot;#8C2D19&quot; /&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;5&quot; x2=&quot;120&quot; y2=&quot;5&quot; stroke=&quot;#FAF9F6&quot; stroke-opacity=&quot;0.25&quot; stroke-width=&quot;1&quot; /&gt;
+      &lt;/pattern&gt;
+    &lt;/defs&gt;
+    &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;1200&quot; height=&quot;10&quot; fill=&quot;url(#np-kente-weave)&quot; /&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;np-leadership&quot; class=&quot;np-stone-band&quot;&gt;
+    &lt;div class=&quot;np-container np-two-col&quot;&gt;
+      &lt;div&gt;
+        &lt;p class=&quot;np-kicker&quot;&gt;LEADERSHIP &amp;amp; GOVERNANCE&lt;/p&gt;
+        &lt;h2 class=&quot;np-h2&quot; style=&quot;margin-bottom:14px;&quot;&gt;Guided by accountable Ghanaian stewardship.&lt;/h2&gt;
+        &lt;p style=&quot;font-size:15px;color:#44403c;line-height:1.65;margin:0 0 24px;&quot;&gt;Neworth Prime Limited is led by committed directors focused on disciplined financial administration, reliable supply chains, and long-term commercial integrity.&lt;/p&gt;
+        &lt;div class=&quot;np-box&quot; style=&quot;margin-bottom:18px;&quot;&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#B58938;margin-bottom:4px;&quot;&gt;01 · Founder &amp;amp; Director&lt;/div&gt;
+          &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:24px;margin:0;color:#080D1B;&quot;&gt;Charles Ambrose Kwadjo Entsuah&lt;/h3&gt;
+          &lt;p style=&quot;font-size:14px;color:#44403c;margin:10px 0 0;line-height:1.6;&quot;&gt;Founder of Neworth Prime Limited, providing strategic direction across agro-business cultivation in Agona Asafo Odumase and commercial expansion across Greater Accra.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;np-box&quot;&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#B58938;margin-bottom:4px;&quot;&gt;02 · Director &amp;amp; Company Secretary&lt;/div&gt;
+          &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:24px;margin:0;color:#080D1B;&quot;&gt;Tracy Harriet Naa Lamptey Lawson&lt;/h3&gt;
+          &lt;p style=&quot;font-size:14px;color:#44403c;margin:10px 0 0;line-height:1.6;&quot;&gt;Oversees corporate governance, regulatory compliance, institutional partnerships, and disciplined operational oversight across all four business divisions.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;np-box&quot;&gt;
+        &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:24px;margin:0 0 4px;color:#080D1B;&quot;&gt;Registered Corporate Profile&lt;/h3&gt;
+        &lt;p style=&quot;font-size:12px;color:#78716c;margin:0 0 16px;&quot;&gt;Verified entity standing in the Republic of Ghana&lt;/p&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;Registered Name&lt;/span&gt;&lt;strong style=&quot;color:#080D1B;&quot;&gt;Neworth Prime Limited&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;Registration Number&lt;/span&gt;&lt;strong class=&quot;np-mono&quot; style=&quot;color:#080D1B;&quot;&gt;CS070500426&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;Tax Identification (TIN)&lt;/span&gt;&lt;strong class=&quot;np-mono&quot; style=&quot;color:#080D1B;&quot;&gt;C0067102522&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;Company Type&lt;/span&gt;&lt;strong style=&quot;color:#080D1B;&quot;&gt;Private Limited Company&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;Incorporated&lt;/span&gt;&lt;strong style=&quot;color:#080D1B;&quot;&gt;7 April 2026 · Accra, Ghana&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;Registered Office&lt;/span&gt;&lt;strong style=&quot;color:#080D1B;text-align:right;&quot;&gt;House No. 35, Adjatekpor Street, Dansoman Estate, Accra, Ghana&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;GhanaPost Digital GPS&lt;/span&gt;&lt;strong class=&quot;np-mono&quot; style=&quot;color:#080D1B;&quot;&gt;GA-480-9368&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;Postal Address&lt;/span&gt;&lt;strong style=&quot;color:#080D1B;&quot;&gt;P.O. Box MP 297, Mamprobi–Accra GA/R&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class=&quot;np-dl-row&quot;&gt;&lt;span style=&quot;color:#78716c;&quot;&gt;Industrial Classification&lt;/span&gt;&lt;strong style=&quot;color:#080D1B;text-align:right;&quot;&gt;ISIC 4773 – Other retail sale of new goods in specialized stores&lt;/strong&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id=&quot;np-contact&quot; class=&quot;np-contact-band&quot;&gt;
+    &lt;div class=&quot;np-container np-two-col&quot;&gt;
+      &lt;div&gt;
+        &lt;p class=&quot;np-kicker&quot;&gt;BUSINESS ENQUIRIES&lt;/p&gt;
+        &lt;h2 class=&quot;np-h2&quot; style=&quot;margin-bottom:14px;&quot;&gt;Partner with Neworth Prime Limited.&lt;/h2&gt;
+        &lt;p style=&quot;font-size:15px;color:#44403c;line-height:1.65;margin:0 0 24px;&quot;&gt;Reach our team directly by phone, WhatsApp, or enquiry form for agricultural and livestock supply, Accra–Tema logistics, wholesale trading, or hotel amenity contracts.&lt;/p&gt;
+
+        &lt;div class=&quot;np-phone-card&quot;&gt;
+          &lt;div&gt;
+            &lt;div style=&quot;font-size:12px;color:#78716c;&quot;&gt;Primary Line &amp;amp; WhatsApp&lt;/div&gt;
+            &lt;div class=&quot;np-mono&quot; style=&quot;font-size:18px;font-weight:500;color:#080D1B;&quot;&gt;+233 24 410 0909&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div style=&quot;display:flex;gap:8px;&quot;&gt;
+            &lt;a href=&quot;tel:+233244100909&quot; style=&quot;padding:8px 14px;font-size:12px;font-weight:600;border:1px solid #d6d3d1;border-radius:6px;background:#FAF9F6;&quot;&gt;Call&lt;/a&gt;
+            &lt;a href=&quot;https://wa.me/233244100909&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;padding:8px 14px;font-size:12px;font-weight:600;border-radius:6px;background:#1B4332;color:#fff;&quot;&gt;WhatsApp&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;np-phone-card&quot;&gt;
+          &lt;div&gt;
+            &lt;div style=&quot;font-size:12px;color:#78716c;&quot;&gt;Operations &amp;amp; WhatsApp&lt;/div&gt;
+            &lt;div class=&quot;np-mono&quot; style=&quot;font-size:18px;font-weight:500;color:#080D1B;&quot;&gt;+233 55 919 4142&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div style=&quot;display:flex;gap:8px;&quot;&gt;
+            &lt;a href=&quot;tel:+233559194142&quot; style=&quot;padding:8px 14px;font-size:12px;font-weight:600;border:1px solid #d6d3d1;border-radius:6px;background:#FAF9F6;&quot;&gt;Call&lt;/a&gt;
+            &lt;a href=&quot;https://wa.me/233559194142&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;padding:8px 14px;font-size:12px;font-weight:600;border-radius:6px;background:#1B4332;color:#fff;&quot;&gt;WhatsApp&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div style=&quot;padding-top:16px;border-top:1px solid #e7e5e4;font-size:14px;color:#44403c;&quot;&gt;
+          &lt;p style=&quot;margin:0 0 8px;&quot;&gt;&lt;strong&gt;Email:&lt;/strong&gt; &lt;a href=&quot;mailto:neworthprime@outlook.com&quot;&gt;neworthprime@outlook.com&lt;/a&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:0;&quot;&gt;&lt;strong&gt;Head Office:&lt;/strong&gt; House No. 35, Adjatekpor Street, Dansoman Estate, Accra, Ghana (GPS: &lt;span class=&quot;np-mono&quot;&gt;GA-480-9368&lt;/span&gt;)&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;np-box&quot; style=&quot;padding:32px;&quot;&gt;
+        &lt;form id=&quot;np-enquiry-form&quot;&gt;
+          &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:24px;margin:0 0 4px;color:#080D1B;&quot;&gt;Request a Quotation or Partnership Meeting&lt;/h3&gt;
+          &lt;p style=&quot;font-size:12px;color:#78716c;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid #e7e5e4;&quot;&gt;Select the relevant division and share your supply or transport requirements.&lt;/p&gt;
+          &lt;div id=&quot;np-form-error&quot; style=&quot;display:none;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;&quot;&gt;&lt;/div&gt;
+          &lt;div style=&quot;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;&quot;&gt;
+            &lt;div&gt;
+              &lt;label style=&quot;display:block;font-size:12px;font-weight:600;margin-bottom:4px;&quot;&gt;Full Name *&lt;/label&gt;
+              &lt;input id=&quot;np-f-name&quot; class=&quot;np-input&quot; type=&quot;text&quot; required placeholder=&quot;e.g. Kwame Mensah&quot; /&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;label style=&quot;display:block;font-size:12px;font-weight:600;margin-bottom:4px;&quot;&gt;Organization&lt;/label&gt;
+              &lt;input id=&quot;np-f-org&quot; class=&quot;np-input&quot; type=&quot;text&quot; placeholder=&quot;Optional company or hotel&quot; /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div style=&quot;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;&quot;&gt;
+            &lt;div&gt;
+              &lt;label style=&quot;display:block;font-size:12px;font-weight:600;margin-bottom:4px;&quot;&gt;Phone or Email *&lt;/label&gt;
+              &lt;input id=&quot;np-f-contact&quot; class=&quot;np-input&quot; type=&quot;text&quot; required placeholder=&quot;+233 24 000 0000&quot; /&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;label style=&quot;display:block;font-size:12px;font-weight:600;margin-bottom:4px;&quot;&gt;Business Division&lt;/label&gt;
+              &lt;select id=&quot;np-f-division&quot; class=&quot;np-input&quot;&gt;&lt;option value=&quot;General Corporate Enquiry&quot;&gt;General Corporate Enquiry&lt;/option&gt;&lt;option value=&quot;Cake Farms&quot;&gt;Cake Farms&lt;/option&gt;&lt;option value=&quot;Eulogia Transport &amp;amp; Logistics&quot;&gt;Eulogia Transport &amp;amp; Logistics&lt;/option&gt;&lt;option value=&quot;Doxa Prime Stores&quot;&gt;Doxa Prime Stores&lt;/option&gt;&lt;option value=&quot;Doxa Essentials&quot;&gt;Doxa Essentials&lt;/option&gt;&lt;/select&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div style=&quot;margin-bottom:18px;&quot;&gt;
+            &lt;label style=&quot;display:block;font-size:12px;font-weight:600;margin-bottom:4px;&quot;&gt;Enquiry Details *&lt;/label&gt;
+            &lt;textarea id=&quot;np-f-message&quot; class=&quot;np-input&quot; rows=&quot;4&quot; required placeholder=&quot;Describe quantities, delivery corridor, or hospitality supply specifications...&quot;&gt;&lt;/textarea&gt;
+          &lt;/div&gt;
+          &lt;button type=&quot;submit&quot; class=&quot;np-btn-primary&quot;&gt;Submit Enquiry&lt;/button&gt;
+        &lt;/form&gt;
+
+        &lt;div id=&quot;np-form-success&quot; style=&quot;display:none;text-align:center;padding:24px 0;&quot;&gt;
+          &lt;h3 class=&quot;np-display&quot; style=&quot;font-size:28px;color:#080D1B;margin:0 0 8px;&quot;&gt;Enquiry Ready&lt;/h3&gt;
+          &lt;p id=&quot;np-success-text&quot; style=&quot;font-size:14px;color:#57534e;margin:0 0 20px;&quot;&gt;&lt;/p&gt;
+          &lt;div style=&quot;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;&quot;&gt;
+            &lt;a id=&quot;np-wa-dispatch&quot; href=&quot;#&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot; style=&quot;padding:10px 18px;font-size:13px;font-weight:600;background:#1B4332;color:#fff;border-radius:6px;&quot;&gt;Send via WhatsApp&lt;/a&gt;
+            &lt;a id=&quot;np-mail-dispatch&quot; href=&quot;#&quot; style=&quot;padding:10px 18px;font-size:13px;font-weight:600;border:1px solid #d6d3d1;border-radius:6px;background:#FAF9F6;&quot;&gt;Open Email Client&lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;footer class=&quot;np-footer&quot;&gt;
+    
+&lt;div class=&quot;np-kente-strip&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 1200 10&quot; preserveAspectRatio=&quot;none&quot; style=&quot;width:100%;height:6px;display:block;&quot;&gt;
+    &lt;defs&gt;
+      &lt;pattern id=&quot;np-kente-weave&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;120&quot; height=&quot;10&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;
+        &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;40&quot; height=&quot;10&quot; fill=&quot;#080D1B&quot; /&gt;
+        &lt;rect x=&quot;40&quot; y=&quot;0&quot; width=&quot;24&quot; height=&quot;10&quot; fill=&quot;#B58938&quot; /&gt;
+        &lt;rect x=&quot;64&quot; y=&quot;0&quot; width=&quot;28&quot; height=&quot;10&quot; fill=&quot;#1B4332&quot; /&gt;
+        &lt;rect x=&quot;92&quot; y=&quot;0&quot; width=&quot;14&quot; height=&quot;10&quot; fill=&quot;#D4AA54&quot; /&gt;
+        &lt;rect x=&quot;106&quot; y=&quot;0&quot; width=&quot;14&quot; height=&quot;10&quot; fill=&quot;#8C2D19&quot; /&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;5&quot; x2=&quot;120&quot; y2=&quot;5&quot; stroke=&quot;#FAF9F6&quot; stroke-opacity=&quot;0.25&quot; stroke-width=&quot;1&quot; /&gt;
+      &lt;/pattern&gt;
+    &lt;/defs&gt;
+    &lt;rect x=&quot;0&quot; y=&quot;0&quot; width=&quot;1200&quot; height=&quot;10&quot; fill=&quot;url(#np-kente-weave)&quot; /&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+    &lt;div class=&quot;np-container&quot;&gt;
+      &lt;div class=&quot;np-footer-grid&quot;&gt;
+        &lt;div style=&quot;display:flex;gap:16px;align-items:flex-start;&quot;&gt;
+          &lt;div style=&quot;width:60px;height:60px;background:#080D1B;border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:4px;flex-shrink:0;&quot;&gt;
+            &lt;img src=&quot;https://ais-pre-gb7wwhyog6lidg6pim2vem-730083358569.europe-west1.run.app/assets/aistudio/IMG_20260515_214337_05740d2b.png&quot; alt=&quot;Neworth Prime Limited&quot; style=&quot;width:100%;height:100%;object-fit:contain;&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;div class=&quot;np-display&quot; style=&quot;font-size:20px;font-weight:600;color:#fff;&quot;&gt;Neworth Prime Limited&lt;/div&gt;
+            &lt;p style=&quot;font-size:12px;color:#a8a29e;margin:6px 0;&quot;&gt;Diversified business. Sustainable growth. Trusted partnerships.&lt;/p&gt;
+            &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#a8a29e;&quot;&gt;Reg. CS070500426 · TIN C0067102522&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin-bottom:10px;&quot;&gt;DIVISIONS&lt;/div&gt;
+          &lt;div style=&quot;margin-bottom:6px;font-size:14px;&quot;&gt;&lt;a href=&quot;#np-divisions&quot;&gt;Cake Farms&lt;/a&gt;&lt;/div&gt;&lt;div style=&quot;margin-bottom:6px;font-size:14px;&quot;&gt;&lt;a href=&quot;#np-divisions&quot;&gt;Eulogia Transport &amp;amp; Logistics&lt;/a&gt;&lt;/div&gt;&lt;div style=&quot;margin-bottom:6px;font-size:14px;&quot;&gt;&lt;a href=&quot;#np-divisions&quot;&gt;Doxa Prime Stores&lt;/a&gt;&lt;/div&gt;&lt;div style=&quot;margin-bottom:6px;font-size:14px;&quot;&gt;&lt;a href=&quot;#np-divisions&quot;&gt;Doxa Essentials&lt;/a&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div style=&quot;font-size:13px;line-height:1.6;&quot;&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#D4AA54;margin-bottom:10px;&quot;&gt;GHANA OPERATIONS&lt;/div&gt;
+          &lt;div&gt;House No. 35, Adjatekpor Street, Dansoman Estate, Accra, Ghana&lt;/div&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#a8a29e;&quot;&gt;GPS: GA-480-9368 · P.O. Box MP 297, Mamprobi–Accra GA/R&lt;/div&gt;
+          &lt;div style=&quot;margin-top:6px;&quot;&gt;Farm Estate: Agona Asafo Odumase, Central Region&lt;/div&gt;
+          &lt;div class=&quot;np-mono&quot; style=&quot;font-size:12px;color:#fff;margin-top:6px;&quot;&gt;+233 24 410 0909 · +233 55 919 4142&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div style=&quot;padding:20px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:#a8a29e;&quot;&gt;
+        &lt;span&gt;© 2026 Neworth Prime Limited. All rights reserved.&lt;/span&gt;
+        &lt;span&gt;Accra &amp;amp; Central Region, Republic of Ghana&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+  var root = document.getElementById(&#39;np-site-root&#39;);
+  if (!root) return;
+
+  var mobileBtn = document.getElementById(&#39;np-mobile-btn&#39;);
+  var mobileDrawer = document.getElementById(&#39;np-mobile-drawer&#39;);
+  if (mobileBtn &amp;&amp; mobileDrawer) {
+    mobileBtn.addEventListener(&#39;click&#39;, function () {
+      mobileDrawer.classList.toggle(&#39;open&#39;);
+    });
+    mobileDrawer.querySelectorAll(&#39;a&#39;).forEach(function (link) {
+      link.addEventListener(&#39;click&#39;, function () {
+        mobileDrawer.classList.remove(&#39;open&#39;);
+      });
+    });
+  }
+
+  var tabs = root.querySelectorAll(&#39;[data-np-filter]&#39;);
+  var cards = root.querySelectorAll(&#39;[data-np-division]&#39;);
+  var grid = document.getElementById(&#39;np-div-grid&#39;);
+
+  function applyFilter(filterId) {
+    tabs.forEach(function (t) {
+      t.classList.toggle(&#39;active&#39;, t.getAttribute(&#39;data-np-filter&#39;) === filterId);
+    });
+    var visibleCount = 0;
+    var singleCard = (filterId !== &#39;all&#39;);
+    cards.forEach(function (card) {
+      var show = filterId === &#39;all&#39; || card.getAttribute(&#39;data-np-division&#39;) === filterId;
+      if (show) {
+        card.style.display = &#39;&#39;;
+        visibleCount++;
+      } else {
+        card.style.display = &#39;none&#39;;
+      }
+    });
+    if (grid) {
+      grid.classList.toggle(&#39;single&#39;, singleCard &amp;&amp; visibleCount === 1);
+    }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener(&#39;click&#39;, function () {
+      applyFilter(tab.getAttribute(&#39;data-np-filter&#39;) || &#39;all&#39;);
+    });
+  });
+
+  root.querySelectorAll(&#39;[data-np-jump]&#39;).forEach(function (btn) {
+    btn.addEventListener(&#39;click&#39;, function () {
+      var targetId = btn.getAttribute(&#39;data-np-jump&#39;) || &#39;all&#39;;
+      applyFilter(targetId);
+      var sec = document.getElementById(&#39;np-divisions&#39;);
+      if (sec) sec.scrollIntoView({ behavior: &#39;smooth&#39; });
+    });
+  });
+
+  var divSelect = document.getElementById(&#39;np-f-division&#39;);
+  root.querySelectorAll(&#39;[data-np-enquire]&#39;).forEach(function (btn) {
+    btn.addEventListener(&#39;click&#39;, function () {
+      var divName = btn.getAttribute(&#39;data-np-enquire&#39;) || &#39;&#39;;
+      if (divSelect &amp;&amp; divName) divSelect.value = divName;
+      var contactSec = document.getElementById(&#39;np-contact&#39;);
+      if (contactSec) contactSec.scrollIntoView({ behavior: &#39;smooth&#39; });
+    });
+  });
+
+  var form = document.getElementById(&#39;np-enquiry-form&#39;);
+  var errBox = document.getElementById(&#39;np-form-error&#39;);
+  var successBox = document.getElementById(&#39;np-form-success&#39;);
+  if (form) {
+    form.addEventListener(&#39;submit&#39;, function (e) {
+      e.preventDefault();
+      var nameEl = document.getElementById(&#39;np-f-name&#39;);
+      var orgEl = document.getElementById(&#39;np-f-org&#39;);
+      var contactEl = document.getElementById(&#39;np-f-contact&#39;);
+      var msgEl = document.getElementById(&#39;np-f-message&#39;);
+      var nameVal = (nameEl &amp;&amp; nameEl.value || &#39;&#39;).trim();
+      var orgVal = (orgEl &amp;&amp; orgEl.value || &#39;&#39;).trim();
+      var contactVal = (contactEl &amp;&amp; contactEl.value || &#39;&#39;).trim();
+      var divVal = (divSelect &amp;&amp; divSelect.value) || &#39;General Corporate Enquiry&#39;;
+      var msgVal = (msgEl &amp;&amp; msgEl.value || &#39;&#39;).trim();
+
+      if (nameVal.length &lt; 2 || contactVal.length &lt; 5 || msgVal.length &lt; 10) {
+        if (errBox) {
+          errBox.textContent = &#39;Please complete your name, valid phone/email, and enquiry details.&#39;;
+          errBox.style.display = &#39;block&#39;;
+        }
+        return;
+      }
+      if (errBox) errBox.style.display = &#39;none&#39;;
+
+      var companyName = &quot;Neworth Prime Limited&quot;;
+      var primaryPhone = &quot;233244100909&quot;;
+      var corpEmail = &quot;neworthprime@outlook.com&quot;;
+      var summary = &#39;Hello &#39; + companyName + &#39;,\nDivision: &#39; + divVal + &#39;\nName: &#39; + nameVal + (orgVal ? &#39;\nOrganization: &#39; + orgVal : &#39;&#39;) + &#39;\nContact: &#39; + contactVal + &#39;\nEnquiry: &#39; + msgVal;
+      var waLink = document.getElementById(&#39;np-wa-dispatch&#39;);
+      var mailLink = document.getElementById(&#39;np-mail-dispatch&#39;);
+      var successText = document.getElementById(&#39;np-success-text&#39;);
+      if (waLink) waLink.setAttribute(&#39;href&#39;, &#39;https://wa.me/&#39; + encodeURIComponent(primaryPhone) + &#39;?text=&#39; + encodeURIComponent(summary));
+      if (mailLink) mailLink.setAttribute(&#39;href&#39;, &#39;mailto:&#39; + corpEmail + &#39;?subject=&#39; + encodeURIComponent(&#39;Business Enquiry - &#39; + divVal) + &#39;&amp;body=&#39; + encodeURIComponent(summary));
+      if (successText) successText.textContent = &#39;Thank you, &#39; + nameVal + &#39;. Send your &#39; + divVal + &#39; enquiry directly via WhatsApp or Email below.&#39;;
+      form.style.display = &#39;none&#39;;
+      if (successBox) successBox.style.display = &#39;block&#39;;
+    });
+  }
+})();
+&lt;/script&gt;</pre>
+</body>
+</html>
