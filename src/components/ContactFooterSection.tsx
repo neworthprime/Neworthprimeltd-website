@@ -18,6 +18,7 @@ interface ContactFooterSectionProps {
   divisions: DivisionItem[];
   selectedDivision: string;
   onOpenEditor: () => void;
+  onOpenStaffMail: () => void;
 }
 
 export function ContactFooterSection({
@@ -25,6 +26,7 @@ export function ContactFooterSection({
   divisions,
   selectedDivision,
   onOpenEditor,
+  onOpenStaffMail,
 }: ContactFooterSectionProps) {
   const [name, setName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -171,13 +173,17 @@ export function ContactFooterSection({
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-[#B58938] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs text-stone-500">Corporate Email</p>
+                    <p className="text-xs text-stone-500">Corporate &amp; Division Emails</p>
                     <a
                       href={`mailto:${siteSettings.email}`}
-                      className="font-medium text-[#080D1B] hover:underline"
+                      className="font-medium text-[#080D1B] hover:underline block"
                     >
                       {siteSettings.email}
                     </a>
+                    <p className="font-mono text-xs text-stone-600 mt-1 leading-relaxed">
+                      cakefarms@neworthprimeltd.com · logistics@neworthprimeltd.com ·
+                      stores@neworthprimeltd.com · essentials@neworthprimeltd.com
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -441,8 +447,16 @@ export function ContactFooterSection({
             <p>
               © {new Date().getFullYear()} {siteSettings.companyName}. All rights reserved.
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <span>Accra &amp; Central Region, Republic of Ghana</span>
+              <button
+                type="button"
+                onClick={onOpenStaffMail}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-stone-200 bg-[#1B4332] hover:bg-[#143326] border border-emerald-700/60 rounded-md transition-colors cursor-pointer"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#D4AA54]" />
+                <span>Staff Mail (@neworthprimeltd.com)</span>
+              </button>
               <button
                 type="button"
                 onClick={onOpenEditor}

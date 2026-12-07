@@ -167,6 +167,134 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["email", "role", "createdAt"]
+    },
+    "FarmActivityPost": {
+      "title": "FarmActivityPost",
+      "description": "Cake Farms field activity photo and caption from Agona Asafo Odumase.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Pineapple Cultivation",
+            "Livestock & Animal Care",
+            "Harvest & Processing",
+            "General Farm Update"
+          ]
+        },
+        "activityDate": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "caption": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "photoUrl": { "type": "string", "minLength": 1, "maxLength": 350000 },
+        "sortOrder": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "activityDate",
+        "location",
+        "caption",
+        "photoUrl",
+        "sortOrder",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "StaffDirectoryEntry": {
+      "title": "StaffDirectoryEntry",
+      "description": "Public-safe directory record for an official @neworthprimeltd.com mailbox (no personal login PII).",
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "division": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "handle",
+        "email",
+        "displayName",
+        "title",
+        "division",
+        "active",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "StaffAccount": {
+      "title": "StaffAccount",
+      "description": "Protected official @neworthprimeltd.com account mapping with linked Google login email.",
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "division": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "linkedGoogleEmail": { "type": "string", "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "handle",
+        "email",
+        "displayName",
+        "title",
+        "division",
+        "linkedGoogleEmail",
+        "active",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "StaffClaim": {
+      "title": "StaffClaim",
+      "description": "Verified Firebase Auth UID binding to an official @neworthprimeltd.com mailbox.",
+      "type": "object",
+      "properties": {
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "mailboxEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 120 },
+        "linkedGoogleEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["accountId", "mailboxEmail", "linkedGoogleEmail", "updatedAt"]
+    },
+    "StaffMessage": {
+      "title": "StaffMessage",
+      "description": "Internal company email message exchanged between @neworthprimeltd.com officials.",
+      "type": "object",
+      "properties": {
+        "fromEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 120 },
+        "fromName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "toEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 120 },
+        "toName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 4000 },
+        "readByRecipient": { "type": "boolean" },
+        "starred": { "type": "boolean" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fromEmail",
+        "fromName",
+        "toEmail",
+        "toName",
+        "subject",
+        "body",
+        "readByRecipient",
+        "starred",
+        "senderUid",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -185,6 +313,26 @@
     "/admins/{userId}": {
       "schema": { "$ref": "#/entities/AdminUser" },
       "description": "Administrator access registry."
+    },
+    "/farmActivities/{postId}": {
+      "schema": { "$ref": "#/entities/FarmActivityPost" },
+      "description": "Publicly readable Cake Farms activity photo updates; postable, editable, and removable strictly by verified administrators."
+    },
+    "/staffDirectory/{accountId}": {
+      "schema": { "$ref": "#/entities/StaffDirectoryEntry" },
+      "description": "Official @neworthprimeltd.com staff directory visible to signed-in verified users; managed by verified administrators."
+    },
+    "/staffAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/StaffAccount" },
+      "description": "Protected staff account Google SSO bindings; readable only by admin or the matched owner."
+    },
+    "/staffClaims/{userId}": {
+      "schema": { "$ref": "#/entities/StaffClaim" },
+      "description": "Verified UID-to-mailbox claim verified against staffAccounts."
+    },
+    "/staffMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/StaffMessage" },
+      "description": "Private @neworthprimeltd.com internal mail messages accessible only to sender, recipient, or admin."
     }
   }
 }

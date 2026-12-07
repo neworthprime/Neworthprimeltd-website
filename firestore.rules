@@ -184,12 +184,144 @@ service cloud.firestore {
       data.status in ['new', 'reviewed', 'archived'];
     }
 
+    function isClaimedStaff() {
+      return isVerifiedUser() &&
+        exists(/databases/$(database)/documents/staffClaims/$(request.auth.uid));
+    }
+
+    function myClaimedMailbox() {
+      return get(/databases/$(database)/documents/staffClaims/$(request.auth.uid)).data.mailboxEmail;
+    }
+
     function isValidAdminUser(data) {
       return data.keys().hasAll(['email', 'role', 'createdAt']) &&
       data.keys().hasOnly(['email', 'role', 'createdAt']) &&
       isValidStr(data.email, 3, 120) &&
       data.role == 'admin' &&
       data.createdAt == request.time;
+    }
+
+    function isValidFarmPost(data) {
+      return data.keys().hasAll([
+        'title', 'category', 'activityDate', 'location', 'caption',
+        'photoUrl', 'sortOrder', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title', 'category', 'activityDate', 'location', 'caption',
+        'photoUrl', 'sortOrder', 'updatedBy', 'updatedAt'
+      ]) &&
+      isValidStr(data.title, 2, 140) &&
+      data.category in [
+        'Pineapple Cultivation',
+        'Livestock & Animal Care',
+        'Harvest & Processing',
+        'General Farm Update'
+      ] &&
+      isValidStr(data.activityDate, 2, 40) &&
+      isValidStr(data.location, 2, 120) &&
+      isValidStr(data.caption, 5, 600) &&
+      isValidStr(data.photoUrl, 1, 350000) &&
+      data.sortOrder is number &&
+      data.sortOrder >= 0 &&
+      data.sortOrder <= 1000 &&
+      data.updatedBy == request.auth.uid &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidStaffDirectoryEntry(data) {
+      return data.keys().hasAll([
+        'handle', 'email', 'displayName', 'title', 'division', 'active', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'handle', 'email', 'displayName', 'title', 'division', 'active', 'updatedBy', 'updatedAt'
+      ]) &&
+      isValidStr(data.handle, 2, 64) &&
+      data.handle.matches('^[a-z0-9._\\-]+$') &&
+      isValidStr(data.email, 5, 120) &&
+      data.email.matches('^[a-z0-9._\\-]+@neworthprimeltd\\.com$') &&
+      isValidStr(data.displayName, 2, 120) &&
+      isValidStr(data.title, 2, 120) &&
+      isValidStr(data.division, 2, 120) &&
+      data.active is bool &&
+      data.updatedBy == request.auth.uid &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidStaffAccount(data) {
+      return data.keys().hasAll([
+        'handle', 'email', 'displayName', 'title', 'division',
+        'linkedGoogleEmail', 'active', 'updatedBy', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'handle', 'email', 'displayName', 'title', 'division',
+        'linkedGoogleEmail', 'active', 'updatedBy', 'updatedAt'
+      ]) &&
+      isValidStr(data.handle, 2, 64) &&
+      data.handle.matches('^[a-z0-9._\\-]+$') &&
+      isValidStr(data.email, 5, 120) &&
+      data.email.matches('^[a-z0-9._\\-]+@neworthprimeltd\\.com$') &&
+      isValidStr(data.displayName, 2, 120) &&
+      isValidStr(data.title, 2, 120) &&
+      isValidStr(data.division, 2, 120) &&
+      data.linkedGoogleEmail is string &&
+      data.linkedGoogleEmail.size() <= 120 &&
+      data.active is bool &&
+      data.updatedBy == request.auth.uid &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidStaffClaim(data) {
+      return data.keys().hasAll(['accountId', 'mailboxEmail', 'linkedGoogleEmail', 'updatedAt']) &&
+      data.keys().hasOnly(['accountId', 'mailboxEmail', 'linkedGoogleEmail', 'updatedAt']) &&
+      isValidId(data.accountId) &&
+      isValidStr(data.mailboxEmail, 5, 120) &&
+      data.mailboxEmail.matches('^[a-z0-9._\\-]+@neworthprimeltd\\.com$') &&
+      isValidStr(data.linkedGoogleEmail, 3, 120) &&
+      data.updatedAt == request.time;
+    }
+
+    function isValidStaffMessageCreate(data) {
+      return data.keys().hasAll([
+        'fromEmail', 'fromName', 'toEmail', 'toName',
+        'subject', 'body', 'readByRecipient', 'starred', 'senderUid', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'fromEmail', 'fromName', 'toEmail', 'toName',
+        'subject', 'body', 'readByRecipient', 'starred', 'senderUid', 'createdAt'
+      ]) &&
+      isValidStr(data.fromEmail, 5, 120) &&
+      data.fromEmail.matches('^[a-z0-9._\\-]+@neworthprimeltd\\.com$') &&
+      isValidStr(data.fromName, 2, 120) &&
+      isValidStr(data.toEmail, 5, 120) &&
+      data.toEmail.matches('^[a-z0-9._\\-]+@neworthprimeltd\\.com$') &&
+      isValidStr(data.toName, 2, 120) &&
+      isValidStr(data.subject, 2, 200) &&
+      isValidStr(data.body, 2, 4000) &&
+      data.readByRecipient == false &&
+      data.starred == false &&
+      data.senderUid == request.auth.uid &&
+      data.createdAt == request.time;
+    }
+
+    function isValidStaffMessageUpdate(data) {
+      return data.keys().hasAll([
+        'fromEmail', 'fromName', 'toEmail', 'toName',
+        'subject', 'body', 'readByRecipient', 'starred', 'senderUid', 'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'fromEmail', 'fromName', 'toEmail', 'toName',
+        'subject', 'body', 'readByRecipient', 'starred', 'senderUid', 'createdAt'
+      ]) &&
+      data.fromEmail == existing().fromEmail &&
+      data.fromName == existing().fromName &&
+      data.toEmail == existing().toEmail &&
+      data.toName == existing().toName &&
+      data.subject == existing().subject &&
+      data.body == existing().body &&
+      data.senderUid == existing().senderUid &&
+      data.createdAt == existing().createdAt &&
+      data.readByRecipient is bool &&
+      data.starred is bool;
     }
 
     // --- Collection Rules ---
@@ -232,6 +364,18 @@ service cloud.firestore {
       allow delete: if isVerifiedUser() && isValidId(divisionId) && isAdmin();
     }
 
+    match /farmActivities/{postId} {
+      allow get: if isValidId(postId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(postId) && isValidFarmPost(incoming()) && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(postId) && isValidFarmPost(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'activityDate', 'location', 'caption',
+          'photoUrl', 'sortOrder', 'updatedBy', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(postId) && isAdmin();
+    }
+
     match /inquiries/{inquiryId} {
       allow get: if isVerifiedUser() && isValidId(inquiryId) && isAdmin();
       allow list: if isVerifiedUser() && isAdmin();
@@ -247,6 +391,77 @@ service cloud.firestore {
       allow create: if isVerifiedUser() && isValidId(userId) && isValidAdminUser(incoming()) && isAdmin();
       allow update: if false;
       allow delete: if isVerifiedUser() && isValidId(userId) && isAdmin();
+    }
+
+    match /staffDirectory/{accountId} {
+      allow get: if isVerifiedUser() && isValidId(accountId);
+      allow list: if isVerifiedUser();
+      allow create: if isVerifiedUser() && isValidId(accountId) &&
+        isValidStaffDirectoryEntry(incoming()) && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(accountId) &&
+        isValidStaffDirectoryEntry(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'handle', 'email', 'displayName', 'title', 'division', 'active', 'updatedBy', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(accountId) && isAdmin();
+    }
+
+    match /staffAccounts/{accountId} {
+      allow get: if isVerifiedUser() && isValidId(accountId) && (
+        isAdmin() ||
+        (existing().active == true && existing().linkedGoogleEmail == request.auth.token.email)
+      );
+      allow list: if isVerifiedUser() && (
+        isAdmin() ||
+        (resource.data.active == true && resource.data.linkedGoogleEmail == request.auth.token.email)
+      );
+      allow create: if isVerifiedUser() && isValidId(accountId) &&
+        isValidStaffAccount(incoming()) && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(accountId) &&
+        isValidStaffAccount(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'handle', 'email', 'displayName', 'title', 'division',
+          'linkedGoogleEmail', 'active', 'updatedBy', 'updatedAt'
+        ]) && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(accountId) && isAdmin();
+    }
+
+    match /staffClaims/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isVerifiedUser() && isAdmin();
+      allow create, update: if isVerifiedUser() && isValidId(userId) && isValidStaffClaim(incoming()) && (
+        isAdmin() ||
+        (
+          request.auth.uid == userId &&
+          incoming().linkedGoogleEmail == request.auth.token.email &&
+          exists(/databases/$(database)/documents/staffAccounts/$(incoming().accountId)) &&
+          get(/databases/$(database)/documents/staffAccounts/$(incoming().accountId)).data.active == true &&
+          get(/databases/$(database)/documents/staffAccounts/$(incoming().accountId)).data.linkedGoogleEmail == request.auth.token.email &&
+          get(/databases/$(database)/documents/staffAccounts/$(incoming().accountId)).data.email == incoming().mailboxEmail
+        )
+      );
+      allow delete: if isVerifiedUser() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+    }
+
+    match /staffMessages/{messageId} {
+      allow get: if isVerifiedUser() && isValidId(messageId) && (
+        isAdmin() ||
+        (isClaimedStaff() && (existing().toEmail == myClaimedMailbox() || existing().fromEmail == myClaimedMailbox()))
+      );
+      allow list: if isVerifiedUser() && (
+        isAdmin() ||
+        (isClaimedStaff() && (resource.data.toEmail == myClaimedMailbox() || resource.data.fromEmail == myClaimedMailbox()))
+      );
+      allow create: if isVerifiedUser() && isValidId(messageId) && isValidStaffMessageCreate(incoming()) && (
+        isAdmin() ||
+        (isClaimedStaff() && incoming().fromEmail == myClaimedMailbox())
+      );
+      allow update: if isVerifiedUser() && isValidId(messageId) && isValidStaffMessageUpdate(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['readByRecipient', 'starred']) && (
+          isAdmin() ||
+          (isClaimedStaff() && (existing().toEmail == myClaimedMailbox() || existing().fromEmail == myClaimedMailbox()))
+        );
+      allow delete: if isVerifiedUser() && isValidId(messageId) && isAdmin();
     }
   }
 }

@@ -35,7 +35,7 @@ The built-in generator (`generateSiteBuilderCode`) outputs a self-contained bund
   - Hero 2x2 mosaic jump buttons (`[data-np-jump]`) that filter and scroll to `#np-divisions`
   - Division filter tabs (`[data-np-filter]`) switching between 2-column grid and single-division spotlight view
   - Division enquiry buttons (`[data-np-enquire]`) pre-selecting the division in `#np-enquiry-form`
-  - Client-side form validation and dynamic WhatsApp (`https://wa.me/233244100909`) and Mailto (`neworthprime@outlook.com`) dispatch links.
+  - Client-side form validation and dynamic WhatsApp (`https://wa.me/233244100909`) and Mailto (`info@neworthprimeltd.com`) dispatch links.
 
 ### Exporting a Word Document (`.doc`)
 Click **Manage Site Content** in the footer, open the **Site Builder Script** tab, verify your **Hosted Asset Base URL**, and click **Download .doc Guide** to generate `Neworth_Prime_Website_Script_Documentation.doc` containing the asset table, installation steps, and the full copy-and-paste script reflecting all live edits.

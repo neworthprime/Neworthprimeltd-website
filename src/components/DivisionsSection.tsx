@@ -90,7 +90,7 @@ export function DivisionsSection({
             return (
               <article
                 key={division.id}
-                className={`bg-white border border-stone-200 rounded-lg overflow-hidden flex flex-col ${
+                className={`group bg-white border border-stone-200/90 shadow-xs rounded-xl overflow-hidden flex flex-col ${
                   isSingleFocus ? 'lg:grid lg:grid-cols-12' : ''
                 }`}
               >
@@ -106,7 +106,7 @@ export function DivisionsSection({
                     src={division.photo}
                     alt={division.photoAlt}
                     loading="lazy"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     fallbackTitle={division.name}
                     fallbackSubtitle={`${division.location} · ${division.region}`}
                   />
@@ -172,18 +172,28 @@ export function DivisionsSection({
                     </ul>
                   </div>
 
-                  <div className="pt-5 border-t border-stone-200 flex flex-wrap items-center justify-between gap-4">
+                  <div className="pt-5 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
                     <p className="text-xs italic text-stone-500">
                       “{division.tagline}”
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => onSelectDivisionForQuote(division.name)}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58938]"
-                    >
-                      <span>Enquire with {division.shortName}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {division.id === 'cake-farms' && (
+                        <a
+                          href="#farm-updates"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-[#1B4332] bg-[#FAF9F6] border border-[#1B4332]/30 hover:bg-[#1B4332] hover:text-white rounded-md transition-colors duration-150 whitespace-nowrap"
+                        >
+                          <span>Farm Field Photos</span>
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onSelectDivisionForQuote(division.name)}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58938]"
+                      >
+                        <span>Enquire with {division.shortName}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>

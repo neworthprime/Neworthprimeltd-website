@@ -1,4 +1,4 @@
-import { ChangeEvent, useEffect, useState } from 'react';
+import { ChangeEvent, useCallback, useEffect, useState } from 'react';
 import { User } from 'firebase/auth';
 import {
   Check,
@@ -20,21 +20,28 @@ import { generateSiteBuilderCode, generateSiteBuilderDoc } from '../utils/siteBu
 import {
   AVAILABLE_ASSET_PRESETS,
   DEFAULT_DIVISIONS,
+  DEFAULT_FARM_ACTIVITIES,
   DEFAULT_SITE_SETTINGS,
+  DEFAULT_STAFF_ACCOUNTS,
   DivisionItem,
+  FarmActivityPost,
   InquiryRecord,
   isSafeAssetUrl,
   SiteSettingsData,
+  StaffAccount,
 } from '../data/companyData';
 import {
   deleteDivisionFromCloud,
   deleteInquiry,
   loadAdminInquiries,
+  loadAllStaffAccountsForAdmin,
   publishFullSiteToCloud,
   saveDivisionToCloud,
   saveSiteSettingsToCloud,
+  seedDefaultStaffAccounts,
   updateInquiryStatus,
 } from '../services/siteContentService';
+import { StaffAccountsManager } from './StaffAccountsManager';
 
 interface SiteEditorDrawerProps {
   isOpen: boolean;
@@ -45,10 +52,11 @@ interface SiteEditorDrawerProps {
   onSignOut: () => Promise<void>;
   siteSettings: SiteSettingsData;
   divisions: DivisionItem[];
+  farmPosts?: FarmActivityPost[];
   onApplyLocalUpdate: (settings: SiteSettingsData, divisions: DivisionItem[]) => void;
 }
 
-type EditorTab = 'identity' | 'divisions' | 'governance' | 'inquiries' | 'builder';
+type EditorTab = 'identity' | 'divisions' | 'governance' | 'staff' | 'inquiries' | 'builder';
 
 export function SiteEditorDrawer({
   isOpen,
@@ -59,6 +67,7 @@ export function SiteEditorDrawer({
   onSignOut,
   siteSettings,
   divisions,
+  farmPosts = DEFAULT_FARM_ACTIVITIES,
   onApplyLocalUpdate,
 }: SiteEditorDrawerProps) {
   const [activeTab, setActiveTab] = useState<EditorTab>('identity');
@@ -67,6 +76,8 @@ export function SiteEditorDrawer({
   const [selectedDivisionId, setSelectedDivisionId] = useState<string>(divisions[0]?.id || '');
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
+  const [staffAccounts, setStaffAccounts] = useState<StaffAccount[]>(DEFAULT_STAFF_ACCOUNTS);
+  const [loadingStaff, setLoadingStaff] = useState(false);
   const [saving, setSaving] = useState(false);
   const [assetBaseUrl, setAssetBaseUrl] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.origin : ''
@@ -88,6 +99,25 @@ export function SiteEditorDrawer({
     }
   }, [divisions, selectedDivisionId]);
 
+  const refreshStaffAccounts = useCallback(async () => {
+    if (!user || !isAdmin) return;
+    setLoadingStaff(true);
+    try {
+      let rows = await loadAllStaffAccountsForAdmin();
+      if (rows.length === 0) {
+        await seedDefaultStaffAccounts(user.uid);
+        rows = await loadAllStaffAccountsForAdmin();
+      }
+      if (rows.length > 0) {
+        setStaffAccounts(rows);
+      }
+    } catch {
+      setFeedback({ type: 'error', text: 'Unable to load official staff email accounts.' });
+    } finally {
+      setLoadingStaff(false);
+    }
+  }, [user, isAdmin]);
+
   useEffect(() => {
     if (isOpen && activeTab === 'inquiries' && isAdmin) {
       setLoadingInquiries(true);
@@ -98,7 +128,10 @@ export function SiteEditorDrawer({
         })
         .finally(() => setLoadingInquiries(false));
     }
-  }, [isOpen, activeTab, isAdmin]);
+    if (isOpen && activeTab === 'staff' && isAdmin) {
+      void refreshStaffAccounts();
+    }
+  }, [isOpen, activeTab, isAdmin, refreshStaffAccounts]);
 
   if (!isOpen) return null;
 
@@ -112,8 +145,7 @@ export function SiteEditorDrawer({
 
   const handleSaveSettings = async () => {
     if (!user || !isAdmin) {
-      onApplyLocalUpdate(draftSettings, draftDivisions);
-      showToast('success', 'Preview updated locally. Sign in as admin to publish permanently.');
+      showToast('error', 'Only the verified site Administrator can publish site changes.');
       return;
     }
 
@@ -132,8 +164,7 @@ export function SiteEditorDrawer({
   const handleSaveCurrentDivision = async () => {
     if (!activeDivision) return;
     if (!user || !isAdmin) {
-      onApplyLocalUpdate(draftSettings, draftDivisions);
-      showToast('success', 'Division preview updated locally. Sign in as admin to publish.');
+      showToast('error', 'Only the verified site Administrator can modify divisions.');
       return;
     }
 
@@ -150,6 +181,10 @@ export function SiteEditorDrawer({
   };
 
   const handleAddDivision = () => {
+    if (!user || !isAdmin) {
+      showToast('error', 'Only the verified site Administrator can add divisions.');
+      return;
+    }
     const nextNumber = draftDivisions.length + 1;
     const paddedIndex = nextNumber < 10 ? `0${nextNumber}` : String(nextNumber);
     const newId = `division-${Date.now()}`;
@@ -178,6 +213,10 @@ export function SiteEditorDrawer({
   };
 
   const handleDeleteDivision = async (divisionId: string) => {
+    if (!user || !isAdmin) {
+      showToast('error', 'Only the verified site Administrator can remove divisions.');
+      return;
+    }
     if (draftDivisions.length <= 1) {
       showToast('error', 'At least one division must remain on the website.');
       return;
@@ -187,27 +226,26 @@ export function SiteEditorDrawer({
     setSelectedDivisionId(updated[0].id);
     onApplyLocalUpdate(draftSettings, updated);
 
-    if (user && isAdmin) {
-      setSaving(true);
-      try {
-        await deleteDivisionFromCloud(divisionId);
-        showToast('success', 'Division removed from live site.');
-      } catch {
-        showToast('error', 'Removed locally, but cloud deletion failed.');
-      } finally {
-        setSaving(false);
-      }
+    setSaving(true);
+    try {
+      await deleteDivisionFromCloud(divisionId);
+      showToast('success', 'Division removed from live site.');
+    } catch {
+      showToast('error', 'Removed locally, but cloud deletion failed.');
+    } finally {
+      setSaving(false);
     }
   };
 
   const updateActiveDivision = (patch: Partial<DivisionItem>) => {
-    if (!activeDivision) return;
+    if (!isAdmin || !activeDivision) return;
     setDraftDivisions((prev) =>
       prev.map((d) => (d.id === activeDivision.id ? { ...d, ...patch } : d))
     );
   };
 
   const handleExportJson = () => {
+    if (!user || !isAdmin) return;
     const payload = JSON.stringify(
       { siteSettings: draftSettings, divisions: draftDivisions },
       null,
@@ -223,6 +261,10 @@ export function SiteEditorDrawer({
   };
 
   const handleImportJson = (e: ChangeEvent<HTMLInputElement>) => {
+    if (!user || !isAdmin) {
+      showToast('error', 'Only the verified site Administrator can import site backups.');
+      return;
+    }
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
@@ -262,6 +304,10 @@ export function SiteEditorDrawer({
   };
 
   const handleResetDefaults = () => {
+    if (!user || !isAdmin) {
+      showToast('error', 'Only the verified site Administrator can restore site defaults.');
+      return;
+    }
     setDraftSettings(DEFAULT_SITE_SETTINGS);
     setDraftDivisions(DEFAULT_DIVISIONS);
     onApplyLocalUpdate(DEFAULT_SITE_SETTINGS, DEFAULT_DIVISIONS);
@@ -305,12 +351,12 @@ export function SiteEditorDrawer({
               </span>
               <span className="text-stone-400">·</span>
               <span className={isAdmin ? 'font-semibold text-[#1B4332]' : 'text-amber-700'}>
-                {isAdmin ? 'Verified Admin Editor' : 'Read-only preview (not admin)'}
+                {isAdmin ? 'Verified Admin Editor' : 'Admin sign-in required for changes & uploads'}
               </span>
             </div>
           ) : (
             <p className="text-xs text-stone-600">
-              Sign in with your authorized Google account to publish updates live.
+              Sign in with the verified administrator Google account to manage or upload site content.
             </p>
           )}
 
@@ -350,29 +396,32 @@ export function SiteEditorDrawer({
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="px-6 py-2.5 bg-[#F2EFE9] border-b border-stone-200 flex flex-wrap gap-1.5 shrink-0">
-          {[
-            { id: 'identity', label: 'Hero & Identity' },
-            { id: 'divisions', label: `Divisions (${draftDivisions.length})` },
-            { id: 'governance', label: 'Leadership & Contact' },
-            { id: 'inquiries', label: 'Enquiries & Backup' },
-            { id: 'builder', label: 'Site Builder Script' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id as EditorTab)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-[#080D1B] text-white'
-                  : 'text-stone-700 hover:bg-white/70'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        {/* Navigation Tabs (Admin Only) */}
+        {isAdmin && (
+          <div className="px-6 py-2.5 bg-[#F2EFE9] border-b border-stone-200 flex flex-wrap gap-1.5 shrink-0">
+            {[
+              { id: 'identity', label: 'Hero & Identity' },
+              { id: 'divisions', label: `Divisions (${draftDivisions.length})` },
+              { id: 'governance', label: 'Leadership & Contact' },
+              { id: 'staff', label: 'Staff Emails' },
+              { id: 'inquiries', label: 'Enquiries & Backup' },
+              { id: 'builder', label: 'Site Builder Script' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id as EditorTab)}
+                className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-[#080D1B] text-white'
+                    : 'text-stone-700 hover:bg-white/70'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Feedback Banner */}
         {feedback && (
@@ -391,7 +440,44 @@ export function SiteEditorDrawer({
 
         {/* Scrollable Editor Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
-          {activeTab === 'identity' && (
+          {!isAdmin ? (
+            <div className="bg-white border border-stone-200 rounded-lg p-8 text-center space-y-4 my-6">
+              <p className="font-mono text-[11px] text-[#B58938] tracking-wider uppercase">
+                RESTRICTED ADMINISTRATIVE CONSOLE
+              </p>
+              <h3 className="font-display text-3xl font-semibold text-[#080D1B]">
+                {user ? 'Administrator Access Only' : 'Administrator Sign-In Required'}
+              </h3>
+              <p className="text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
+                {user
+                  ? `Signed in as ${user.email}. All website content edits, farm photo uploads, division changes, and @neworthprimeltd.com email assignments are permitted strictly for the verified company Administrator.`
+                  : 'All website content edits, farm photo uploads, division changes, and @neworthprimeltd.com email assignments are restricted strictly to the verified Neworth Prime Limited Administrator.'}
+              </p>
+              <div className="pt-2 flex justify-center gap-3">
+                {user ? (
+                  <button
+                    type="button"
+                    onClick={onSignOut}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Sign Out &amp; Switch Account</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onSignIn}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
+                  >
+                    <LogIn className="w-3.5 h-3.5" />
+                    <span>Admin Sign In with Google</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <>
+              {activeTab === 'identity' && (
             <div className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -587,7 +673,7 @@ export function SiteEditorDrawer({
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
-                  <span>{isAdmin ? 'Save & Publish Identity' : 'Preview Identity Changes'}</span>
+                  <span>Save &amp; Publish Identity</span>
                 </button>
               </div>
             </div>
@@ -853,7 +939,7 @@ export function SiteEditorDrawer({
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer disabled:opacity-50"
                     >
                       <Save className="w-4 h-4" />
-                      <span>{isAdmin ? 'Save & Publish Division' : 'Preview Division'}</span>
+                      <span>Save &amp; Publish Division</span>
                     </button>
                   </div>
                 </div>
@@ -1040,9 +1126,46 @@ export function SiteEditorDrawer({
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
-                  <span>{isAdmin ? 'Save & Publish Contact & Governance' : 'Preview Changes'}</span>
+                  <span>Save &amp; Publish Contact &amp; Governance</span>
                 </button>
               </div>
+            </div>
+          )}
+
+          {activeTab === 'staff' && (
+            <div className="space-y-4">
+              {!isAdmin ? (
+                <div className="bg-white border border-stone-200 rounded-lg p-6 text-center space-y-3">
+                  <p className="font-display text-2xl font-semibold text-[#080D1B]">
+                    Admin Sign-In Required
+                  </p>
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Sign in with your verified administrator Google account to create official{' '}
+                    <span className="font-mono">@neworthprimeltd.com</span> email addresses by
+                    designation and assign them to company officials.
+                  </p>
+                  {!user && (
+                    <button
+                      type="button"
+                      onClick={onSignIn}
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
+                    >
+                      <LogIn className="w-3.5 h-3.5" />
+                      <span>Admin Sign In with Google</span>
+                    </button>
+                  )}
+                </div>
+              ) : loadingStaff ? (
+                <p className="text-xs text-stone-500">Loading staff email accounts...</p>
+              ) : (
+                <StaffAccountsManager
+                  user={user}
+                  isAdmin={isAdmin}
+                  accounts={staffAccounts}
+                  onRefresh={refreshStaffAccounts}
+                  compact
+                />
+              )}
             </div>
           )}
 
@@ -1229,7 +1352,8 @@ export function SiteEditorDrawer({
                     draftSettings,
                     draftDivisions,
                     assetBaseUrl,
-                    exportMode
+                    exportMode,
+                    farmPosts
                   );
                   return (
                     <>
@@ -1284,7 +1408,8 @@ export function SiteEditorDrawer({
                                 draftSettings,
                                 draftDivisions,
                                 assetBaseUrl,
-                                exportMode
+                                exportMode,
+                                farmPosts
                               );
                               const blob = new Blob(['\ufeff', docContent], {
                                 type: 'application/msword;charset=utf-8',
@@ -1325,6 +1450,8 @@ export function SiteEditorDrawer({
                 })()}
               </div>
             </div>
+          )}
+            </>
           )}
         </div>
       </div>

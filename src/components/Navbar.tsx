@@ -12,6 +12,7 @@ export function Navbar({ siteSettings, onRequestQuote }: NavbarProps) {
 
   const navLinks = [
     { label: 'Divisions', href: '#divisions' },
+    { label: 'Farm Updates', href: '#farm-updates' },
     { label: 'Footprint', href: '#footprint' },
     { label: 'Leadership', href: '#leadership' },
     { label: 'Contact', href: '#contact' },

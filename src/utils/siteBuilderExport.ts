@@ -1,4 +1,12 @@
-import { CORE_VALUES, DivisionItem, isSafeAssetUrl, SiteSettingsData } from '../data/companyData';
+import {
+  CORE_VALUES,
+  DEFAULT_FARM_ACTIVITIES,
+  DivisionItem,
+  FarmActivityPost,
+  isSafeAssetUrl,
+  isSafePhotoOrAssetUrl,
+  SiteSettingsData,
+} from '../data/companyData';
 
 function escapeHtml(value: string): string {
   return value
@@ -11,6 +19,10 @@ function escapeHtml(value: string): string {
 
 export function resolveAssetUrl(pathOrUrl: string, assetBaseUrl: string): string {
   const trimmed = pathOrUrl.trim();
+  if (!isSafePhotoOrAssetUrl(trimmed)) return '';
+  if (trimmed.startsWith('data:image/')) {
+    return trimmed;
+  }
   if (!isSafeAssetUrl(trimmed)) return '';
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
     return trimmed;
@@ -174,6 +186,14 @@ const SCOPED_CSS = `
 .np-cap-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; font-size: 14px; color: #44403c; }
 .np-cap-list li { display: flex; gap: 8px; align-items: flex-start; }
 .np-card-footer { padding-top: 18px; border-top: 1px solid #e7e5e4; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.np-farm-pillars { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #e7e5e4; border-radius: 8px; background: #FAF9F6; overflow: hidden; }
+.np-farm-pillar { padding: 18px 20px; border-right: 1px solid #e7e5e4; }
+.np-farm-pillar:last-child { border-right: none; }
+@media (max-width: 960px) { .np-farm-pillars { grid-template-columns: repeat(2, 1fr); } .np-farm-pillar { border-bottom: 1px solid #e7e5e4; } }
+@media (max-width: 640px) { .np-farm-pillars { grid-template-columns: 1fr; } .np-farm-pillar { border-right: none; } }
+.np-farm-grid { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 960px) { .np-farm-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .np-farm-grid { grid-template-columns: 1fr; } }
 
 /* Dark Regional Footprint Section */
 .np-dark-band { background: #080D1B; color: #fff; scroll-margin-top: 64px; }
@@ -202,12 +222,34 @@ export function generateSiteBuilderCode(
   settings: SiteSettingsData,
   divisions: DivisionItem[],
   assetBaseUrl: string,
-  mode: 'embed' | 'standalone'
+  mode: 'embed' | 'standalone',
+  farmPosts: FarmActivityPost[] = DEFAULT_FARM_ACTIVITIES
 ): string {
   const heroPhotoUrl = resolveAssetUrl(settings.heroPhoto, assetBaseUrl);
   const mainLogoUrl = resolveAssetUrl(settings.mainLogo, assetBaseUrl);
   const topFour = divisions.slice(0, 4);
   const divCountStr = divisions.length < 10 ? `0${divisions.length} Divisions` : `${divisions.length} Divisions`;
+
+  const farmCardsHtml = farmPosts
+    .map((p) => {
+      const photo = escapeHtml(resolveAssetUrl(p.photoUrl, assetBaseUrl));
+      return `
+        <article class="np-card" style="background:#FAF9F6;">
+          <div class="np-card-photo" style="position:relative;">
+            <img src="${photo}" alt="${escapeHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer" />
+            <div style="position:absolute;inset:auto 0 0 0;padding:12px;background:linear-gradient(to top,rgba(8,13,27,0.82),transparent);display:flex;justify-content:space-between;font-size:11px;color:#fff;">
+              <span class="np-mono" style="color:#D4AA54;">${escapeHtml(p.category)}</span>
+              <span class="np-mono">${escapeHtml(p.activityDate)}</span>
+            </div>
+          </div>
+          <div style="padding:20px;">
+            <h3 class="np-display" style="font-size:22px;font-weight:600;color:#080D1B;margin:0 0 6px;">${escapeHtml(p.title)}</h3>
+            <div style="font-size:12px;color:#78716c;margin-bottom:10px;">${escapeHtml(p.location)}</div>
+            <p style="font-size:14px;color:#44403c;line-height:1.6;margin:0;">${escapeHtml(p.caption)}</p>
+          </div>
+        </article>`;
+    })
+    .join('\n');
 
   const mosaicHtml = topFour
     .map((d) => {
@@ -317,6 +359,7 @@ export function generateSiteBuilderCode(
       </a>
       <nav class="np-nav" aria-label="Primary navigation">
         <a href="#np-divisions">Divisions</a>
+        <a href="#np-farm-updates">Farm Updates</a>
         <a href="#np-footprint">Footprint</a>
         <a href="#np-leadership">Leadership</a>
         <a href="#np-contact">Contact</a>
@@ -328,6 +371,7 @@ export function generateSiteBuilderCode(
     </div>
     <div id="np-mobile-drawer" class="np-mobile-drawer">
       <a href="#np-divisions">Divisions</a>
+      <a href="#np-farm-updates">Farm Updates</a>
       <a href="#np-footprint">Footprint</a>
       <a href="#np-leadership">Leadership</a>
       <a href="#np-contact">Contact</a>
@@ -392,6 +436,40 @@ export function generateSiteBuilderCode(
         <div class="np-tabs" role="tablist">${tabsHtml}</div>
       </div>
       <div id="np-div-grid" class="np-div-grid">${divisionCardsHtml}</div>
+    </div>
+  </section>
+
+  <section id="np-farm-updates" class="np-section" style="background:#fff;border-top:1px solid #e7e5e4;">
+    <div class="np-container">
+      <div class="np-section-header">
+        <div>
+          <p class="np-kicker">CAKE FARMS · MODERN AGRITECH &amp; FIELD JOURNAL</p>
+          <h2 class="np-h2">Modernized pineapple &amp; livestock operations in Agona Asafo Odumase.</h2>
+        </div>
+      </div>
+      <div class="np-farm-pillars">
+        <div class="np-farm-pillar">
+          <div class="np-mono" style="font-size:12px;color:#B58938;">01</div>
+          <div style="font-size:14px;font-weight:600;color:#080D1B;margin-top:6px;">Solar Drip Fertigation</div>
+          <div style="font-size:12px;color:#57534e;margin-top:4px;line-height:1.5;">Polyethylene mulched beds fed by solar-pumped micro-drip laterals.</div>
+        </div>
+        <div class="np-farm-pillar">
+          <div class="np-mono" style="font-size:12px;color:#B58938;">02</div>
+          <div style="font-size:14px;font-weight:600;color:#080D1B;margin-top:6px;">Bio-Secure Livestock Housing</div>
+          <div style="font-size:12px;color:#57534e;margin-top:4px;line-height:1.5;">Ventilated slatted pens with automated drinkers and herd health logs.</div>
+        </div>
+        <div class="np-farm-pillar">
+          <div class="np-mono" style="font-size:12px;color:#B58938;">03</div>
+          <div style="font-size:14px;font-weight:600;color:#080D1B;margin-top:6px;">Solar Packhouse Grading</div>
+          <div style="font-size:12px;color:#57534e;margin-top:4px;line-height:1.5;">Stainless sorting tables, digital scaling, and ventilated Grade-A crates.</div>
+        </div>
+        <div class="np-farm-pillar">
+          <div class="np-mono" style="font-size:12px;color:#B58938;">04</div>
+          <div style="font-size:14px;font-weight:600;color:#080D1B;margin-top:6px;">Batch Field Traceability</div>
+          <div style="font-size:12px;color:#57534e;margin-top:4px;line-height:1.5;">Documented Agona Asafo Odumase harvest loads linked to Eulogia fleet.</div>
+        </div>
+      </div>
+      <div class="np-farm-grid">${farmCardsHtml}</div>
     </div>
   </section>
 
@@ -508,7 +586,8 @@ export function generateSiteBuilderCode(
         </div>
 
         <div style="padding-top:16px;border-top:1px solid #e7e5e4;font-size:14px;color:#44403c;">
-          <p style="margin:0 0 8px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(settings.email)}">${escapeHtml(settings.email)}</a></p>
+          <p style="margin:0 0 6px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(settings.email)}">${escapeHtml(settings.email)}</a></p>
+          <p class="np-mono" style="margin:0 0 8px;font-size:12px;color:#57534e;">cakefarms@neworthprimeltd.com · logistics@neworthprimeltd.com · stores@neworthprimeltd.com · essentials@neworthprimeltd.com</p>
           <p style="margin:0;"><strong>Head Office:</strong> ${escapeHtml(settings.registeredAddress)} (GPS: <span class="np-mono">${escapeHtml(settings.digitalAddress)}</span>)</p>
         </div>
       </div>
@@ -722,9 +801,10 @@ export function generateSiteBuilderDoc(
   settings: SiteSettingsData,
   divisions: DivisionItem[],
   assetBaseUrl: string,
-  mode: 'embed' | 'standalone'
+  mode: 'embed' | 'standalone',
+  farmPosts: FarmActivityPost[] = DEFAULT_FARM_ACTIVITIES
 ): string {
-  const fullScript = generateSiteBuilderCode(settings, divisions, assetBaseUrl, mode);
+  const fullScript = generateSiteBuilderCode(settings, divisions, assetBaseUrl, mode, farmPosts);
   const heroPhotoUrl = resolveAssetUrl(settings.heroPhoto, assetBaseUrl);
   const mainLogoUrl = resolveAssetUrl(settings.mainLogo, assetBaseUrl);
   const generatedDate = new Date().toLocaleDateString('en-GB', {
