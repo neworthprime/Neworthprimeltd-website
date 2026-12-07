@@ -239,7 +239,6 @@ export function generateSiteBuilderCode(
             <img src="${photo}" alt="${escapeHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer" />
             <div style="position:absolute;inset:auto 0 0 0;padding:12px;background:linear-gradient(to top,rgba(8,13,27,0.82),transparent);display:flex;justify-content:space-between;font-size:11px;color:#fff;">
               <span class="np-mono" style="color:#D4AA54;">${escapeHtml(p.category)}</span>
-              <span class="np-mono">${escapeHtml(p.activityDate)}</span>
             </div>
           </div>
           <div style="padding:20px;">
