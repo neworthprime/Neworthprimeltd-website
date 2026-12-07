@@ -29,7 +29,6 @@ export function LeadershipSection({ siteSettings }: LeadershipSectionProps) {
       value: `${siteSettings.incorporatedDate} · ${siteSettings.registeredIn}`,
     },
     { label: 'Registered Office', value: siteSettings.registeredAddress },
-    { label: 'GhanaPost Digital GPS', value: siteSettings.digitalAddress, mono: true },
     { label: 'Postal Address', value: siteSettings.postalAddress },
     { label: 'Industrial Classification', value: siteSettings.isicCode },
   ];

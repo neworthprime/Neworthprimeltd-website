@@ -187,7 +187,7 @@ export function ContactFooterSection({
                     <p className="text-xs text-stone-500">Greater Accra Head Office</p>
                     <p className="font-medium text-[#080D1B]">{siteSettings.registeredAddress}</p>
                     <p className="font-mono text-xs text-stone-500 mt-0.5 tabular-nums">
-                      Digital GPS: {siteSettings.digitalAddress} · {siteSettings.postalAddress}
+                      {siteSettings.postalAddress}
                     </p>
                   </div>
                 </div>
@@ -426,7 +426,7 @@ export function ContactFooterSection({
               </p>
               <p className="text-stone-300">{siteSettings.registeredAddress}</p>
               <p className="font-mono text-xs text-stone-400 tabular-nums">
-                GPS: {siteSettings.digitalAddress} · {siteSettings.postalAddress}
+                {siteSettings.postalAddress}
               </p>
               <p className="text-stone-300 pt-1">
                 Farm Estate: Agona Asafo Odumase, Central Region

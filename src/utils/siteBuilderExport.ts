@@ -548,7 +548,6 @@ export function generateSiteBuilderCode(
         <div class="np-dl-row"><span style="color:#78716c;">Company Type</span><strong style="color:#080D1B;">${escapeHtml(settings.companyType)}</strong></div>
         <div class="np-dl-row"><span style="color:#78716c;">Incorporated</span><strong style="color:#080D1B;">${escapeHtml(settings.incorporatedDate)} · ${escapeHtml(settings.registeredIn)}</strong></div>
         <div class="np-dl-row"><span style="color:#78716c;">Registered Office</span><strong style="color:#080D1B;text-align:right;">${escapeHtml(settings.registeredAddress)}</strong></div>
-        <div class="np-dl-row"><span style="color:#78716c;">GhanaPost Digital GPS</span><strong class="np-mono" style="color:#080D1B;">${escapeHtml(settings.digitalAddress)}</strong></div>
         <div class="np-dl-row"><span style="color:#78716c;">Postal Address</span><strong style="color:#080D1B;">${escapeHtml(settings.postalAddress)}</strong></div>
         <div class="np-dl-row"><span style="color:#78716c;">Industrial Classification</span><strong style="color:#080D1B;text-align:right;">${escapeHtml(settings.isicCode)}</strong></div>
       </div>
@@ -587,7 +586,7 @@ export function generateSiteBuilderCode(
         <div style="padding-top:16px;border-top:1px solid #e7e5e4;font-size:14px;color:#44403c;">
           <p style="margin:0 0 6px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(settings.email)}">${escapeHtml(settings.email)}</a></p>
           <p class="np-mono" style="margin:0 0 8px;font-size:12px;color:#57534e;">cakefarms@neworthprimeltd.com · logistics@neworthprimeltd.com · stores@neworthprimeltd.com · essentials@neworthprimeltd.com</p>
-          <p style="margin:0;"><strong>Head Office:</strong> ${escapeHtml(settings.registeredAddress)} (GPS: <span class="np-mono">${escapeHtml(settings.digitalAddress)}</span>)</p>
+          <p style="margin:0;"><strong>Head Office:</strong> ${escapeHtml(settings.registeredAddress)}</p>
         </div>
       </div>
 
@@ -656,7 +655,7 @@ export function generateSiteBuilderCode(
         <div style="font-size:13px;line-height:1.6;">
           <div class="np-mono" style="font-size:12px;color:#D4AA54;margin-bottom:10px;">GHANA OPERATIONS</div>
           <div>${escapeHtml(settings.registeredAddress)}</div>
-          <div class="np-mono" style="font-size:12px;color:#a8a29e;">GPS: ${escapeHtml(settings.digitalAddress)} · ${escapeHtml(settings.postalAddress)}</div>
+          <div class="np-mono" style="font-size:12px;color:#a8a29e;">${escapeHtml(settings.postalAddress)}</div>
           <div style="margin-top:6px;">Farm Estate: Agona Asafo Odumase, Central Region</div>
           <div class="np-mono" style="font-size:12px;color:#fff;margin-top:6px;">${escapeHtml(settings.primaryPhoneDisplay)} · ${escapeHtml(settings.secondaryPhoneDisplay)}</div>
         </div>
@@ -854,7 +853,7 @@ export function generateSiteBuilderDoc(
   <h2>1. Corporate Profile &amp; Active Divisions</h2>
   <p>This document records the complete, self-contained HTML, CSS, and JavaScript code required to reproduce the <strong>${escapeHtml(settings.companyName)}</strong> website inside external site builders or static web hosting.</p>
   <ul>
-    <li><strong>Registered Office:</strong> ${escapeHtml(settings.registeredAddress)} (Digital GPS: ${escapeHtml(settings.digitalAddress)})</li>
+    <li><strong>Registered Office:</strong> ${escapeHtml(settings.registeredAddress)}</li>
     <li><strong>Postal Address:</strong> ${escapeHtml(settings.postalAddress)}</li>
     <li><strong>Phone &amp; WhatsApp:</strong> ${escapeHtml(settings.primaryPhoneDisplay)} / ${escapeHtml(settings.secondaryPhoneDisplay)}</li>
     <li><strong>Email:</strong> ${escapeHtml(settings.email)}</li>
