@@ -1,42 +1,21 @@
-import { ChangeEvent, FormEvent, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowUpRight,
-  Camera,
-  Check,
   ChevronLeft,
   ChevronRight,
   ClipboardCheck,
   Droplets,
-  Edit3,
-  ImagePlus,
   MapPin,
   PackageCheck,
-  Plus,
   ShieldCheck,
   Sprout,
-  Trash2,
   X,
 } from 'lucide-react';
-import {
-  AVAILABLE_ASSET_PRESETS,
-  FarmActivityPost,
-  isSafePhotoOrAssetUrl,
-} from '../data/companyData';
-import {
-  AuthUser,
-  compressImageToDataUrl,
-  deleteFarmActivity,
-  saveFarmActivity,
-} from '../services/siteContentService';
-import { AdminAuthPanel } from './AdminAuthPanel';
+import { FarmActivityPost } from '../data/companyData';
 import { SmartImage } from './SmartImage';
 
 interface FarmActivitiesSectionProps {
   posts: FarmActivityPost[];
-  user: AuthUser | null;
-  canManageFarmPhotos: boolean;
-  onAuthenticated: (user: AuthUser) => void;
-  onPostsChange: (nextPosts: FarmActivityPost[]) => void;
 }
 
 const CATEGORIES: Array<'All' | FarmActivityPost['category']> = [
@@ -74,31 +53,9 @@ const MODERN_PRACTICE_PILLARS = [
   },
 ];
 
-export function FarmActivitiesSection({
-  posts,
-  user,
-  canManageFarmPhotos,
-  onAuthenticated,
-  onPostsChange,
-}: FarmActivitiesSectionProps) {
+export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<'All' | FarmActivityPost['category']>('All');
   const [selectedPost, setSelectedPost] = useState<FarmActivityPost | null>(null);
-  const [editorModalOpen, setEditorModalOpen] = useState(false);
-  const [editingPostId, setEditingPostId] = useState<string | null>(null);
-
-  const [title, setTitle] = useState('');
-  const [category, setCategory] = useState<FarmActivityPost['category']>('Pineapple Cultivation');
-  const [activityDate, setActivityDate] = useState(() =>
-    new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })
-  );
-  const [location, setLocation] = useState('Agona Asafo Odumase, Central Region');
-  const [caption, setCaption] = useState('');
-  const [photoUrl, setPhotoUrl] = useState('');
-  const [sortOrder, setSortOrder] = useState<number>(1);
-  const [processingPhoto, setProcessingPhoto] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [formError, setFormError] = useState('');
-  const [statusMessage, setStatusMessage] = useState('');
 
   const filteredPosts =
     activeCategory === 'All'
@@ -116,117 +73,6 @@ export function FarmActivitiesSection({
     if (filteredPosts.length === 0 || selectedIndex < 0) return;
     const nextIdx = (selectedIndex + delta + filteredPosts.length) % filteredPosts.length;
     setSelectedPost(filteredPosts[nextIdx]);
-  };
-
-  const openCreateModal = () => {
-    setEditingPostId(null);
-    setTitle('');
-    setCategory('Pineapple Cultivation');
-    setActivityDate(
-      new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-    );
-    setLocation('Agona Asafo Odumase, Central Region');
-    setCaption('');
-    setPhotoUrl('');
-    setSortOrder(posts.length + 1);
-    setFormError('');
-    setEditorModalOpen(true);
-  };
-
-  const openEditModal = (post: FarmActivityPost) => {
-    setEditingPostId(post.id);
-    setTitle(post.title);
-    setCategory(post.category);
-    setActivityDate(post.activityDate);
-    setLocation(post.location);
-    setCaption(post.caption);
-    setPhotoUrl(post.photoUrl);
-    setSortOrder(post.sortOrder);
-    setFormError('');
-    setEditorModalOpen(true);
-  };
-
-  const handleFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setFormError('');
-    setProcessingPhoto(true);
-    try {
-      const compressed = await compressImageToDataUrl(file);
-      setPhotoUrl(compressed);
-    } catch (err) {
-      setFormError(err instanceof Error ? err.message : 'Unable to process image file.');
-    } finally {
-      setProcessingPhoto(false);
-    }
-  };
-
-  const handleSavePost = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setFormError('');
-
-    if (!user || !canManageFarmPhotos) {
-      setFormError('Only the verified site Administrator can publish or modify farm updates.');
-      return;
-    }
-
-    if (title.trim().length < 2) {
-      setFormError('Please enter a short descriptive title for the farm activity.');
-      return;
-    }
-
-    if (caption.trim().length < 5) {
-      setFormError('Please include a brief field description (at least 5 characters).');
-      return;
-    }
-
-    if (!isSafePhotoOrAssetUrl(photoUrl)) {
-      setFormError('Please upload a farm photo from your device or enter a valid https:// photo URL.');
-      return;
-    }
-
-    const postId = editingPostId || `farm_${Date.now()}`;
-    const payload: FarmActivityPost = {
-      id: postId,
-      title: title.trim(),
-      category,
-      activityDate: activityDate.trim() || 'Recent',
-      location: location.trim() || 'Agona Asafo Odumase, Central Region',
-      caption: caption.trim(),
-      photoUrl: photoUrl.trim(),
-      sortOrder: Number(sortOrder) || 1,
-      updatedAtText: 'Just now',
-    };
-
-    setSaving(true);
-    try {
-      const updatedPosts = await saveFarmActivity(payload);
-      onPostsChange(updatedPosts);
-      setEditorModalOpen(false);
-      setStatusMessage(
-        editingPostId
-          ? 'Farm activity photo updated and published.'
-          : 'New farming activity photo published.'
-      );
-      window.setTimeout(() => setStatusMessage(''), 4500);
-    } catch {
-      setFormError('Unable to publish photo update. Only the verified Administrator can upload or edit farm photos.');
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleDeletePost = async (postId: string) => {
-    if (!user || !canManageFarmPhotos) return;
-    try {
-      const updatedPosts = await deleteFarmActivity(postId);
-      onPostsChange(updatedPosts);
-      if (selectedPost?.id === postId) setSelectedPost(null);
-      setStatusMessage('Farm activity photo removed.');
-      window.setTimeout(() => setStatusMessage(''), 4000);
-    } catch {
-      setStatusMessage('Could not delete post from server.');
-    }
   };
 
   return (
@@ -254,19 +100,6 @@ export function FarmActivitiesSection({
               Central-to-Accra harvests.
             </p>
           </div>
-
-          {canManageFarmPhotos && (
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={openCreateModal}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#143326] rounded-md transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Camera className="w-4 h-4 text-[#D4AA54]" />
-                <span>Post / Update Farm Photo</span>
-              </button>
-            </div>
-          )}
         </div>
 
         {/* Modern Agritech Systems Strip */}
@@ -315,17 +148,9 @@ export function FarmActivitiesSection({
             ))}
           </div>
 
-          <div className="flex items-center gap-4">
-            {statusMessage && (
-              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1B4332]">
-                <Check className="w-4 h-4" />
-                <span>{statusMessage}</span>
-              </p>
-            )}
-            <p className="font-mono text-xs text-stone-500 tabular-nums">
-              {filteredPosts.length} {filteredPosts.length === 1 ? 'field report' : 'field reports'}
-            </p>
-          </div>
+          <p className="font-mono text-xs text-stone-500 tabular-nums">
+            {filteredPosts.length} {filteredPosts.length === 1 ? 'field report' : 'field reports'}
+          </p>
         </div>
 
         {/* Empty State or Bento Grid */}
@@ -334,19 +159,9 @@ export function FarmActivitiesSection({
             <p className="font-display text-2xl font-semibold text-[#080D1B] mb-2">
               No field updates in this category yet
             </p>
-            <p className="text-sm text-stone-600 mb-5">
-              Only the verified site Administrator can publish new field photographs here.
+            <p className="text-sm text-stone-600">
+              Select another field category above to inspect Cake Farms operations.
             </p>
-            {canManageFarmPhotos && (
-              <button
-                type="button"
-                onClick={openCreateModal}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#080D1B] rounded-md cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Farm Photo</span>
-              </button>
-            )}
           </div>
         ) : (
           <div className="mt-8 space-y-7">
@@ -407,27 +222,6 @@ export function FarmActivitiesSection({
                       <span>View Field Photo</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
-
-                    {canManageFarmPhotos && (
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(featuredPost)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#080D1B] hover:text-[#1B4332] cursor-pointer"
-                        >
-                          <Edit3 className="w-3.5 h-3.5" />
-                          <span>Update</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDeletePost(featuredPost.id)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-red-700 hover:underline cursor-pointer"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          <span>Remove</span>
-                        </button>
-                      </div>
-                    )}
                   </div>
                 </div>
               </article>
@@ -477,27 +271,6 @@ export function FarmActivitiesSection({
                         </p>
                       </div>
                     </div>
-
-                    {canManageFarmPhotos && (
-                      <div className="px-5 py-3 border-t border-stone-200 bg-white flex items-center justify-between gap-2">
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(post)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#080D1B] hover:text-[#1B4332] cursor-pointer"
-                        >
-                          <Edit3 className="w-3.5 h-3.5" />
-                          <span>Update Photo / Caption</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDeletePost(post.id)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-red-700 hover:underline cursor-pointer"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          <span>Remove</span>
-                        </button>
-                      </div>
-                    )}
                   </article>
                 ))}
               </div>
@@ -571,211 +344,6 @@ export function FarmActivitiesSection({
               <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
                 {selectedPost.caption}
               </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Upload / Update Farm Photo Modal */}
-      {editorModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Post or update farming activity photo"
-        >
-          <div className="bg-[#FAF9F6] rounded-xl max-w-xl w-full max-h-[92vh] flex flex-col border border-stone-300 shadow-2xl overflow-hidden">
-            <div className="px-6 py-4 bg-[#080D1B] text-white flex items-center justify-between gap-4">
-              <div>
-                <p className="font-mono text-[11px] text-[#D4AA54]">
-                  CAKE FARMS FIELD REPORTER
-                </p>
-                <h3 className="font-display text-2xl font-semibold">
-                  {editingPostId ? 'Update Farm Activity Photo' : 'Post New Farm Activity'}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setEditorModalOpen(false)}
-                aria-label="Close modal"
-                className="w-9 h-9 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-6 overflow-y-auto space-y-4">
-              {!user || !canManageFarmPhotos ? (
-                <AdminAuthPanel
-                  onAuthenticated={onAuthenticated}
-                  title="Administrator Sign-In Required"
-                  subtitle={
-                    user
-                      ? `Signed in as ${user.email}. Only the authorized Administrator (admin@neworthprimeltd.com) may upload, update, or delete Cake Farms photos.`
-                      : 'Sign in as admin@neworthprimeltd.com to upload, update, or delete Cake Farms photos.'
-                  }
-                />
-              ) : (
-                <form onSubmit={handleSavePost} className="space-y-4">
-                  {formError && (
-                    <div
-                      role="alert"
-                      className="px-4 py-2.5 text-xs text-red-900 bg-red-50 border border-red-200 rounded-md"
-                    >
-                      {formError}
-                    </div>
-                  )}
-
-                  {/* Photo Upload + Preview */}
-                  <div className="bg-white border border-stone-200 rounded-lg p-4 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <label className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#143326] rounded-md cursor-pointer">
-                        <ImagePlus className="w-4 h-4" />
-                        <span>
-                          {processingPhoto ? 'Optimizing photo...' : 'Upload Photo from Device'}
-                        </span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={handleFileUpload}
-                          className="hidden"
-                        />
-                      </label>
-                      <span className="text-[11px] text-stone-500">
-                        Auto-compressed for fast Ghanaian mobile loading
-                      </span>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-semibold text-stone-600 mb-1">
-                        Or paste HTTPS photo URL / choose preset
-                      </label>
-                      <input
-                        type="text"
-                        value={photoUrl}
-                        onChange={(e) => setPhotoUrl(e.target.value)}
-                        placeholder="https://... or /src/assets/images/..."
-                        className="w-full px-3 py-2 text-xs font-mono bg-[#FAF9F6] border border-stone-300 rounded-md"
-                      />
-                      <select
-                        value=""
-                        onChange={(e) => {
-                          if (e.target.value) setPhotoUrl(e.target.value);
-                        }}
-                        className="mt-1.5 w-full px-2.5 py-1.5 text-[11px] bg-[#F2EFE9] border border-stone-300 rounded-md"
-                      >
-                        <option value="">Choose built-in site image...</option>
-                        {AVAILABLE_ASSET_PRESETS.slice(0, 11).map((asset) => (
-                          <option key={asset.url} value={asset.url}>
-                            {asset.label}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    {photoUrl && isSafePhotoOrAssetUrl(photoUrl) && (
-                      <div className="aspect-[16/9] rounded-md overflow-hidden border border-stone-200 bg-stone-100">
-                        <img
-                          src={photoUrl}
-                          alt="Selected farm activity preview"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Activity Title *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={title}
-                      onChange={(e) => setTitle(e.target.value)}
-                      placeholder="e.g. Solar Drip Irrigation Inspection & Livestock Feeding"
-                      className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Activity Category
-                    </label>
-                    <select
-                      value={category}
-                      onChange={(e) =>
-                        setCategory(e.target.value as FarmActivityPost['category'])
-                      }
-                      className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
-                    >
-                      <option value="Pineapple Cultivation">Pineapple Cultivation</option>
-                      <option value="Livestock & Animal Care">Livestock &amp; Animal Care</option>
-                      <option value="Harvest & Processing">Harvest &amp; Processing</option>
-                      <option value="General Farm Update">General Farm Update</option>
-                    </select>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="sm:col-span-2">
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
-                        Farm Location
-                      </label>
-                      <input
-                        type="text"
-                        value={location}
-                        onChange={(e) => setLocation(e.target.value)}
-                        className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-stone-700 mb-1">
-                        Display Order
-                      </label>
-                      <input
-                        type="number"
-                        min={1}
-                        max={999}
-                        value={sortOrder}
-                        onChange={(e) => setSortOrder(Number(e.target.value) || 1)}
-                        className="w-full px-3 py-2 text-sm font-mono bg-white border border-stone-300 rounded-md"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Field Caption / Notes *
-                    </label>
-                    <textarea
-                      rows={3}
-                      required
-                      value={caption}
-                      onChange={(e) => setCaption(e.target.value)}
-                      placeholder="Describe the drip irrigation stage, livestock housing care, or packhouse grading..."
-                      className="w-full px-3 py-2 text-sm bg-white border border-stone-300 rounded-md"
-                    />
-                  </div>
-
-                  <div className="pt-2 flex items-center justify-end gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setEditorModalOpen(false)}
-                      className="px-4 py-2 text-xs font-semibold text-stone-700 bg-stone-200 hover:bg-stone-300 rounded-md cursor-pointer"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={saving || processingPhoto}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#143326] rounded-md cursor-pointer disabled:opacity-50"
-                    >
-                      <Check className="w-4 h-4" />
-                      <span>{saving ? 'Publishing...' : 'Publish Farm Photo'}</span>
-                    </button>
-                  </div>
-                </form>
-              )}
             </div>
           </div>
         </div>
