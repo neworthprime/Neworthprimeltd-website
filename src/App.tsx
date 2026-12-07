@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { Edit3, Mail } from 'lucide-react';
 import {
   DEFAULT_DIVISIONS,
@@ -10,12 +9,12 @@ import {
   SiteSettingsData,
   StaffDirectoryEntry,
 } from './data/companyData';
-import { auth, googleProvider } from './lib/firebase';
 import {
-  checkIsAdminUser,
+  AuthUser,
+  isAdminAuthUser,
   loadFarmActivities,
   loadPublicSiteContent,
-  resolveStaffSession,
+  logoutSession,
 } from './services/siteContentService';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -35,9 +34,10 @@ export default function App() {
   const [activeDivisionFilter, setActiveDivisionFilter] = useState<string>('all');
   const [editorOpen, setEditorOpen] = useState(false);
   const [staffMailOpen, setStaffMailOpen] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(null);
   const [staffMailbox, setStaffMailbox] = useState<StaffDirectoryEntry | null>(null);
+
+  const isAdmin = isAdminAuthUser(user);
 
   useEffect(() => {
     void loadPublicSiteContent().then(({ settings, divisions: loadedDivisions }) => {
@@ -45,33 +45,10 @@ export default function App() {
       setDivisions(loadedDivisions);
     });
     void loadFarmActivities().then(({ posts }) => {
-      setFarmPosts(posts);
-    });
-  }, []);
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-      setUser(currentUser);
-      if (currentUser) {
-        let adminStatus = false;
-        try {
-          adminStatus = await checkIsAdminUser(currentUser);
-          setIsAdmin(adminStatus);
-        } catch {
-          setIsAdmin(false);
-        }
-        try {
-          const { mailbox } = await resolveStaffSession(currentUser, adminStatus);
-          setStaffMailbox(mailbox);
-        } catch {
-          setStaffMailbox(null);
-        }
-      } else {
-        setIsAdmin(false);
-        setStaffMailbox(null);
+      if (posts.length > 0) {
+        setFarmPosts(posts);
       }
     });
-    return unsubscribe;
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -91,12 +68,27 @@ export default function App() {
     scrollToSection('divisions');
   };
 
-  const handleSignIn = async () => {
-    await signInWithPopup(auth, googleProvider);
+  const handleAuthenticated = (nextUser: AuthUser, mailbox?: StaffDirectoryEntry | null) => {
+    setUser(nextUser);
+    if (mailbox) {
+      setStaffMailbox(mailbox);
+    } else if (nextUser.role === 'admin') {
+      setStaffMailbox({
+        id: 'admin-office',
+        handle: 'admin',
+        email: nextUser.email,
+        displayName: 'Neworth Prime Site Administrator',
+        title: 'System & Corporate Administrator',
+        division: 'Executive Office',
+        active: true,
+      });
+    }
   };
 
-  const handleSignOut = async () => {
-    await signOut(auth);
+  const handleSignOut = () => {
+    logoutSession();
+    setUser(null);
+    setStaffMailbox(null);
   };
 
   const canManageFarmPhotos = isAdmin;
@@ -127,7 +119,7 @@ export default function App() {
           posts={farmPosts}
           user={user}
           canManageFarmPhotos={canManageFarmPhotos}
-          onSignIn={handleSignIn}
+          onAuthenticated={(nextUser) => handleAuthenticated(nextUser)}
           onPostsChange={setFarmPosts}
         />
         <GhanaFootprintSection siteSettings={siteSettings} />
@@ -170,7 +162,7 @@ export default function App() {
         onClose={() => setEditorOpen(false)}
         user={user}
         isAdmin={isAdmin}
-        onSignIn={handleSignIn}
+        onAuthenticated={(nextUser) => handleAuthenticated(nextUser)}
         onSignOut={handleSignOut}
         siteSettings={siteSettings}
         divisions={divisions}
@@ -187,7 +179,7 @@ export default function App() {
         user={user}
         isAdmin={isAdmin}
         siteSettings={siteSettings}
-        onSignIn={handleSignIn}
+        onAuthenticated={handleAuthenticated}
         onSignOut={handleSignOut}
         onMailboxResolved={setStaffMailbox}
       />

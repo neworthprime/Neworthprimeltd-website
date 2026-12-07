@@ -1,5 +1,4 @@
 import { FormEvent, useState } from 'react';
-import { User } from 'firebase/auth';
 import {
   Briefcase,
   Check,
@@ -14,8 +13,10 @@ import {
   DESIGNATION_PRESETS,
   STAFF_DOMAIN,
   StaffAccount,
+  StaffAccountWritePayload,
 } from '../data/companyData';
 import {
+  AuthUser,
   buildOfficialEmail,
   deleteStaffAccount,
   sanitizeStaffHandle,
@@ -25,7 +26,7 @@ import {
 } from '../services/siteContentService';
 
 interface StaffAccountsManagerProps {
-  user: User | null;
+  user: AuthUser | null;
   isAdmin: boolean;
   accounts: StaffAccount[];
   onRefresh: () => Promise<void>;
@@ -52,7 +53,7 @@ export function StaffAccountsManager({
   onSelectRecipient,
   compact = false,
 }: StaffAccountsManagerProps) {
-  const [editingAccount, setEditingAccount] = useState<StaffAccount | null>(null);
+  const [editingAccount, setEditingAccount] = useState<StaffAccountWritePayload | null>(null);
   const [selectedPreset, setSelectedPreset] = useState<string>(DESIGNATION_PRESETS[6].designation);
   const [namingConvention, setNamingConvention] = useState<'designation' | 'name'>('designation');
   const [manualHandleOverride, setManualHandleOverride] = useState(false);
@@ -76,7 +77,7 @@ export function StaffAccountsManager({
       displayName: '',
       title: initialPreset.designation,
       division: initialPreset.division,
-      linkedGoogleEmail: '',
+      password: '',
       active: true,
     });
   };
@@ -89,8 +90,14 @@ export function StaffAccountsManager({
     setNamingConvention('designation');
     setManualHandleOverride(true);
     setEditingAccount({
-      ...entry,
-      linkedGoogleEmail: entry.linkedGoogleEmail || '',
+      id: entry.id,
+      handle: entry.handle,
+      email: entry.email,
+      displayName: entry.displayName,
+      title: entry.title,
+      division: entry.division,
+      active: entry.active,
+      password: '',
     });
   };
 
@@ -170,7 +177,7 @@ export function StaffAccountsManager({
     const cleanHandle = sanitizeStaffHandle(editingAccount.handle || editingAccount.email);
     const cleanTitle = editingAccount.title.trim();
     const cleanName = editingAccount.displayName.trim();
-    const cleanGoogleEmail = editingAccount.linkedGoogleEmail.trim().toLowerCase();
+    const rawPassword = editingAccount.password || '';
 
     if (cleanHandle.length < 2) {
       showBanner('error', `Enter a valid email handle (at least 2 characters before @${STAFF_DOMAIN}).`);
@@ -184,8 +191,8 @@ export function StaffAccountsManager({
       showBanner('error', 'Enter the assigned official’s full name or desk name.');
       return;
     }
-    if (cleanGoogleEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanGoogleEmail)) {
-      showBanner('error', 'Enter a valid Google login email address for the assigned official.');
+    if (rawPassword && rawPassword.length < 8) {
+      showBanner('error', 'Staff mailbox password must be at least 8 characters long.');
       return;
     }
 
@@ -193,20 +200,20 @@ export function StaffAccountsManager({
       editingAccount.id ||
       `${cleanHandle.replace(/[^a-z0-9_-]/g, '-')}-${Date.now().toString(36).slice(-4)}`;
 
-    const payload: StaffAccount = {
+    const payload: StaffAccountWritePayload = {
       id: accountId,
       handle: cleanHandle,
       email: buildOfficialEmail(cleanHandle),
       displayName: cleanName,
       title: cleanTitle,
       division: editingAccount.division || 'Headquarters · Dansoman',
-      linkedGoogleEmail: cleanGoogleEmail,
       active: editingAccount.active,
+      ...(rawPassword ? { password: rawPassword } : {}),
     };
 
     setSaving(true);
     try {
-      await saveStaffAccount(payload, user.uid);
+      await saveStaffAccount(payload);
       setEditingAccount(null);
       showBanner(
         'success',
@@ -226,8 +233,8 @@ export function StaffAccountsManager({
       await deleteStaffAccount(entry.id);
       showBanner('success', `Removed ${entry.email} (${entry.title}) from company directory.`);
       await onRefresh();
-    } catch {
-      showBanner('error', 'Could not delete staff email account.');
+    } catch (err) {
+      showBanner('error', err instanceof Error ? err.message : 'Could not delete staff email account.');
     }
   };
 
@@ -240,7 +247,7 @@ export function StaffAccountsManager({
           </h3>
           <p className="text-xs text-stone-600">
             {isAdmin
-              ? 'Create official mailboxes by designation and assign each address to an official’s Google sign-in.'
+              ? 'Create official mailboxes by designation and set each official’s @neworthprimeltd.com access password.'
               : 'Active company email handles across executive governance and all four operating divisions.'}
           </p>
         </div>
@@ -425,27 +432,32 @@ export function StaffAccountsManager({
               </p>
             </div>
 
-            {/* Linked Google Login Email */}
+            {/* Staff Portal Password Assignment */}
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold text-stone-700 mb-1">
-                Official&apos;s Google Sign-In Email (assigns @neworthprimeltd.com mailbox access)
+                Staff Mailbox Sign-In Password (for @{STAFF_DOMAIN} portal access)
               </label>
               <input
-                type="email"
-                value={editingAccount.linkedGoogleEmail}
+                type="password"
+                value={editingAccount.password || ''}
                 onChange={(e) =>
                   setEditingAccount({
                     ...editingAccount,
-                    linkedGoogleEmail: e.target.value,
+                    password: e.target.value,
                   })
                 }
-                placeholder="official.name@gmail.com (enter to grant official access immediately)"
+                placeholder={
+                  editingAccount.id
+                    ? 'Leave blank to keep existing password, or enter new password (min 8 chars)'
+                    : 'Set initial password (minimum 8 characters)'
+                }
                 className="w-full px-3 py-2 text-xs font-mono bg-white border border-stone-300 rounded-md"
               />
               <p className="text-[11px] text-stone-500 mt-1">
-                When that official signs in with Google, they automatically open{' '}
-                <span className="font-mono">{buildOfficialEmail(editingAccount.handle)}</span>.
-                Reassigning this field to a new official revokes the previous official&apos;s access.
+                The assigned official signs directly into{' '}
+                <span className="font-mono">{buildOfficialEmail(editingAccount.handle)}</span> using
+                this password inside Staff Mail. Note: staff mailboxes cannot edit website content or
+                upload farm photos.
               </p>
             </div>
           </div>
@@ -511,11 +523,11 @@ export function StaffAccountsManager({
 
               {isAdmin && (
                 <p className="text-[11px] text-stone-500 mt-1">
-                  Assigned Google Login:{' '}
-                  {entry.linkedGoogleEmail ? (
-                    <span className="font-mono text-[#1B4332]">{entry.linkedGoogleEmail}</span>
+                  Portal Access:{' '}
+                  {entry.hasPassword ? (
+                    <span className="font-mono text-[#1B4332]">Password Configured</span>
                   ) : (
-                    <span className="italic text-stone-400">Unassigned (desk ready)</span>
+                    <span className="italic text-stone-400">Desk created (set password to activate login)</span>
                   )}
                 </p>
               )}
@@ -570,10 +582,10 @@ export function StaffAccountsManager({
         </p>
         <p>
           All designation accounts created above operate immediately for official company messaging
-          inside this portal. To also receive and send external internet mail (e.g. from Gmail or
-          external clients) at <span className="font-mono">@{STAFF_DOMAIN}</span>, configure MX,
-          SPF, and DKIM DNS records at your domain registrar using Google Workspace, Microsoft 365,
-          or Zoho Mail for <span className="font-mono">neworthprimeltd.com</span>.
+          inside this portal. To also receive and send external internet mail at{' '}
+          <span className="font-mono">@{STAFF_DOMAIN}</span>, configure MX, SPF, and DKIM DNS
+          records at your domain registrar using Zoho Mail, Microsoft 365, or corporate mail hosting
+          for <span className="font-mono">neworthprimeltd.com</span>.
         </p>
       </div>
     </div>

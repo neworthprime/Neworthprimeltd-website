@@ -1,5 +1,4 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
-import { User } from 'firebase/auth';
 import {
   ArrowUpRight,
   Calendar,
@@ -11,7 +10,6 @@ import {
   Droplets,
   Edit3,
   ImagePlus,
-  LogIn,
   MapPin,
   PackageCheck,
   Plus,
@@ -26,17 +24,19 @@ import {
   isSafePhotoOrAssetUrl,
 } from '../data/companyData';
 import {
+  AuthUser,
   compressImageToDataUrl,
   deleteFarmActivity,
   saveFarmActivity,
 } from '../services/siteContentService';
+import { AdminAuthPanel } from './AdminAuthPanel';
 import { SmartImage } from './SmartImage';
 
 interface FarmActivitiesSectionProps {
   posts: FarmActivityPost[];
-  user: User | null;
+  user: AuthUser | null;
   canManageFarmPhotos: boolean;
-  onSignIn: () => Promise<void>;
+  onAuthenticated: (user: AuthUser) => void;
   onPostsChange: (nextPosts: FarmActivityPost[]) => void;
 }
 
@@ -79,7 +79,7 @@ export function FarmActivitiesSection({
   posts,
   user,
   canManageFarmPhotos,
-  onSignIn,
+  onAuthenticated,
   onPostsChange,
 }: FarmActivitiesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<'All' | FarmActivityPost['category']>('All');
@@ -201,12 +201,8 @@ export function FarmActivitiesSection({
 
     setSaving(true);
     try {
-      await saveFarmActivity(payload, user.uid);
-      const nextPosts = editingPostId
-        ? posts.map((p) => (p.id === editingPostId ? payload : p))
-        : [payload, ...posts];
-      nextPosts.sort((a, b) => a.sortOrder - b.sortOrder);
-      onPostsChange(nextPosts);
+      const updatedPosts = await saveFarmActivity(payload);
+      onPostsChange(updatedPosts);
       setEditorModalOpen(false);
       setStatusMessage(
         editingPostId
@@ -224,13 +220,13 @@ export function FarmActivitiesSection({
   const handleDeletePost = async (postId: string) => {
     if (!user || !canManageFarmPhotos) return;
     try {
-      await deleteFarmActivity(postId);
-      onPostsChange(posts.filter((p) => p.id !== postId));
+      const updatedPosts = await deleteFarmActivity(postId);
+      onPostsChange(updatedPosts);
       if (selectedPost?.id === postId) setSelectedPost(null);
       setStatusMessage('Farm activity photo removed.');
       window.setTimeout(() => setStatusMessage(''), 4000);
     } catch {
-      setStatusMessage('Could not delete post from database.');
+      setStatusMessage('Could not delete post from server.');
     }
   };
 
@@ -623,27 +619,15 @@ export function FarmActivitiesSection({
 
             <div className="p-6 overflow-y-auto space-y-4">
               {!user || !canManageFarmPhotos ? (
-                <div className="bg-white border border-stone-200 rounded-lg p-6 text-center space-y-3">
-                  <Camera className="w-10 h-10 text-[#1B4332] mx-auto" />
-                  <h4 className="font-display text-2xl font-semibold text-[#080D1B]">
-                    Administrator Sign-In Required
-                  </h4>
-                  <p className="text-sm text-stone-600 leading-relaxed">
-                    {user
-                      ? `Signed in as ${user.email}. Only the verified site Administrator is allowed to upload, update, or remove Cake Farms photos.`
-                      : 'Sign in with your verified Neworth Prime Administrator Google account to upload and update Cake Farms photos.'}
-                  </p>
-                  {!user && (
-                    <button
-                      type="button"
-                      onClick={() => void onSignIn()}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
-                    >
-                      <LogIn className="w-4 h-4" />
-                      <span>Admin Sign In with Google</span>
-                    </button>
-                  )}
-                </div>
+                <AdminAuthPanel
+                  onAuthenticated={onAuthenticated}
+                  title="Administrator Sign-In Required"
+                  subtitle={
+                    user
+                      ? `Signed in as ${user.email}. Only the authorized Administrator (admin@neworthprimeltd.com) may upload, update, or delete Cake Farms photos.`
+                      : 'Sign in as admin@neworthprimeltd.com to upload, update, or delete Cake Farms photos.'
+                  }
+                />
               ) : (
                 <form onSubmit={handleSavePost} className="space-y-4">
                   {formError && (

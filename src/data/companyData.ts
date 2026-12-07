@@ -97,7 +97,11 @@ export interface StaffDirectoryEntry {
 }
 
 export interface StaffAccount extends StaffDirectoryEntry {
-  linkedGoogleEmail: string;
+  hasPassword?: boolean;
+}
+
+export interface StaffAccountWritePayload extends StaffDirectoryEntry {
+  password?: string;
 }
 
 export interface StaffMessage {
@@ -135,6 +139,7 @@ export function isSafePhotoOrAssetUrl(url: string): boolean {
 }
 
 export const STAFF_DOMAIN = 'neworthprimeltd.com';
+export const ADMIN_USERNAME = 'admin@neworthprimeltd.com';
 
 export interface DesignationPreset {
   designation: string;
@@ -209,9 +214,17 @@ const LEGACY_IMAGE_UPGRADE_MAP: Record<string, string> = {
   '/src/assets/images/cake_farms_pineapple_agona_1796527657180.jpg':
     '/src/assets/images/real_cake_farms_agona_livestock_1796623839300.jpg',
   '/src/assets/images/eulogia_logistics_tema_corridor_1796527657772.jpg':
-    '/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg',
+    '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
+  '/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg':
+    '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
+  '/src/assets/images/eulogia_logistics_truck_1796670406940.jpg':
+    '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
+  '/src/assets/images/eulogia_container_truck_1796670642138.jpg':
+    '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
   '/src/assets/images/doxa_prime_stores_accra_1796527656946.jpg':
-    '/src/assets/images/real_doxa_prime_wholesale_1796623840453.jpg',
+    '/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg',
+  '/src/assets/images/real_doxa_prime_wholesale_1796623840453.jpg':
+    '/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg',
   '/src/assets/images/doxa_essentials_hotel_amenities_1796527656986.jpg':
     '/src/assets/images/real_doxa_essentials_hospitality_1796623840385.jpg',
 };
@@ -314,7 +327,7 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     region: 'Greater Accra, Ghana',
     tagline: 'Moving Goods. Connecting People. Delivering Trust.',
     logo: '/assets/aistudio/file_000000004f3071fd872e6a850a56f26f_3addc334.png',
-    photo: '/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg',
+    photo: '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
     photoAlt:
       'Commercial box truck hauling cargo along the Accra–Tema motorway corridor near Tema Harbour cranes in Greater Accra, Ghana',
     summary:
@@ -339,7 +352,7 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     region: 'Greater Accra, Ghana',
     tagline: 'Wholesale & Retail of General Goods.',
     logo: '/assets/aistudio/IMG-20261112-WA0000_9247ebf6.jpg',
-    photo: '/src/assets/images/real_doxa_prime_wholesale_1796623840453.jpg',
+    photo: '/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg',
     photoAlt:
       'Wholesale and retail general goods warehouse and shelving of Doxa Prime Stores in Accra, Ghana',
     summary:
@@ -462,13 +475,23 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
 
 export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
   {
+    id: 'admin-office',
+    handle: 'admin',
+    email: 'admin@neworthprimeltd.com',
+    displayName: 'Neworth Prime Site Administrator',
+    title: 'System & Corporate Administrator',
+    division: 'Executive Office',
+    hasPassword: true,
+    active: true,
+  },
+  {
     id: 'charles-entsuah',
     handle: 'charles.entsuah',
     email: 'charles.entsuah@neworthprimeltd.com',
     displayName: 'Charles Ambrose Kwadjo Entsuah',
     title: 'Founder & Director',
     division: 'Executive Office',
-    linkedGoogleEmail: 'boldambrose@gmail.com',
+    hasPassword: false,
     active: true,
   },
   {
@@ -478,7 +501,7 @@ export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
     displayName: 'Tracy Harriet Naa Lamptey Lawson',
     title: 'Director & Company Secretary',
     division: 'Corporate Governance & Legal',
-    linkedGoogleEmail: '',
+    hasPassword: false,
     active: true,
   },
   {
@@ -488,7 +511,7 @@ export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
     displayName: 'Cake Farms Operations Desk',
     title: 'Agona Asafo Odumase Estate Office',
     division: 'Cake Farms',
-    linkedGoogleEmail: '',
+    hasPassword: false,
     active: true,
   },
   {
@@ -498,7 +521,7 @@ export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
     displayName: 'Eulogia Freight & Dispatch',
     title: 'Transport Coordination Desk',
     division: 'Eulogia Transport & Logistics',
-    linkedGoogleEmail: '',
+    hasPassword: false,
     active: true,
   },
   {
@@ -508,7 +531,7 @@ export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
     displayName: 'Doxa Prime Stores Trade Desk',
     title: 'Wholesale & Importation Office',
     division: 'Doxa Prime Stores',
-    linkedGoogleEmail: '',
+    hasPassword: false,
     active: true,
   },
   {
@@ -518,7 +541,7 @@ export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
     displayName: 'Doxa Essentials Hospitality Desk',
     title: 'Hotel & Institutional Supply Office',
     division: 'Doxa Essentials',
-    linkedGoogleEmail: '',
+    hasPassword: false,
     active: true,
   },
   {
@@ -528,7 +551,7 @@ export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
     displayName: 'Neworth Prime Corporate Desk',
     title: 'General Enquiries & Partnerships',
     division: 'Headquarters · Dansoman',
-    linkedGoogleEmail: '',
+    hasPassword: false,
     active: true,
   },
 ];
@@ -605,11 +628,11 @@ export const AVAILABLE_ASSET_PRESETS = [
   },
   {
     label: 'Eulogia Logistics Accra–Tema Motorway Freight',
-    url: '/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg',
+    url: '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
   },
   {
     label: 'Doxa Prime Stores Wholesale Warehouse Accra',
-    url: '/src/assets/images/real_doxa_prime_wholesale_1796623840453.jpg',
+    url: '/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg',
   },
   {
     label: 'Doxa Essentials Accra Hotel Guest Amenities',

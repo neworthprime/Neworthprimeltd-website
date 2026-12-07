@@ -1,5 +1,4 @@
-import { ChangeEvent, useCallback, useEffect, useState } from 'react';
-import { User } from 'firebase/auth';
+import { ChangeEvent, FormEvent, useCallback, useEffect, useState } from 'react';
 import {
   Check,
   Code2,
@@ -7,7 +6,7 @@ import {
   Download,
   FileText,
   Inbox,
-  LogIn,
+  KeyRound,
   LogOut,
   Plus,
   RotateCcw,
@@ -18,6 +17,7 @@ import {
 } from 'lucide-react';
 import { generateSiteBuilderCode, generateSiteBuilderDoc } from '../utils/siteBuilderExport';
 import {
+  ADMIN_USERNAME,
   AVAILABLE_ASSET_PRESETS,
   DEFAULT_DIVISIONS,
   DEFAULT_FARM_ACTIVITIES,
@@ -31,6 +31,8 @@ import {
   StaffAccount,
 } from '../data/companyData';
 import {
+  AuthUser,
+  changeAdminPassword,
   deleteDivisionFromCloud,
   deleteInquiry,
   loadAdminInquiries,
@@ -38,18 +40,18 @@ import {
   publishFullSiteToCloud,
   saveDivisionToCloud,
   saveSiteSettingsToCloud,
-  seedDefaultStaffAccounts,
   updateInquiryStatus,
 } from '../services/siteContentService';
+import { AdminAuthPanel } from './AdminAuthPanel';
 import { StaffAccountsManager } from './StaffAccountsManager';
 
 interface SiteEditorDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  user: User | null;
+  user: AuthUser | null;
   isAdmin: boolean;
-  onSignIn: () => Promise<void>;
-  onSignOut: () => Promise<void>;
+  onAuthenticated: (user: AuthUser) => void;
+  onSignOut: () => void;
   siteSettings: SiteSettingsData;
   divisions: DivisionItem[];
   farmPosts?: FarmActivityPost[];
@@ -63,7 +65,7 @@ export function SiteEditorDrawer({
   onClose,
   user,
   isAdmin,
-  onSignIn,
+  onAuthenticated,
   onSignOut,
   siteSettings,
   divisions,
@@ -84,6 +86,10 @@ export function SiteEditorDrawer({
   );
   const [exportMode, setExportMode] = useState<'embed' | 'standalone'>('embed');
   const [copiedScript, setCopiedScript] = useState(false);
+  const [currentAdminPw, setCurrentAdminPw] = useState('');
+  const [newAdminPw, setNewAdminPw] = useState('');
+  const [confirmNewAdminPw, setConfirmNewAdminPw] = useState('');
+  const [changingPw, setChangingPw] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
   );
@@ -103,11 +109,7 @@ export function SiteEditorDrawer({
     if (!user || !isAdmin) return;
     setLoadingStaff(true);
     try {
-      let rows = await loadAllStaffAccountsForAdmin();
-      if (rows.length === 0) {
-        await seedDefaultStaffAccounts(user.uid);
-        rows = await loadAllStaffAccountsForAdmin();
-      }
+      const rows = await loadAllStaffAccountsForAdmin();
       if (rows.length > 0) {
         setStaffAccounts(rows);
       }
@@ -151,9 +153,9 @@ export function SiteEditorDrawer({
 
     setSaving(true);
     try {
-      await saveSiteSettingsToCloud(draftSettings, user.uid);
+      await saveSiteSettingsToCloud(draftSettings);
       onApplyLocalUpdate(draftSettings, draftDivisions);
-      showToast('success', 'Site settings published to live database.');
+      showToast('success', 'Site settings published live.');
     } catch {
       showToast('error', 'Failed to publish site settings. Please verify your admin sign-in.');
     } finally {
@@ -170,9 +172,9 @@ export function SiteEditorDrawer({
 
     setSaving(true);
     try {
-      await saveDivisionToCloud(activeDivision, user.uid);
+      await saveDivisionToCloud(activeDivision);
       onApplyLocalUpdate(draftSettings, draftDivisions);
-      showToast('success', `${activeDivision.name} published to live database.`);
+      showToast('success', `${activeDivision.name} published live.`);
     } catch {
       showToast('error', 'Failed to save division updates.');
     } finally {
@@ -293,7 +295,7 @@ export function SiteEditorDrawer({
     if (!user || !isAdmin) return;
     setSaving(true);
     try {
-      await publishFullSiteToCloud(draftSettings, draftDivisions, user.uid);
+      await publishFullSiteToCloud(draftSettings, draftDivisions);
       onApplyLocalUpdate(draftSettings, draftDivisions);
       showToast('success', 'All sections and divisions published live.');
     } catch {
@@ -311,7 +313,32 @@ export function SiteEditorDrawer({
     setDraftSettings(DEFAULT_SITE_SETTINGS);
     setDraftDivisions(DEFAULT_DIVISIONS);
     onApplyLocalUpdate(DEFAULT_SITE_SETTINGS, DEFAULT_DIVISIONS);
-    showToast('success', 'Reset to default company profile. Publish to save to cloud.');
+    showToast('success', 'Reset to default company profile. Click Publish All to push live.');
+  };
+
+  const handleChangeAdminPassword = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!isAdmin) return;
+    if (newAdminPw.length < 8) {
+      showToast('error', 'New password must be at least 8 characters long.');
+      return;
+    }
+    if (newAdminPw !== confirmNewAdminPw) {
+      showToast('error', 'New passwords do not match.');
+      return;
+    }
+    setChangingPw(true);
+    try {
+      await changeAdminPassword(currentAdminPw, newAdminPw);
+      setCurrentAdminPw('');
+      setNewAdminPw('');
+      setConfirmNewAdminPw('');
+      showToast('success', 'Administrator password updated.');
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : 'Unable to update password.');
+    } finally {
+      setChangingPw(false);
+    }
   };
 
   return (
@@ -351,49 +378,38 @@ export function SiteEditorDrawer({
               </span>
               <span className="text-stone-400">·</span>
               <span className={isAdmin ? 'font-semibold text-[#1B4332]' : 'text-amber-700'}>
-                {isAdmin ? 'Verified Admin Editor' : 'Admin sign-in required for changes & uploads'}
+                {isAdmin ? 'Verified Admin Editor' : `Requires ${ADMIN_USERNAME}`}
               </span>
             </div>
           ) : (
             <p className="text-xs text-stone-600">
-              Sign in with the verified administrator Google account to manage or upload site content.
+              Sign in as <span className="font-mono font-medium">{ADMIN_USERNAME}</span> to manage site content.
             </p>
           )}
 
-          <div className="flex items-center gap-2">
-            {user ? (
-              <>
-                {isAdmin && (
-                  <button
-                    type="button"
-                    disabled={saving}
-                    onClick={handlePublishAll}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#143326] rounded-md cursor-pointer disabled:opacity-50"
-                  >
-                    <Save className="w-3.5 h-3.5" />
-                    <span>{saving ? 'Publishing...' : 'Publish All'}</span>
-                  </button>
-                )}
+          {user && (
+            <div className="flex items-center gap-2">
+              {isAdmin && (
                 <button
                   type="button"
-                  onClick={onSignOut}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-md cursor-pointer"
+                  disabled={saving}
+                  onClick={handlePublishAll}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#143326] rounded-md cursor-pointer disabled:opacity-50"
                 >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span>Sign Out</span>
+                  <Save className="w-3.5 h-3.5" />
+                  <span>{saving ? 'Publishing...' : 'Publish All'}</span>
                 </button>
-              </>
-            ) : (
+              )}
               <button
                 type="button"
-                onClick={onSignIn}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
+                onClick={onSignOut}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-md cursor-pointer"
               >
-                <LogIn className="w-3.5 h-3.5" />
-                <span>Admin Sign In with Google</span>
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out</span>
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Navigation Tabs (Admin Only) */}
@@ -402,7 +418,7 @@ export function SiteEditorDrawer({
             {[
               { id: 'identity', label: 'Hero & Identity' },
               { id: 'divisions', label: `Divisions (${draftDivisions.length})` },
-              { id: 'governance', label: 'Leadership & Contact' },
+              { id: 'governance', label: 'Leadership & Security' },
               { id: 'staff', label: 'Staff Emails' },
               { id: 'inquiries', label: 'Enquiries & Backup' },
               { id: 'builder', label: 'Site Builder Script' },
@@ -441,39 +457,23 @@ export function SiteEditorDrawer({
         {/* Scrollable Editor Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {!isAdmin ? (
-            <div className="bg-white border border-stone-200 rounded-lg p-8 text-center space-y-4 my-6">
-              <p className="font-mono text-[11px] text-[#B58938] tracking-wider uppercase">
-                RESTRICTED ADMINISTRATIVE CONSOLE
-              </p>
-              <h3 className="font-display text-3xl font-semibold text-[#080D1B]">
-                {user ? 'Administrator Access Only' : 'Administrator Sign-In Required'}
-              </h3>
-              <p className="text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
-                {user
-                  ? `Signed in as ${user.email}. All website content edits, farm photo uploads, division changes, and @neworthprimeltd.com email assignments are permitted strictly for the verified company Administrator.`
-                  : 'All website content edits, farm photo uploads, division changes, and @neworthprimeltd.com email assignments are restricted strictly to the verified Neworth Prime Limited Administrator.'}
-              </p>
-              <div className="pt-2 flex justify-center gap-3">
-                {user ? (
+            <div className="my-4 space-y-4">
+              {user && (
+                <div className="bg-amber-50 border border-amber-200 rounded-md p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-900">
+                  <span>
+                    Signed in as <strong className="font-mono">{user.email}</strong> (staff mailbox).
+                    Switch to <strong className="font-mono">{ADMIN_USERNAME}</strong> to edit site content.
+                  </span>
                   <button
                     type="button"
                     onClick={onSignOut}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
+                    className="px-3 py-1.5 font-semibold bg-white border border-amber-300 rounded-md hover:bg-amber-100 cursor-pointer"
                   >
-                    <LogOut className="w-3.5 h-3.5" />
-                    <span>Sign Out &amp; Switch Account</span>
+                    Sign Out
                   </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={onSignIn}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
-                  >
-                    <LogIn className="w-3.5 h-3.5" />
-                    <span>Admin Sign In with Google</span>
-                  </button>
-                )}
-              </div>
+                </div>
+              )}
+              <AdminAuthPanel onAuthenticated={onAuthenticated} />
             </div>
           ) : (
             <>
@@ -1129,33 +1129,67 @@ export function SiteEditorDrawer({
                   <span>Save &amp; Publish Contact &amp; Governance</span>
                 </button>
               </div>
+
+              {/* Administrator Security & Password Change */}
+              <form
+                onSubmit={handleChangeAdminPassword}
+                className="bg-white border border-stone-200 rounded-lg p-5 space-y-4 mt-4"
+              >
+                <div className="flex items-center gap-2 border-b border-stone-200 pb-3">
+                  <KeyRound className="w-4 h-4 text-[#B58938]" />
+                  <div>
+                    <h3 className="font-display text-xl font-semibold text-[#080D1B]">
+                      Administrator Password &amp; Recovery
+                    </h3>
+                    <p className="text-[11px] text-stone-500">
+                      Username: <span className="font-mono">{ADMIN_USERNAME}</span> · Recovery:
+                      SMS +233243002250 or Email charles.entsuah@live.com
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <input
+                    type="password"
+                    required
+                    value={currentAdminPw}
+                    onChange={(e) => setCurrentAdminPw(e.target.value)}
+                    placeholder="Current password"
+                    className="px-3 py-2 text-xs bg-[#FAF9F6] border border-stone-300 rounded-md"
+                  />
+                  <input
+                    type="password"
+                    required
+                    value={newAdminPw}
+                    onChange={(e) => setNewAdminPw(e.target.value)}
+                    placeholder="New password (min 8 chars)"
+                    className="px-3 py-2 text-xs bg-[#FAF9F6] border border-stone-300 rounded-md"
+                  />
+                  <input
+                    type="password"
+                    required
+                    value={confirmNewAdminPw}
+                    onChange={(e) => setConfirmNewAdminPw(e.target.value)}
+                    placeholder="Confirm new password"
+                    className="px-3 py-2 text-xs bg-[#FAF9F6] border border-stone-300 rounded-md"
+                  />
+                </div>
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    disabled={changingPw}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#1B4332] hover:bg-[#143326] rounded-md cursor-pointer disabled:opacity-50"
+                  >
+                    <KeyRound className="w-3.5 h-3.5" />
+                    <span>{changingPw ? 'Updating...' : 'Update Admin Password'}</span>
+                  </button>
+                </div>
+              </form>
             </div>
           )}
 
           {activeTab === 'staff' && (
             <div className="space-y-4">
-              {!isAdmin ? (
-                <div className="bg-white border border-stone-200 rounded-lg p-6 text-center space-y-3">
-                  <p className="font-display text-2xl font-semibold text-[#080D1B]">
-                    Admin Sign-In Required
-                  </p>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Sign in with your verified administrator Google account to create official{' '}
-                    <span className="font-mono">@neworthprimeltd.com</span> email addresses by
-                    designation and assign them to company officials.
-                  </p>
-                  {!user && (
-                    <button
-                      type="button"
-                      onClick={onSignIn}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
-                    >
-                      <LogIn className="w-3.5 h-3.5" />
-                      <span>Admin Sign In with Google</span>
-                    </button>
-                  )}
-                </div>
-              ) : loadingStaff ? (
+              {loadingStaff ? (
                 <p className="text-xs text-stone-500">Loading staff email accounts...</p>
               ) : (
                 <StaffAccountsManager
@@ -1221,12 +1255,7 @@ export function SiteEditorDrawer({
                   </h3>
                 </div>
 
-                {!isAdmin ? (
-                  <p className="text-xs text-stone-600">
-                    Sign in with your verified administrator Google account to view enquiries
-                    submitted through the contact form.
-                  </p>
-                ) : loadingInquiries ? (
+                {loadingInquiries ? (
                   <p className="text-xs text-stone-500">Loading enquiries...</p>
                 ) : inquiries.length === 0 ? (
                   <p className="text-xs text-stone-500">No enquiries recorded yet.</p>

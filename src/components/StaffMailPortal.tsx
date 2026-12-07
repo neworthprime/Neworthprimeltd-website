@@ -1,10 +1,11 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { User } from 'firebase/auth';
 import {
   Check,
+  Eye,
+  EyeOff,
   Globe,
   Inbox,
-  LogIn,
+  Lock,
   LogOut,
   Mail,
   PenSquare,
@@ -27,13 +28,14 @@ import {
   StaffMessage,
 } from '../data/companyData';
 import {
+  AuthUser,
   deleteStaffMessage,
   loadAdminInquiries,
   loadAllStaffAccountsForAdmin,
   loadMyStaffMessages,
   loadStaffDirectory,
+  loginStaffMailbox,
   markStaffMessageRead,
-  resolveStaffSession,
   sendStaffMessage,
   toggleStaffMessageStar,
 } from '../services/siteContentService';
@@ -42,11 +44,11 @@ import { StaffAccountsManager } from './StaffAccountsManager';
 interface StaffMailPortalProps {
   isOpen: boolean;
   onClose: () => void;
-  user: User | null;
+  user: AuthUser | null;
   isAdmin: boolean;
   siteSettings: SiteSettingsData;
-  onSignIn: () => Promise<void>;
-  onSignOut: () => Promise<void>;
+  onAuthenticated: (user: AuthUser, mailbox?: StaffDirectoryEntry | null) => void;
+  onSignOut: () => void;
   onMailboxResolved?: (mailbox: StaffDirectoryEntry | null) => void;
 }
 
@@ -58,7 +60,7 @@ export function StaffMailPortal({
   user,
   isAdmin,
   siteSettings,
-  onSignIn,
+  onAuthenticated,
   onSignOut,
   onMailboxResolved,
 }: StaffMailPortalProps) {
@@ -74,6 +76,13 @@ export function StaffMailPortal({
     null
   );
 
+  // Staff login fields (when not signed in)
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState('');
+
   // Compose state
   const [senderAlias, setSenderAlias] = useState<string>('');
   const [toEmail, setToEmail] = useState<string>('tracy.lawson@neworthprimeltd.com');
@@ -87,23 +96,24 @@ export function StaffMailPortal({
   };
 
   const refreshPortalData = useCallback(async () => {
-    if (!user || !user.emailVerified) return;
+    if (!user) return;
     setLoading(true);
     try {
-      const { mailbox } = await resolveStaffSession(user, isAdmin);
-      setMyMailbox(mailbox);
-      onMailboxResolved?.(mailbox);
-      if (mailbox && !senderAlias) {
-        setSenderAlias(mailbox.email);
-      }
-
       const [dirList, loadedMsgs] = await Promise.all([
         loadStaffDirectory(),
-        mailbox ? loadMyStaffMessages(mailbox.email, isAdmin) : Promise.resolve([]),
+        loadMyStaffMessages(),
       ]);
 
       if (dirList.length > 0) {
         setDirectory(dirList);
+        const matched =
+          dirList.find((d) => d.email.toLowerCase() === user.email.toLowerCase()) ||
+          (isAdmin ? dirList[0] : null);
+        setMyMailbox(matched);
+        onMailboxResolved?.(matched);
+        if (matched && !senderAlias) {
+          setSenderAlias(matched.email);
+        }
       }
       setMessages(loadedMsgs);
 
@@ -123,12 +133,33 @@ export function StaffMailPortal({
   }, [user, isAdmin, onMailboxResolved, senderAlias]);
 
   useEffect(() => {
-    if (isOpen && user && user.emailVerified) {
+    if (isOpen && user) {
       void refreshPortalData();
     }
   }, [isOpen, user, refreshPortalData]);
 
   if (!isOpen) return null;
+
+  const handleStaffLoginSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoginError('');
+    if (!loginEmail.trim() || !loginPassword) {
+      setLoginError(`Enter your @${STAFF_DOMAIN} email and password.`);
+      return;
+    }
+    setLoggingIn(true);
+    try {
+      const res = await loginStaffMailbox(loginEmail.trim().toLowerCase(), loginPassword);
+      setMyMailbox(res.mailbox);
+      setSenderAlias(res.mailbox.email);
+      setLoginPassword('');
+      onAuthenticated(res.user, res.mailbox);
+    } catch (err) {
+      setLoginError(err instanceof Error ? err.message : 'Unable to sign in to Staff Mail.');
+    } finally {
+      setLoggingIn(false);
+    }
+  };
 
   const activeFromEmail = isAdmin && senderAlias ? senderAlias : myMailbox?.email || '';
   const activeFromEntry =
@@ -196,17 +227,13 @@ export function StaffMailPortal({
       return;
     }
 
-    const recipientEntry = directory.find((d) => d.email === cleanRecipient);
     setSending(true);
     try {
       await sendStaffMessage({
         fromEmail: activeFromEntry.email,
-        fromName: activeFromEntry.displayName,
         toEmail: cleanRecipient,
-        toName: recipientEntry?.displayName || cleanRecipient.split('@')[0],
         subject: subject.trim(),
         body: body.trim(),
-        senderUid: user.uid,
       });
       setSubject('');
       setBody('');
@@ -289,53 +316,83 @@ export function StaffMailPortal({
 
         {/* Auth / Identity Gate */}
         {!user ? (
-          <div className="flex-1 flex items-center justify-center p-6">
-            <div className="max-w-md w-full bg-white border border-stone-200 rounded-xl p-8 text-center space-y-4">
-              <ShieldCheck className="w-12 h-12 text-[#1B4332] mx-auto" />
-              <h3 className="font-display text-3xl font-semibold text-[#080D1B]">
-                Company Officials Sign-In
-              </h3>
-              <p className="text-sm text-stone-600 leading-relaxed">
-                Sign in with your authorized Google account to access your{' '}
-                <span className="font-mono text-[#080D1B] font-medium">@{STAFF_DOMAIN}</span>{' '}
-                official mailbox, internal dispatches, and staff directory.
-              </p>
+          <div className="flex-1 flex items-center justify-center p-6 overflow-y-auto">
+            <form
+              onSubmit={handleStaffLoginSubmit}
+              className="max-w-md w-full bg-white border border-stone-200 rounded-xl p-8 space-y-4"
+            >
+              <div className="text-center space-y-2">
+                <ShieldCheck className="w-11 h-11 text-[#1B4332] mx-auto" />
+                <h3 className="font-display text-3xl font-semibold text-[#080D1B]">
+                  Company Officials Sign-In
+                </h3>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  Sign in with your assigned{' '}
+                  <span className="font-mono text-[#080D1B] font-medium">@{STAFF_DOMAIN}</span>{' '}
+                  email address and password to access internal dispatches and directory.
+                </p>
+              </div>
+
+              {loginError && (
+                <div
+                  role="alert"
+                  className="px-3.5 py-2.5 text-xs text-red-900 bg-red-50 border border-red-200 rounded-md"
+                >
+                  {loginError}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                  Official Company Email
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  placeholder={`official@${STAFF_DOMAIN}`}
+                  className="w-full px-3 py-2 text-sm font-mono bg-white border border-stone-300 rounded-md"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                  Mailbox Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showLoginPassword ? 'text' : 'password'}
+                    required
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    placeholder="Enter your mailbox password"
+                    className="w-full px-3 py-2 pr-10 text-sm bg-white border border-stone-300 rounded-md"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowLoginPassword(!showLoginPassword)}
+                    aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-500 hover:text-[#080D1B] cursor-pointer"
+                  >
+                    {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
               <button
-                type="button"
-                onClick={() => void onSignIn()}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer"
+                type="submit"
+                disabled={loggingIn}
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#080D1B] hover:bg-[#162038] rounded-md cursor-pointer disabled:opacity-50"
               >
-                <LogIn className="w-4 h-4 text-[#D4AA54]" />
-                <span>Sign In with Google</span>
+                <Lock className="w-4 h-4 text-[#D4AA54]" />
+                <span>{loggingIn ? 'Signing In...' : `Sign In to @${STAFF_DOMAIN}`}</span>
               </button>
-              <p className="text-[11px] text-stone-500">
-                Founding Director &amp; Admin ({siteSettings.founderName}) manages official mailbox
-                assignments inside this portal.
+
+              <p className="text-[11px] text-center text-stone-500">
+                Mailbox accounts and passwords are issued by the site Administrator (admin@neworthprimeltd.com).
               </p>
-            </div>
-          </div>
-        ) : !myMailbox && !isAdmin && !loading ? (
-          <div className="flex-1 flex items-center justify-center p-6">
-            <div className="max-w-md w-full bg-white border border-stone-200 rounded-xl p-8 text-center space-y-4">
-              <Users className="w-11 h-11 text-[#B58938] mx-auto" />
-              <h3 className="font-display text-2xl font-semibold text-[#080D1B]">
-                Mailbox Assignment Needed
-              </h3>
-              <p className="text-sm text-stone-600 leading-relaxed">
-                You are signed in as <span className="font-semibold">{user.email}</span>, which is
-                not yet linked to an active <span className="font-mono">@{STAFF_DOMAIN}</span>{' '}
-                mailbox. Ask the company Administrator to assign your Google email under{' '}
-                <strong>Staff Directory &amp; Accounts</strong>.
-              </p>
-              <button
-                type="button"
-                onClick={() => void onSignOut()}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-md cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Switch Google Account</span>
-              </button>
-            </div>
+            </form>
           </div>
         ) : (
           <div className="flex-1 flex flex-col md:flex-row min-h-0">
@@ -750,11 +807,7 @@ export function StaffMailPortal({
                   <StaffAccountsManager
                     user={user}
                     isAdmin={isAdmin}
-                    accounts={
-                      isAdmin
-                        ? adminAccounts
-                        : directory.map((d) => ({ ...d, linkedGoogleEmail: '' }))
-                    }
+                    accounts={isAdmin ? adminAccounts : directory}
                     onRefresh={refreshPortalData}
                     onSelectRecipient={(email) => {
                       setToEmail(email);

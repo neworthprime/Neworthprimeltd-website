@@ -64,7 +64,7 @@
         <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;">Accra &amp; Tema Corridor, Greater Accra, Ghana</td>
         <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;font-size:11px;word-break:break-all;">
           <strong>Logo:</strong> https://www.neworthprimeltd.com/assets/aistudio/file_000000004f3071fd872e6a850a56f26f_3addc334.png<br/>
-          <strong>Photo:</strong> https://www.neworthprimeltd.com/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg
+          <strong>Photo:</strong> https://www.neworthprimeltd.com/src/assets/images/eulogia_container_small_logo_1796670842770.jpg
         </td>
       </tr>
       <tr>
@@ -72,7 +72,7 @@
         <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;">Dansoman &amp; Greater Accra, Greater Accra, Ghana</td>
         <td style="border:1px solid #d6d3d1;padding:8px;vertical-align:top;font-size:11px;word-break:break-all;">
           <strong>Logo:</strong> https://www.neworthprimeltd.com/assets/aistudio/IMG-20261112-WA0000_9247ebf6.jpg<br/>
-          <strong>Photo:</strong> https://www.neworthprimeltd.com/src/assets/images/real_doxa_prime_wholesale_1796623840453.jpg
+          <strong>Photo:</strong> https://www.neworthprimeltd.com/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg
         </td>
       </tr>
       <tr>
@@ -362,7 +362,7 @@
         &lt;/button&gt;
 
         &lt;button type=&quot;button&quot; class=&quot;np-mosaic-card&quot; data-np-jump=&quot;eulogia-logistics&quot;&gt;
-          &lt;img class=&quot;np-mosaic-bg&quot; src=&quot;https://www.neworthprimeltd.com/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg&quot; alt=&quot;Commercial box truck hauling cargo along the Accra–Tema motorway corridor near Tema Harbour cranes in Greater Accra, Ghana&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;img class=&quot;np-mosaic-bg&quot; src=&quot;https://www.neworthprimeltd.com/src/assets/images/eulogia_container_small_logo_1796670842770.jpg&quot; alt=&quot;Commercial box truck hauling cargo along the Accra–Tema motorway corridor near Tema Harbour cranes in Greater Accra, Ghana&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
           &lt;div class=&quot;np-mosaic-scrim&quot;&gt;&lt;/div&gt;
           &lt;div class=&quot;np-mosaic-top&quot;&gt;
             &lt;div class=&quot;np-mosaic-logo&quot;&gt;&lt;img src=&quot;https://www.neworthprimeltd.com/assets/aistudio/file_000000004f3071fd872e6a850a56f26f_3addc334.png&quot; alt=&quot;Eulogia Transport &amp;amp; Logistics logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;&lt;/div&gt;
@@ -376,7 +376,7 @@
         &lt;/button&gt;
 
         &lt;button type=&quot;button&quot; class=&quot;np-mosaic-card&quot; data-np-jump=&quot;doxa-prime-stores&quot;&gt;
-          &lt;img class=&quot;np-mosaic-bg&quot; src=&quot;https://www.neworthprimeltd.com/src/assets/images/real_doxa_prime_wholesale_1796623840453.jpg&quot; alt=&quot;Wholesale and retail general goods warehouse and shelving of Doxa Prime Stores in Accra, Ghana&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+          &lt;img class=&quot;np-mosaic-bg&quot; src=&quot;https://www.neworthprimeltd.com/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg&quot; alt=&quot;Wholesale and retail general goods warehouse and shelving of Doxa Prime Stores in Accra, Ghana&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
           &lt;div class=&quot;np-mosaic-scrim&quot;&gt;&lt;/div&gt;
           &lt;div class=&quot;np-mosaic-top&quot;&gt;
             &lt;div class=&quot;np-mosaic-logo&quot;&gt;&lt;img src=&quot;https://www.neworthprimeltd.com/assets/aistudio/IMG-20261112-WA0000_9247ebf6.jpg&quot; alt=&quot;Doxa Prime Stores logo&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;&lt;/div&gt;
@@ -487,7 +487,7 @@
 
         &lt;article class=&quot;np-card&quot; data-np-division=&quot;eulogia-logistics&quot;&gt;
           &lt;div class=&quot;np-card-photo&quot;&gt;
-            &lt;img src=&quot;https://www.neworthprimeltd.com/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg&quot; alt=&quot;Commercial box truck hauling cargo along the Accra–Tema motorway corridor near Tema Harbour cranes in Greater Accra, Ghana&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+            &lt;img src=&quot;https://www.neworthprimeltd.com/src/assets/images/eulogia_container_small_logo_1796670842770.jpg&quot; alt=&quot;Commercial box truck hauling cargo along the Accra–Tema motorway corridor near Tema Harbour cranes in Greater Accra, Ghana&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
           &lt;/div&gt;
           &lt;div class=&quot;np-card-body&quot;&gt;
             &lt;div&gt;
@@ -517,7 +517,7 @@
 
         &lt;article class=&quot;np-card&quot; data-np-division=&quot;doxa-prime-stores&quot;&gt;
           &lt;div class=&quot;np-card-photo&quot;&gt;
-            &lt;img src=&quot;https://www.neworthprimeltd.com/src/assets/images/real_doxa_prime_wholesale_1796623840453.jpg&quot; alt=&quot;Wholesale and retail general goods warehouse and shelving of Doxa Prime Stores in Accra, Ghana&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
+            &lt;img src=&quot;https://www.neworthprimeltd.com/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg&quot; alt=&quot;Wholesale and retail general goods warehouse and shelving of Doxa Prime Stores in Accra, Ghana&quot; loading=&quot;lazy&quot; referrerpolicy=&quot;no-referrer&quot; /&gt;
           &lt;/div&gt;
           &lt;div class=&quot;np-card-body&quot;&gt;
             &lt;div&gt;
