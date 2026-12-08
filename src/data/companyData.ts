@@ -213,6 +213,8 @@ const LEGACY_IMAGE_UPGRADE_MAP: Record<string, string> = {
     '/src/assets/images/real_accra_blackstar_daylight_1796623838099.jpg',
   '/src/assets/images/cake_farms_pineapple_agona_1796527657180.jpg':
     '/src/assets/images/real_cake_farms_agona_livestock_1796623839300.jpg',
+  '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg':
+    '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
   '/src/assets/images/eulogia_logistics_tema_corridor_1796527657772.jpg':
     '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
   '/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg':
@@ -240,7 +242,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   welcomeGreeting: 'Akwaaba — Welcome to Neworth Prime Limited',
   heroHeadline: 'Building enduring Ghanaian commerce from farm to hospitality.',
   heroSubheadline:
-    'Connecting our modernized 20-acre drip-irrigated pineapple and bio-secure livestock estate in Agona Asafo Odumase with dependable freight logistics, wholesale general goods, and hotel guest supplies across Greater Accra.',
+    'Connecting our expansive commercial drip-irrigated pineapple plantation and bio-secure livestock estate in Agona Asafo Odumase with dependable freight logistics, wholesale general goods, and hotel guest supplies across Greater Accra.',
   heroPhoto: '/src/assets/images/real_accra_blackstar_daylight_1796623838099.jpg',
   mainLogo: '/assets/aistudio/IMG_20260515_214337_05740d2b.png',
   tagline: 'Diversified business. Sustainable growth. Trusted partnerships.',
@@ -253,7 +255,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
     'Our operating model unites Ghana’s productive heartlands with its primary commercial gateway. From precision drip-irrigated pineapple blocks and ventilated livestock housing in Agona Asafo Odumase to port-linked distribution and hospitality supply in Greater Accra, every division reinforces the next.',
   centralRegionTitle: 'Central Region · Agona Asafo Odumase',
   centralRegionSummary:
-    'Home to Cake Farms’ founding 20-acre precision-mulched pineapple estate, solar borehole irrigation, ventilated livestock and poultry units, and packhouse grading.',
+    'Home to Cake Farms’ large-scale precision-mulched pineapple plantation, solar borehole irrigation, ventilated livestock and poultry units, and packhouse grading.',
   greaterAccraTitle: 'Greater Accra · Dansoman & Tema Corridor',
   greaterAccraSummary:
     'Headquarters and operational base for Eulogia Transport & Logistics, Doxa Prime Stores, and Doxa Essentials.',
@@ -279,8 +281,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   secretaryRole: 'Director & Company Secretary',
   secretaryBio:
     'Oversees corporate governance, regulatory compliance, institutional partnerships, and disciplined operational oversight across all four business divisions.',
-  estateAcreageLabel: '20 Acres',
-  estateAcreageDesc: 'Modernized Pineapple & Livestock Estate · Agona Asafo Odumase',
+  estateAcreageLabel: 'Large-Scale Farm',
+  estateAcreageDesc: 'Expansive Commercial Pineapple & Livestock Estate · Agona Asafo Odumase',
   strategicPriorities: [
     'Develop reliable sourcing and distribution channels across Ghana.',
     'Build long-term relationships with hotels, institutions, retailers, and commercial customers.',
@@ -302,13 +304,13 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     region: 'Central Region, Ghana',
     tagline: 'Cultivating Growth. Processing Value. Delivering Quality.',
     logo: '/assets/aistudio/file_00000000c7dc71fd9afe784b57bf1841_341e5562.png',
-    photo: '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg',
+    photo: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
     photoAlt:
-      'Daylight field view of Cake Farms drip-irrigated pineapple rows on polyethylene mulch beds with solar tank in Agona Asafo Odumase, Central Region, Ghana',
+      'Expansive commercial pineapple plantation in Agona Asafo Odumase, Central Region, Ghana showing uniform mulched rows and Ghanaian farm workers tending the crop',
     summary:
-      'Rooted in the fertile agricultural belt of Agona Asafo Odumase in Ghana’s Central Region, Cake Farms pairs a 20-acre precision-mulched pineapple estate with bio-secure livestock housing, solar packhouse grading, and value-added agro-processing pipelines.',
+      'Rooted in the fertile agricultural belt of Agona Asafo Odumase in Ghana’s Central Region, Cake Farms operates an expansive precision-mulched commercial pineapple plantation alongside bio-secure livestock housing, solar packhouse grading, and value-added agro-processing pipelines.',
     keyMetricLabel: 'Modernized Estate & Scope',
-    keyMetricValue: '20 Acres Drip-Irrigated · Bio-Secure Livestock',
+    keyMetricValue: 'Large Commercial Pineapple Farm · Bio-Secure Livestock',
     capabilities: [
       'Solar-pumped drip irrigation and polyethylene mulching across Sugar Loaf & MD2 pineapple blocks',
       'Ventilated slatted livestock and poultry housing with automated drinkers and veterinary health logs',
@@ -401,8 +403,8 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     activityDate: 'June 2026',
     location: 'Agona Asafo Odumase, Central Region',
     caption:
-      'Polyethylene moisture-retention mulching paired with solar-pumped drip fertigation laterals across our 20-acre Sugar Loaf and MD2 blocks for year-round fruiting consistency and reduced water loss.',
-    photoUrl: '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg',
+      'Polyethylene moisture-retention mulching paired with solar-pumped drip fertigation laterals across our expansive commercial Sugar Loaf and MD2 pineapple fields for year-round fruiting consistency and reduced water loss.',
+    photoUrl: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
     sortOrder: 1,
   },
   {
@@ -570,7 +572,7 @@ export const CORE_VALUES = [
   {
     title: 'Growth',
     description:
-      'Pursuing measured expansion from our 20-acre Central Region estate to Greater Accra trade hubs.',
+      'Pursuing measured expansion from our large-scale Central Region pineapple plantation to Greater Accra trade hubs.',
   },
   {
     title: 'Quality',
@@ -595,8 +597,8 @@ export const AVAILABLE_ASSET_PRESETS = [
     url: '/src/assets/images/real_accra_blackstar_daylight_1796623838099.jpg',
   },
   {
-    label: 'Cake Farms Solar Drip Irrigation & Mulched Pineapples',
-    url: '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg',
+    label: 'Cake Farms Commercial Pineapple Plantation (Agona Asafo Odumase)',
+    url: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
   },
   {
     label: 'Cake Farms Mechanized Tractor Bed Forming',

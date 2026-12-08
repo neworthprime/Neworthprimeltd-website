@@ -95,9 +95,9 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
               Modernized pineapple &amp; livestock operations in Agona Asafo Odumase.
             </h2>
             <p className="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
-              Live field documentation across our 20-acre drip-irrigated pineapple estate,
-              ventilated bio-secure livestock housing, solar packhouse grading tables, and scheduled
-              Central-to-Accra harvests.
+              Live field documentation across our expansive commercial drip-irrigated pineapple
+              plantation, ventilated bio-secure livestock housing, solar packhouse grading tables,
+              and scheduled Central-to-Accra harvests.
             </p>
           </div>
         </div>

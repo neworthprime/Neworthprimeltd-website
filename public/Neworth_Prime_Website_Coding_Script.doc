@@ -1734,7 +1734,7 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     region: 'Central Region, Ghana',
     tagline: 'Cultivating Growth. Processing Value. Delivering Quality.',
     logo: '/assets/aistudio/file_00000000c7dc71fd9afe784b57bf1841_341e5562.png',
-    photo: '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg',
+    photo: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
     photoAlt:
       'Daylight field view of Cake Farms drip-irrigated pineapple rows on polyethylene mulch beds with solar tank in Agona Asafo Odumase, Central Region, Ghana',
     summary:
@@ -1834,7 +1834,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     location: 'Agona Asafo Odumase, Central Region',
     caption:
       'Polyethylene moisture-retention mulching paired with solar-pumped drip fertigation laterals across our 20-acre Sugar Loaf and MD2 blocks for year-round fruiting consistency and reduced water loss.',
-    photoUrl: '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg',
+    photoUrl: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
     sortOrder: 1,
   },
   {
@@ -2028,7 +2028,7 @@ export const AVAILABLE_ASSET_PRESETS = [
   },
   {
     label: 'Cake Farms Solar Drip Irrigation &amp; Mulched Pineapples',
-    url: '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg',
+    url: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
   },
   {
     label: 'Cake Farms Mechanized Tractor Bed Forming',
