@@ -48,13 +48,13 @@ export function HeroSection({
           <div className="lg:col-span-7 relative min-h-[420px] sm:min-h-[480px] lg:min-h-[560px] rounded-xl overflow-hidden border border-stone-300/80 shadow-sm bg-[#080D1B] flex flex-col justify-between">
             <SmartImage
               src={siteSettings.heroPhoto}
-              alt="Independence Arch at Black Star Square and Accra commercial skyline along Ghana's Atlantic coast in natural daylight"
+              alt="Jubilee House and landscaped Accra grounds with the Ghanaian national flag in natural daylight"
               className="absolute inset-0 w-full h-full object-cover"
               fallbackTitle={siteSettings.companyName}
               fallbackSubtitle="Accra & Central Region, Ghana"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[#080D1B]/95 via-[#080D1B]/58 to-[#080D1B]/25 pointer-events-none"
+              className="absolute inset-0 bg-gradient-to-t from-[#080D1B]/95 via-[#080D1B]/68 to-[#080D1B]/35 pointer-events-none"
               aria-hidden="true"
             />
 

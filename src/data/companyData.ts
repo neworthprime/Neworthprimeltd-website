@@ -210,7 +210,9 @@ export const DESIGNATION_PRESETS: DesignationPreset[] = [
 
 const LEGACY_IMAGE_UPGRADE_MAP: Record<string, string> = {
   '/src/assets/images/hero_accra_ghana_enterprise_1796527655819.jpg':
-    '/src/assets/images/real_accra_blackstar_daylight_1796623838099.jpg',
+    '/assets/aistudio/FB_IMG_1796800480348_d4a5ab38.jpg',
+  '/src/assets/images/real_accra_blackstar_daylight_1796623838099.jpg':
+    '/assets/aistudio/FB_IMG_1796800480348_d4a5ab38.jpg',
   '/src/assets/images/cake_farms_pineapple_agona_1796527657180.jpg':
     '/src/assets/images/real_cake_farms_agona_livestock_1796623839300.jpg',
   '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg':
@@ -243,7 +245,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   heroHeadline: 'Building enduring Ghanaian commerce from farm to hospitality.',
   heroSubheadline:
     'Connecting our expansive commercial drip-irrigated pineapple plantation and bio-secure livestock estate in Agona Asafo Odumase with dependable freight logistics, wholesale general goods, and hotel guest supplies across Greater Accra.',
-  heroPhoto: '/src/assets/images/real_accra_blackstar_daylight_1796623838099.jpg',
+  heroPhoto: '/assets/aistudio/FB_IMG_1796800480348_d4a5ab38.jpg',
   mainLogo: '/assets/aistudio/IMG_20260515_214337_05740d2b.png',
   tagline: 'Diversified business. Sustainable growth. Trusted partnerships.',
   vision:
@@ -593,8 +595,8 @@ export const CORE_VALUES = [
 
 export const AVAILABLE_ASSET_PRESETS = [
   {
-    label: 'Accra Independence Square Daylight Vista',
-    url: '/src/assets/images/real_accra_blackstar_daylight_1796623838099.jpg',
+    label: 'Accra Jubilee House & Grounds Daylight Vista',
+    url: '/assets/aistudio/FB_IMG_1796800480348_d4a5ab38.jpg',
   },
   {
     label: 'Cake Farms Commercial Pineapple Plantation (Agona Asafo Odumase)',
