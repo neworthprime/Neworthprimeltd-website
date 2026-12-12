@@ -28,7 +28,7 @@ export function Navbar({ siteSettings, onRequestQuote }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-stone-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
@@ -50,7 +50,7 @@ export function Navbar({ siteSettings, onRequestQuote }: NavbarProps) {
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700"
+          className="hidden md:flex items-center md:gap-5 lg:gap-8 md:text-[13px] lg:text-sm font-medium text-stone-700"
         >
           {navLinks.map((item) => (
             <a

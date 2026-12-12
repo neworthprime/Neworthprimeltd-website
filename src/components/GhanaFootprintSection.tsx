@@ -13,8 +13,8 @@ export function GhanaFootprintSection({ siteSettings }: GhanaFootprintSectionPro
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         {/* Regional Synergy Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start pb-14 border-b border-white/15">
-          <div className="lg:col-span-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start pb-14 border-b border-white/15">
+          <div className="md:col-span-5 lg:col-span-6">
             <div className="flex items-center gap-3 text-[#D4AA54] mb-3">
               <AdinkraSeal className="w-6 h-6" />
               <span className="text-xs font-mono tracking-wider">
@@ -29,7 +29,7 @@ export function GhanaFootprintSection({ siteSettings }: GhanaFootprintSectionPro
             </h2>
           </div>
 
-          <div className="lg:col-span-6 space-y-6 text-stone-300 text-base leading-relaxed">
+          <div className="md:col-span-7 lg:col-span-6 space-y-6 text-stone-300 text-base leading-relaxed">
             <p>{siteSettings.footprintSummary}</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/15">
               <div>
@@ -55,8 +55,8 @@ export function GhanaFootprintSection({ siteSettings }: GhanaFootprintSectionPro
         </div>
 
         {/* Vision, Mission & Strategic Direction */}
-        <div className="py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 border-b border-white/15">
-          <div className="lg:col-span-5 space-y-8">
+        <div className="py-14 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 border-b border-white/15">
+          <div className="md:col-span-5 space-y-8">
             <div>
               <p className="text-xs font-mono tracking-wider text-[#D4AA54] mb-2">
                 CORPORATE VISION
@@ -75,7 +75,7 @@ export function GhanaFootprintSection({ siteSettings }: GhanaFootprintSectionPro
             </div>
           </div>
 
-          <div className="lg:col-span-7 lg:pl-8 lg:border-l lg:border-white/15">
+          <div className="md:col-span-7 md:pl-8 md:border-l md:border-white/15">
             <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-[#D4AA54] mb-5">
               <Compass className="w-4 h-4" />
               <span>STRATEGIC PRIORITIES</span>

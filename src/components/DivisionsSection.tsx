@@ -26,8 +26,8 @@ export function DivisionsSection({
     <section id="divisions" className="scroll-mt-16 py-16 lg:py-24 bg-[#FAF9F6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading + Segmented Filter */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-stone-200">
-          <div className="max-w-2xl">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-10 border-b border-stone-200">
+          <div className="max-w-2xl xl:max-w-lg">
             <p className="text-xs font-mono tracking-wider text-[#B58938] mb-2">
               OPERATING DIVISIONS
             </p>
@@ -43,14 +43,14 @@ export function DivisionsSection({
           <div
             role="tablist"
             aria-label="Filter business divisions"
-            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F2EFE9] border border-stone-200 rounded-lg self-start lg:self-auto"
+            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F2EFE9] border border-stone-200 rounded-lg self-start xl:self-auto xl:shrink-0"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeFilter === 'all'}
               onClick={() => onFilterChange('all')}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 activeFilter === 'all'
                   ? 'bg-[#080D1B] text-white'
                   : 'text-stone-700 hover:text-[#080D1B]'
@@ -65,7 +65,7 @@ export function DivisionsSection({
                 role="tab"
                 aria-selected={activeFilter === division.id}
                 onClick={() => onFilterChange(division.id)}
-                className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   activeFilter === division.id
                     ? 'bg-[#080D1B] text-white'
                     : 'text-stone-700 hover:text-[#080D1B]'
@@ -79,10 +79,10 @@ export function DivisionsSection({
 
         {/* Division Cards Grid */}
         <div
-          className={`mt-10 grid gap-8 ${
+          className={`mt-10 grid gap-6 lg:gap-8 items-stretch ${
             renderedDivisions.length === 1
               ? 'grid-cols-1'
-              : 'grid-cols-1 lg:grid-cols-2'
+              : 'grid-cols-1 md:grid-cols-2'
           }`}
         >
           {renderedDivisions.map((division) => {
@@ -91,14 +91,14 @@ export function DivisionsSection({
               <article
                 key={division.id}
                 className={`group bg-white border border-stone-200/90 shadow-xs rounded-xl overflow-hidden flex flex-col ${
-                  isSingleFocus ? 'lg:grid lg:grid-cols-12' : ''
+                  isSingleFocus ? 'md:grid md:grid-cols-12' : ''
                 }`}
               >
                 {/* Photographic Header */}
                 <div
-                  className={`relative overflow-hidden bg-stone-100 ${
+                  className={`relative overflow-hidden bg-stone-100 shrink-0 ${
                     isSingleFocus
-                      ? 'lg:col-span-5 aspect-[4/3] lg:aspect-auto lg:h-full'
+                      ? 'md:col-span-5 aspect-[4/3] md:aspect-auto md:min-h-[380px] lg:min-h-[420px] md:h-full'
                       : 'aspect-[4/3]'
                   }`}
                 >
@@ -114,8 +114,8 @@ export function DivisionsSection({
 
                 {/* Editorial Body + Attached Division Logo */}
                 <div
-                  className={`p-6 sm:p-8 flex flex-col justify-between ${
-                    isSingleFocus ? 'lg:col-span-7' : ''
+                  className={`p-6 md:p-6 lg:p-8 flex-1 flex flex-col justify-between ${
+                    isSingleFocus ? 'md:col-span-7' : ''
                   }`}
                 >
                   <div>
@@ -136,7 +136,7 @@ export function DivisionsSection({
                         </p>
                       </div>
 
-                      <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 bg-white border border-stone-200 rounded-md p-2 flex items-center justify-center">
+                      <div className="w-24 h-24 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 shrink-0 bg-white border border-stone-200 rounded-md p-2 flex items-center justify-center">
                         <SmartImage
                           src={division.logo}
                           alt={`${division.name} official division logo`}

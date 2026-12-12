@@ -110,9 +110,9 @@ export function ContactFooterSection({
     <>
       <section id="contact" className="scroll-mt-16 py-16 lg:py-24 bg-[#FAF9F6] border-t border-stone-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Direct Contact Channels */}
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 min-w-0">
               <p className="text-xs font-mono tracking-wider text-[#B58938] mb-2">
                 BUSINESS ENQUIRIES
               </p>
@@ -133,11 +133,11 @@ export function ContactFooterSection({
                 {phones.map((phone) => (
                   <div
                     key={phone.label}
-                    className="bg-white border border-stone-200 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="bg-white border border-stone-200 rounded-lg p-4 xl:p-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-center lg:items-start xl:items-center justify-between gap-4"
                   >
                     <div>
                       <p className="text-xs font-medium text-stone-500">{phone.label}</p>
-                      <p className="font-mono text-lg font-medium text-[#080D1B] tabular-nums mt-0.5">
+                      <p className="font-mono text-base xl:text-lg font-medium text-[#080D1B] tabular-nums mt-0.5">
                         {phone.display}
                       </p>
                     </div>
@@ -175,7 +175,7 @@ export function ContactFooterSection({
                     >
                       {siteSettings.email}
                     </a>
-                    <p className="font-mono text-xs text-stone-600 mt-1 leading-relaxed">
+                    <p className="font-mono text-xs text-stone-600 mt-1 leading-relaxed break-words">
                       cakefarms@neworthprimeltd.com · logistics@neworthprimeltd.com ·
                       stores@neworthprimeltd.com · essentials@neworthprimeltd.com
                     </p>
@@ -195,7 +195,7 @@ export function ContactFooterSection({
             </div>
 
             {/* Right Interactive Enquiry Form */}
-            <div className="lg:col-span-7 bg-white border border-stone-200 rounded-lg p-6 sm:p-8 lg:p-10">
+            <div className="lg:col-span-7 min-w-0 bg-white border border-stone-200 rounded-lg p-6 sm:p-8 lg:p-10">
               {submitted ? (
                 <div className="py-8 text-center max-w-md mx-auto">
                   <CheckCircle2 className="w-12 h-12 text-[#1B4332] mx-auto mb-4" />
@@ -376,10 +376,10 @@ export function ContactFooterSection({
       <footer className="bg-[#080D1B] text-stone-300">
         <KenteAccentStrip />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/15">
             {/* Brand Column */}
-            <div className="md:col-span-5 flex items-start gap-4">
-              <div className="w-16 h-16 shrink-0 bg-[#080D1B] border border-white/15 rounded-md p-1 flex items-center justify-center">
+            <div className="md:col-span-5 min-w-0 flex items-start gap-4">
+              <div className="w-14 h-14 lg:w-16 lg:h-16 shrink-0 bg-[#080D1B] border border-white/15 rounded-md p-1 flex items-center justify-center">
                 <SmartImage
                   src={siteSettings.mainLogo}
                   alt={`${siteSettings.companyName} monogram`}
@@ -387,7 +387,7 @@ export function ContactFooterSection({
                   fallbackTitle="NP"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="font-display text-xl font-semibold text-white">
                   {siteSettings.companyName}
                 </p>
@@ -401,7 +401,7 @@ export function ContactFooterSection({
             </div>
 
             {/* Divisions Column */}
-            <div className="md:col-span-3">
+            <div className="md:col-span-3 min-w-0">
               <p className="text-xs font-mono tracking-wider text-[#D4AA54] mb-3">
                 DIVISIONS
               </p>
@@ -420,7 +420,7 @@ export function ContactFooterSection({
             </div>
 
             {/* Ghana Offices & Contact */}
-            <div className="md:col-span-4 space-y-2 text-sm">
+            <div className="md:col-span-4 min-w-0 space-y-2 text-sm">
               <p className="text-xs font-mono tracking-wider text-[#D4AA54] mb-3">
                 GHANA OPERATIONS
               </p>
@@ -431,7 +431,7 @@ export function ContactFooterSection({
               <p className="text-stone-300 pt-1">
                 Farm Estate: Agona Asafo Odumase, Central Region
               </p>
-              <p className="font-mono text-xs text-stone-200 pt-1 tabular-nums">
+              <p className="font-mono text-xs text-stone-200 pt-1 tabular-nums break-words">
                 {siteSettings.primaryPhoneDisplay} · {siteSettings.secondaryPhoneDisplay} ·{' '}
                 {siteSettings.email}
               </p>

@@ -23,7 +23,7 @@ export function SmartImage({
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#080D1B] via-[#131C31] to-[#1B4332] text-white p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center fallback-card-gradient text-white p-6 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
@@ -45,6 +45,7 @@ export function SmartImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

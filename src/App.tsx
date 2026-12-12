@@ -53,12 +53,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#141824]">
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#141824] overflow-x-clip">
       <Navbar
         siteSettings={siteSettings}
         onRequestQuote={() => scrollToSection('contact')}
       />
-      <main className="flex-1">
+      <main className="flex-1 safe-overflow-x">
         <HeroSection
           siteSettings={siteSettings}
           divisions={divisions}

@@ -45,16 +45,16 @@ export function HeroSection({
         {/* Graphical Hero Canvas: Full-Bleed Accra Welcome + 4-Division Visual Mosaic */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch">
           {/* Primary Ghanaian Editorial Hero Panel */}
-          <div className="lg:col-span-7 relative min-h-[420px] sm:min-h-[480px] lg:min-h-[560px] rounded-xl overflow-hidden border border-stone-300/80 shadow-sm bg-[#080D1B] flex flex-col justify-between">
+          <div className="lg:col-span-7 relative min-h-[420px] sm:min-h-[480px] lg:min-h-[500px] xl:min-h-[540px] rounded-xl overflow-hidden border border-stone-300/80 shadow-sm bg-[#080D1B] flex flex-col justify-between">
             <SmartImage
               src={siteSettings.heroPhoto}
               alt="Jubilee House and landscaped Accra grounds with the Ghanaian national flag in natural daylight"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-center"
               fallbackTitle={siteSettings.companyName}
               fallbackSubtitle="Accra & Central Region, Ghana"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[#080D1B]/95 via-[#080D1B]/68 to-[#080D1B]/35 pointer-events-none"
+              className="absolute inset-0 hero-scrim pointer-events-none"
               aria-hidden="true"
             />
 
@@ -132,7 +132,7 @@ export function HeroSection({
                 key={division.id}
                 type="button"
                 onClick={() => onSelectDivision(division.id)}
-                className="group relative flex flex-col justify-between min-h-[168px] sm:min-h-[225px] lg:min-h-0 rounded-xl overflow-hidden border border-stone-300/80 shadow-sm bg-[#080D1B] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58938]"
+                className="group relative flex flex-col justify-between min-h-[168px] sm:min-h-[225px] md:min-h-[240px] lg:min-h-0 rounded-xl overflow-hidden border border-stone-300/80 shadow-sm bg-[#080D1B] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B58938]"
               >
                 <SmartImage
                   src={division.photo}
@@ -142,7 +142,7 @@ export function HeroSection({
                   fallbackSubtitle={division.location}
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#080D1B]/95 via-[#080D1B]/42 to-[#080D1B]/12 transition-opacity duration-200"
+                  className="absolute inset-0 mosaic-scrim transition-opacity duration-200"
                   aria-hidden="true"
                 />
 
@@ -182,11 +182,11 @@ export function HeroSection({
         {/* Full-Width 4-Column Structural Proof Strip */}
         <div className="mt-6 lg:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-px bg-stone-200 border border-stone-200 rounded-xl overflow-hidden">
           {proofStrip.map((item) => (
-            <div key={item.label} className="p-4 sm:p-5 bg-white">
+            <div key={item.label} className="p-4 sm:p-5 lg:px-6 lg:py-5 bg-white flex flex-col justify-between">
               <p className="font-mono text-base sm:text-lg font-medium text-[#080D1B] tabular-nums">
                 {item.value}
               </p>
-              <p className="text-xs text-stone-600 mt-1 leading-snug">
+              <p className="text-xs text-stone-600 mt-1.5 leading-snug">
                 {item.label}
               </p>
             </div>

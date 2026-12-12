@@ -103,11 +103,11 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
         </div>
 
         {/* Modern Agritech Systems Strip */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-stone-200 rounded-lg bg-[#FAF9F6] divide-y sm:divide-y-0 sm:divide-x divide-stone-200 overflow-hidden">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-stone-200 border border-stone-200 rounded-lg overflow-hidden">
           {MODERN_PRACTICE_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <div key={pillar.index} className="p-5 flex flex-col justify-between gap-2">
+              <div key={pillar.index} className="bg-[#FAF9F6] p-5 flex flex-col justify-between gap-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-medium text-[#B58938] tabular-nums">
                     {pillar.index}
@@ -167,11 +167,11 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
           <div className="mt-8 space-y-7">
             {/* Lead Featured Modern Farm Spotlight */}
             {featuredPost && (
-              <article className="group bg-[#FAF9F6] border border-stone-200 rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <article className="group bg-[#FAF9F6] border border-stone-200 rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
                 <button
                   type="button"
                   onClick={() => setSelectedPost(featuredPost)}
-                  className="lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:min-h-[380px] overflow-hidden bg-stone-200 cursor-pointer text-left"
+                  className="md:col-span-6 lg:col-span-7 relative aspect-[4/3] md:aspect-auto md:min-h-[340px] lg:min-h-[380px] overflow-hidden bg-stone-200 cursor-pointer text-left"
                 >
                   <SmartImage
                     src={featuredPost.photoUrl}
@@ -182,7 +182,7 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
                     fallbackSubtitle={featuredPost.location}
                   />
                   <div
-                    className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#080D1B]/75 to-transparent pointer-events-none"
+                    className="absolute inset-x-0 bottom-0 h-20 photo-caption-scrim pointer-events-none"
                     aria-hidden="true"
                   />
                   <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2 text-xs font-mono text-white">
@@ -190,7 +190,7 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
                   </div>
                 </button>
 
-                <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="md:col-span-6 lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#1B4332]">
                       <span>{featuredPost.category}</span>
@@ -250,7 +250,7 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
                           fallbackSubtitle={post.location}
                         />
                         <div
-                          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#080D1B]/75 to-transparent pointer-events-none"
+                          className="absolute inset-x-0 bottom-0 h-16 photo-caption-scrim pointer-events-none"
                           aria-hidden="true"
                         />
                         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-[11px] font-mono text-white">
@@ -287,8 +287,8 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
           aria-modal="true"
           aria-label={selectedPost.title}
         >
-          <div className="bg-white rounded-xl max-w-3xl w-full overflow-hidden border border-stone-300 shadow-2xl">
-            <div className="relative aspect-[4/3] bg-[#080D1B]">
+          <div className="bg-white rounded-xl max-w-3xl w-full max-h-[92vh] overflow-y-auto border border-stone-300 shadow-2xl">
+            <div className="relative aspect-[4/3] max-h-[58vh] bg-[#080D1B]">
               <SmartImage
                 src={selectedPost.photoUrl}
                 alt={selectedPost.title}

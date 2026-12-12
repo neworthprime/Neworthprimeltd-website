@@ -148,7 +148,7 @@ export interface DesignationPreset {
 }
 
 export const DESIGNATION_PRESETS: DesignationPreset[] = [
-  { designation: 'Founder & Director', defaultHandle: 'founder', division: 'Executive Office' },
+  { designation: 'Founder & Chief Operations Director', defaultHandle: 'founder', division: 'Executive Office' },
   { designation: 'Managing Director', defaultHandle: 'md', division: 'Executive Office' },
   {
     designation: 'Director & Company Secretary',
@@ -230,7 +230,19 @@ const LEGACY_IMAGE_UPGRADE_MAP: Record<string, string> = {
   '/src/assets/images/real_doxa_prime_wholesale_1796623840453.jpg':
     '/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg',
   '/src/assets/images/doxa_essentials_hotel_amenities_1796527656986.jpg':
-    '/src/assets/images/real_doxa_essentials_hospitality_1796623840385.jpg',
+    '/src/assets/images/natural_doxa_essentials_hospitality_1797056587371.jpg',
+  '/src/assets/images/real_doxa_essentials_hospitality_1796623840385.jpg':
+    '/src/assets/images/natural_doxa_essentials_hospitality_1797056587371.jpg',
+  '/src/assets/images/modern_farming_mechanized_tractor_1796625145297.jpg':
+    '/src/assets/images/natural_agona_tractor_tillage_1797056586313.jpg',
+  '/src/assets/images/modern_farming_greenhouse_nursery_1796625143602.jpg':
+    '/src/assets/images/natural_agona_nursery_shed_1797056587453.jpg',
+  '/src/assets/images/modern_farming_poultry_automation_1796625145374.jpg':
+    '/src/assets/images/natural_agona_poultry_house_1797056588001.jpg',
+  '/src/assets/images/modern_farms_livestock_housing_1796624962831.jpg':
+    '/src/assets/images/natural_agona_slatted_goats_1797056588518.jpg',
+  '/src/assets/images/modern_farms_packhouse_grading_1796624964034.jpg':
+    '/src/assets/images/natural_agona_packhouse_grading_1797056589288.jpg',
 };
 
 export function upgradeLegacyPhotoPath(url: string): string {
@@ -276,7 +288,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   secondaryPhoneDisplay: '+233 55 919 4142',
   secondaryPhoneRaw: '233559194142',
   founderName: 'Charles Ambrose Kwadjo Entsuah',
-  founderRole: 'Founder & Director',
+  founderRole: 'Founder & Chief Operations Director',
   founderBio:
     'Founder of Neworth Prime Limited, providing strategic direction across modernized agro-business cultivation and livestock production in Agona Asafo Odumase alongside commercial expansion across Greater Accra.',
   secretaryName: 'Tracy Harriet Naa Lamptey Lawson',
@@ -381,9 +393,9 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     region: 'Greater Accra, Ghana',
     tagline: 'Quality Essentials. Better Living.',
     logo: '/assets/aistudio/file_00000000337471f89d9de2c1aabfa501_f2c68798.png',
-    photo: '/src/assets/images/real_doxa_essentials_hospitality_1796623840385.jpg',
+    photo: '/src/assets/images/natural_doxa_essentials_hospitality_1797056587371.jpg',
     photoAlt:
-      'Daylit Accra hotel suite vanity stocked with crisp white towels, soaps, and packaged guest amenities from Doxa Essentials',
+      'Daylit Accra hotel suite vanity stocked with folded crisp white cotton towels, plain amber soap dispensers, and guest amenities from Doxa Essentials',
     summary:
       'Serving hotels, resorts, serviced apartments, and institutions across Greater Accra and beyond, Doxa Essentials supplies curated hotel guest amenities, bathroom consumables, and disposable hospitality essentials.',
     keyMetricLabel: 'Clientele Focus',
@@ -417,7 +429,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     location: 'Agona Asafo Odumase, Central Region',
     caption:
       'Commercial tractor tillage and precision raised-bed ridging prepare aerated red-loam planting blocks efficiently for high-density pineapple and rotation crop establishment.',
-    photoUrl: '/src/assets/images/modern_farming_mechanized_tractor_1796625145297.jpg',
+    photoUrl: '/src/assets/images/natural_agona_tractor_tillage_1797056586313.jpg',
     sortOrder: 2,
   },
   {
@@ -428,7 +440,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     location: 'Agona Asafo Odumase, Central Region',
     caption:
       'Climate-screened propagation tables with overhead micro-misters raise uniform pineapple suckers and vegetable seedlings under active agronomy inspection before field transplanting.',
-    photoUrl: '/src/assets/images/modern_farming_greenhouse_nursery_1796625143602.jpg',
+    photoUrl: '/src/assets/images/natural_agona_nursery_shed_1797056587453.jpg',
     sortOrder: 3,
   },
   {
@@ -439,7 +451,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     location: 'Agona Asafo Odumase, Central Region',
     caption:
       'High-ventilation open-sided layer housing fitted with suspended automated bell drinkers, galvanized chain-line feeders, and clean daily crate egg collection.',
-    photoUrl: '/src/assets/images/modern_farming_poultry_automation_1796625145374.jpg',
+    photoUrl: '/src/assets/images/natural_agona_poultry_house_1797056588001.jpg',
     sortOrder: 4,
   },
   {
@@ -461,7 +473,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     location: 'Agona Asafo Odumase, Central Region',
     caption:
       'Elevated slatted pens and galvanized partitions maintain dry flooring, hygienic manure collection for crop composting, and continuous automated watering.',
-    photoUrl: '/src/assets/images/modern_farms_livestock_housing_1796624962831.jpg',
+    photoUrl: '/src/assets/images/natural_agona_slatted_goats_1797056588518.jpg',
     sortOrder: 6,
   },
   {
@@ -472,7 +484,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     location: 'Agona Asafo Odumase Packhouse → Accra',
     caption:
       'Harvested pineapples undergo crown inspection, digital weight grading on stainless tables, and ventilated Grade-A crate packing powered by off-grid solar inverters prior to Eulogia Logistics dispatch.',
-    photoUrl: '/src/assets/images/modern_farms_packhouse_grading_1796624964034.jpg',
+    photoUrl: '/src/assets/images/natural_agona_packhouse_grading_1797056589288.jpg',
     sortOrder: 7,
   },
 ];
@@ -493,7 +505,7 @@ export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
     handle: 'charles.entsuah',
     email: 'charles.entsuah@neworthprimeltd.com',
     displayName: 'Charles Ambrose Kwadjo Entsuah',
-    title: 'Founder & Director',
+    title: 'Founder & Chief Operations Director',
     division: 'Executive Office',
     hasPassword: false,
     active: true,
@@ -604,15 +616,15 @@ export const AVAILABLE_ASSET_PRESETS = [
   },
   {
     label: 'Cake Farms Mechanized Tractor Bed Forming',
-    url: '/src/assets/images/modern_farming_mechanized_tractor_1796625145297.jpg',
+    url: '/src/assets/images/natural_agona_tractor_tillage_1797056586313.jpg',
   },
   {
     label: 'Cake Farms Screen-House & Seedling Nursery',
-    url: '/src/assets/images/modern_farming_greenhouse_nursery_1796625143602.jpg',
+    url: '/src/assets/images/natural_agona_nursery_shed_1797056587453.jpg',
   },
   {
     label: 'Cake Farms Automated Commercial Poultry Layer House',
-    url: '/src/assets/images/modern_farming_poultry_automation_1796625145374.jpg',
+    url: '/src/assets/images/natural_agona_poultry_house_1797056588001.jpg',
   },
   {
     label: 'Cake Farms Zero-Grazing Cattle & Goat Feedlot',
@@ -620,15 +632,11 @@ export const AVAILABLE_ASSET_PRESETS = [
   },
   {
     label: 'Cake Farms Bio-Secure Slatted Livestock Housing',
-    url: '/src/assets/images/modern_farms_livestock_housing_1796624962831.jpg',
+    url: '/src/assets/images/natural_agona_slatted_goats_1797056588518.jpg',
   },
   {
     label: 'Cake Farms Solar Packhouse Grading & Crating',
-    url: '/src/assets/images/modern_farms_packhouse_grading_1796624964034.jpg',
-  },
-  {
-    label: 'Cake Farms Estate Overview (Agona Asafo Odumase)',
-    url: '/src/assets/images/real_cake_farms_agona_livestock_1796623839300.jpg',
+    url: '/src/assets/images/natural_agona_packhouse_grading_1797056589288.jpg',
   },
   {
     label: 'Eulogia Logistics Accra–Tema Motorway Freight',
@@ -640,7 +648,7 @@ export const AVAILABLE_ASSET_PRESETS = [
   },
   {
     label: 'Doxa Essentials Accra Hotel Guest Amenities',
-    url: '/src/assets/images/real_doxa_essentials_hospitality_1796623840385.jpg',
+    url: '/src/assets/images/natural_doxa_essentials_hospitality_1797056587371.jpg',
   },
   {
     label: 'Neworth Prime Corporate Crest',

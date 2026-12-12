@@ -74,6 +74,9 @@ function loadStore(): StoreData {
       ...(parsed.siteSettings || {}),
     };
     mergedSiteSettings.heroPhoto = upgradeLegacyPhotoPath(mergedSiteSettings.heroPhoto);
+    if (mergedSiteSettings.founderRole === 'Founder & Director') {
+      mergedSiteSettings.founderRole = defaults.siteSettings.founderRole;
+    }
 
     const loadedDivisions =
       Array.isArray(parsed.divisions) && parsed.divisions.length > 0

@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-obsidian: #080d1b;
   --color-sovereign-gold: #b58938;
   --color-sovereign-gold-light: #d4aa54;
   --color-kente-forest: #1b4332;
   --color-warm-ivory: #faf9f6;
   --color-warm-stone: #f2efe9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-red-50: #fef2f2;
+  --color-red-200: #fecaca;
+  --color-red-900: #7f1d1d;
 }
 
 @layer base {
@@ -19,15 +30,56 @@
     color: #141824;
     background-color: #faf9f6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+.safe-overflow-x {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.hero-scrim {
+  background-color: rgba(8, 13, 27, 0.55);
+  background-image: linear-gradient(
+    to top,
+    rgba(8, 13, 27, 0.94) 0%,
+    rgba(8, 13, 27, 0.68) 52%,
+    rgba(8, 13, 27, 0.34) 100%
+  );
+}
+
+.mosaic-scrim {
+  background-color: rgba(8, 13, 27, 0.38);
+  background-image: linear-gradient(
+    to top,
+    rgba(8, 13, 27, 0.94) 0%,
+    rgba(8, 13, 27, 0.42) 55%,
+    rgba(8, 13, 27, 0.12) 100%
+  );
+}
+
+.photo-caption-scrim {
+  background-image: linear-gradient(
+    to top,
+    rgba(8, 13, 27, 0.78) 0%,
+    rgba(8, 13, 27, 0) 100%
+  );
+}
+
+.fallback-card-gradient {
+  background-color: #080d1b;
+  background-image: linear-gradient(135deg, #080d1b 0%, #131c31 50%, #1b4332 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
