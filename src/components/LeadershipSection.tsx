@@ -12,6 +12,11 @@ export function LeadershipSection({ siteSettings }: LeadershipSectionProps) {
       role: siteSettings.founderRole,
       bio: siteSettings.founderBio,
     },
+    {
+      name: siteSettings.secretaryName,
+      role: siteSettings.secretaryRole,
+      bio: siteSettings.secretaryBio,
+    },
   ];
 
   const corporateRegistryRows = [
@@ -32,7 +37,7 @@ export function LeadershipSection({ siteSettings }: LeadershipSectionProps) {
     <section id="leadership" className="scroll-mt-16 py-16 lg:py-24 bg-[#F2EFE9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Founder & Corporate Governance */}
+          {/* Left Column: Directors & Corporate Governance */}
           <div className="md:col-span-6 min-w-0">
             <p className="text-xs font-mono tracking-wider text-[#B58938] mb-2">
               LEADERSHIP &amp; GOVERNANCE
@@ -44,19 +49,19 @@ export function LeadershipSection({ siteSettings }: LeadershipSectionProps) {
               Guided by accountable Ghanaian stewardship.
             </h2>
             <p className="text-base text-stone-700 leading-relaxed mb-8">
-              {siteSettings.companyName} is led by committed executive leadership focused on
+              {siteSettings.companyName} is led by committed executive directors focused on
               disciplined financial administration, reliable supply chains, and long-term commercial
               integrity across every subsidiary venture.
             </p>
 
             <div className="space-y-6">
-              {leaders.map((leader) => (
+              {leaders.map((leader, idx) => (
                 <div
-                  key={leader.role}
+                  key={leader.name || leader.role}
                   className="bg-white border border-stone-200 rounded-lg p-6"
                 >
                   <p className="text-xs font-mono text-[#B58938] mb-1">
-                    {leader.role}
+                    0{idx + 1} · {leader.role}
                   </p>
                   <h3 className="font-display text-2xl font-semibold text-[#080D1B]">
                     {leader.name}
