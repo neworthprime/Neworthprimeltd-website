@@ -8,7 +8,6 @@ import {
   DEFAULT_DIVISIONS,
   DEFAULT_FARM_ACTIVITIES,
   DEFAULT_SITE_SETTINGS,
-  upgradeLegacyPhotoPath,
 } from './src/data/companyData.ts';
 import type {
   DivisionItem,
@@ -60,49 +59,23 @@ function buildInitialStore(): StoreData {
 
 function loadStore(): StoreData {
   fs.mkdirSync(DATA_DIR, { recursive: true });
+  const defaults = buildInitialStore();
   if (!fs.existsSync(STORE_PATH)) {
-    const initial = buildInitialStore();
-    saveStore(initial);
-    return initial;
+    saveStore(defaults);
+    return defaults;
   }
   try {
     const raw = fs.readFileSync(STORE_PATH, 'utf8');
     const parsed = JSON.parse(raw) as Partial<StoreData>;
-    const defaults = buildInitialStore();
-    const mergedSiteSettings: SiteSettingsData = {
-      ...defaults.siteSettings,
-      ...(parsed.siteSettings || {}),
-    };
-    mergedSiteSettings.heroPhoto = upgradeLegacyPhotoPath(mergedSiteSettings.heroPhoto);
-    if (mergedSiteSettings.founderRole === 'Founder & Director') {
-      mergedSiteSettings.founderRole = defaults.siteSettings.founderRole;
-    }
-
-    const loadedDivisions =
-      Array.isArray(parsed.divisions) && parsed.divisions.length > 0
-        ? parsed.divisions.map((div) => ({
-            ...div,
-            photo: upgradeLegacyPhotoPath(String(div.photo || '')),
-          }))
-        : defaults.divisions;
-
-    const loadedFarmActivities = Array.isArray(parsed.farmActivities)
-      ? parsed.farmActivities.map((act) => ({
-          ...act,
-          photoUrl: upgradeLegacyPhotoPath(String(act.photoUrl || '')),
-        }))
-      : defaults.farmActivities;
-
     return {
-      siteSettings: mergedSiteSettings,
-      divisions: loadedDivisions,
-      farmActivities: loadedFarmActivities,
+      siteSettings: defaults.siteSettings,
+      divisions: defaults.divisions,
+      farmActivities: defaults.farmActivities,
       inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
     };
   } catch {
-    const initial = buildInitialStore();
-    saveStore(initial);
-    return initial;
+    saveStore(defaults);
+    return defaults;
   }
 }
 

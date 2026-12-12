@@ -41,14 +41,14 @@ const MODERN_PRACTICE_PILLARS = [
   },
   {
     index: '03',
-    title: 'Solar Packhouse Grading',
-    detail: 'Stainless sorting tables, digital scaling, and ventilated Grade-A crates.',
+    title: 'Agro-Processing & Grading',
+    detail: 'Value-added agro-processing, stainless sorting, digital scaling, and export crates.',
     icon: PackageCheck,
   },
   {
     index: '04',
-    title: 'Batch Field Traceability',
-    detail: 'Documented Agona Asafo Odumase harvest loads linked to Eulogia fleet.',
+    title: 'Out-Growing & Export Supply',
+    detail: 'Partner out-grower harvests, agro-marketing, and Eulogia export dispatch.',
     icon: ClipboardCheck,
   },
 ];
@@ -92,12 +92,12 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
               className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#080D1B] tracking-tight leading-tight"
               style={{ textWrap: 'balance' }}
             >
-              Modernized pineapple &amp; livestock operations in Agona Asafo Odumase.
+              Modernized crop production, out-growing, livestock &amp; agro-processing operations.
             </h2>
             <p className="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
-              Live field documentation across our expansive commercial drip-irrigated pineapple
-              plantation, ventilated bio-secure livestock housing, solar packhouse grading tables,
-              and scheduled Central-to-Accra harvests.
+              Live field documentation across our multi-site pineapple and diversified crop
+              production, partner out-grower blocks, ventilated bio-secure livestock housing,
+              agro-processing, agro-marketing, and scheduled farm-to-Accra export harvests.
             </p>
           </div>
         </div>

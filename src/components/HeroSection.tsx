@@ -23,15 +23,15 @@ export function HeroSection({
   const proofStrip = [
     {
       value: divisionCountLabel,
-      label: 'Agro-Business, Logistics, Retail & Hospitality',
+      label: 'Agro-Business, Logistics, Retail, Hospitality & Exportation',
     },
     {
       value: siteSettings.estateAcreageLabel,
       label: siteSettings.estateAcreageDesc,
     },
     {
-      value: '02 Regions',
-      label: 'Central Region Cultivation & Greater Accra Trade',
+      value: 'Multi-Site',
+      label: 'Regional Farm Operations & Greater Accra Trade & Export',
     },
     {
       value: siteSettings.registrationNo,
@@ -51,7 +51,7 @@ export function HeroSection({
               alt="Jubilee House and landscaped Accra grounds with the Ghanaian national flag in natural daylight"
               className="absolute inset-0 w-full h-full object-cover object-center"
               fallbackTitle={siteSettings.companyName}
-              fallbackSubtitle="Accra & Central Region, Ghana"
+              fallbackSubtitle="Greater Accra &amp; Multi-Site Ghana Operations"
             />
             <div
               className="absolute inset-0 hero-scrim pointer-events-none"
@@ -74,7 +74,7 @@ export function HeroSection({
                     {siteSettings.shortName}
                   </p>
                   <p className="text-xs text-[#D4AA54] font-medium tracking-wide mt-0.5">
-                    Accra &amp; Central Region · Republic of Ghana
+                    Headquarters: Accra · Republic of Ghana
                   </p>
                 </div>
               </div>

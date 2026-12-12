@@ -123,9 +123,9 @@ export function ContactFooterSection({
                 Partner with {siteSettings.companyName}.
               </h2>
               <p className="text-base text-stone-700 leading-relaxed mb-8">
-                Reach our team directly by phone, WhatsApp, or enquiry form for agricultural and
-                livestock supply, Accra–Tema logistics, wholesale trading, or hotel amenity
-                contracts.
+                Reach our team directly by phone, WhatsApp, or enquiry form for crop production,
+                out-growing, agro-processing, agro-marketing, livestock supply, Accra–Tema
+                logistics, exportation, wholesale trading, or hotel amenity contracts.
               </p>
 
               {/* Direct Phone & WhatsApp Lines */}
@@ -347,7 +347,7 @@ export function ContactFooterSection({
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Describe quantities, delivery corridor (Central Region / Greater Accra), or hospitality supply specifications..."
+                      placeholder="Describe quantities, produce or exportation specs, delivery corridor, or hospitality supply requirements..."
                       className="w-full px-3.5 py-2.5 text-sm text-[#080D1B] bg-[#FAF9F6] border border-stone-300 rounded-md focus:outline-none focus:border-[#080D1B]"
                     />
                   </div>
@@ -429,7 +429,7 @@ export function ContactFooterSection({
                 {siteSettings.postalAddress}
               </p>
               <p className="text-stone-300 pt-1">
-                Farm Estate: Agona Asafo Odumase, Central Region
+                Farm Operations: Multiple Farming Estates across Ghana
               </p>
               <p className="font-mono text-xs text-stone-200 pt-1 tabular-nums break-words">
                 {siteSettings.primaryPhoneDisplay} · {siteSettings.secondaryPhoneDisplay} ·{' '}
@@ -442,7 +442,7 @@ export function ContactFooterSection({
             <p>
               © {new Date().getFullYear()} {siteSettings.companyName}. All rights reserved.
             </p>
-            <span>Accra &amp; Central Region, Republic of Ghana</span>
+            <span>Greater Accra &amp; Regional Operations, Republic of Ghana</span>
           </div>
         </div>
       </footer>

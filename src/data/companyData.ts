@@ -254,9 +254,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   companyName: 'Neworth Prime Limited',
   shortName: 'Neworth Prime Ltd.',
   welcomeGreeting: 'Akwaaba — Welcome to Neworth Prime Limited',
-  heroHeadline: 'Building enduring Ghanaian commerce from farm to hospitality.',
+  heroHeadline: 'Building enduring Ghanaian commerce from farm to export & hospitality.',
   heroSubheadline:
-    'Connecting our expansive commercial drip-irrigated pineapple plantation and bio-secure livestock estate in Agona Asafo Odumase with dependable freight logistics, wholesale general goods, and hotel guest supplies across Greater Accra.',
+    'Connecting our expansive pineapple and diversified crop production, out-grower network, bio-secure livestock, agro-processing, and agro-marketing across multiple Ghanaian farm locations with dependable freight logistics, wholesale trading, hospitality supplies, and exportation from Greater Accra and beyond.',
   heroPhoto: '/assets/aistudio/FB_IMG_1796800480348_d4a5ab38.jpg',
   mainLogo: '/assets/aistudio/IMG_20260515_214337_05740d2b.png',
   tagline: 'Diversified business. Sustainable growth. Trusted partnerships.',
@@ -264,15 +264,15 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
     'To build a diversified, sustainable and trusted Ghanaian enterprise that creates lasting value through commerce, agriculture, logistics and innovation.',
   mission:
     'To deliver quality products and dependable services, develop sustainable business ventures, build strong partnerships, and create long-term value for our customers, partners, investors and communities.',
-  footprintTitle: 'Connecting Central Region harvests to Greater Accra commerce.',
+  footprintTitle: 'Connecting regional farm harvests to Greater Accra commerce & export.',
   footprintSummary:
-    'Our operating model unites Ghana’s productive heartlands with its primary commercial gateway. From precision drip-irrigated pineapple blocks and ventilated livestock housing in Agona Asafo Odumase to port-linked distribution and hospitality supply in Greater Accra, every division reinforces the next.',
-  centralRegionTitle: 'Central Region · Agona Asafo Odumase',
+    'Our operating model unites Ghana’s productive agricultural belts with its primary commercial and export gateway. From pineapple and diversified crop production, out-grower partnerships, livestock housing, agro-processing, and agro-marketing across our farm locations to port-linked distribution, hospitality supply, and exportation in Greater Accra, every division reinforces the next.',
+  centralRegionTitle: 'Ghanaian Farm Estates · Multi-Site Production',
   centralRegionSummary:
-    'Home to Cake Farms’ large-scale precision-mulched pineapple plantation, solar borehole irrigation, ventilated livestock and poultry units, and packhouse grading.',
+    'Home to Cake Farms’ multi-location pineapple and diversified crop production, out-grower farming network, solar irrigation, livestock units, agro-processing, and agro-marketing.',
   greaterAccraTitle: 'Greater Accra · Dansoman & Tema Corridor',
   greaterAccraSummary:
-    'Headquarters and operational base for Eulogia Transport & Logistics, Doxa Prime Stores, and Doxa Essentials.',
+    'Headquarters and commercial base for Eulogia Transport & Logistics, Doxa Prime Stores, Doxa Essentials, and regional-to-export dispatch.',
   registrationNo: 'CS070500426',
   tin: 'C0067102522',
   companyType: 'Private Limited Company',
@@ -290,19 +290,20 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   founderName: 'Charles Ambrose Kwadjo Entsuah',
   founderRole: 'Founder & Chief Operations Director',
   founderBio:
-    'Founder of Neworth Prime Limited, providing strategic direction across modernized agro-business cultivation and livestock production in Agona Asafo Odumase alongside commercial expansion across Greater Accra.',
+    'Founder & Chief Operations Director of Neworth Prime Limited, providing strategic direction across modernized pineapple and diversified crop production, out-grower farming, agro-processing, agro-marketing, livestock, logistics, trading, and exportation.',
   secretaryName: 'Tracy Harriet Naa Lamptey Lawson',
   secretaryRole: 'Director & Company Secretary',
   secretaryBio:
     'Oversees corporate governance, regulatory compliance, institutional partnerships, and disciplined operational oversight across all four business divisions.',
-  estateAcreageLabel: 'Large-Scale Farm',
-  estateAcreageDesc: 'Expansive Commercial Pineapple & Livestock Estate · Agona Asafo Odumase',
+  estateAcreageLabel: 'Large-Scale Farms',
+  estateAcreageDesc:
+    'Multi-Site Crop Production, Out-Growing, Livestock, Agro-Processing & Marketing',
   strategicPriorities: [
-    'Develop reliable sourcing and distribution channels across Ghana.',
-    'Build long-term relationships with hotels, institutions, retailers, and commercial customers.',
+    'Develop reliable sourcing, agro-marketing, and distribution channels across Ghana and export markets.',
+    'Build long-term relationships with hotels, institutions, retailers, out-growers, and commercial customers.',
     'Use effective sales, inventory, financial, and operational monitoring systems.',
-    'Scale solar-pumped drip irrigation, bio-secure livestock housing, and packhouse agro-processing in Central Region.',
-    'Grow transport and logistics capacity in line with market demand across Greater Accra and beyond.',
+    'Scale pineapple and diversified crop production, out-grower partnerships, bio-secure livestock housing, and agro-processing across our farm locations.',
+    'Grow transport, logistics, and exportation capacity in line with market demand across Greater Accra and beyond.',
   ],
 };
 
@@ -313,23 +314,23 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     index: '01',
     name: 'Cake Farms',
     shortName: 'Cake Farms',
-    sector: 'Modernized Crop & Livestock Agritech',
-    location: 'Agona Asafo Odumase',
-    region: 'Central Region, Ghana',
+    sector: 'Crop Production, Out-Growing, Livestock, Agro-Processing & Marketing',
+    location: 'Multiple Farm Locations',
+    region: 'Ghana',
     tagline: 'Cultivating Growth. Processing Value. Delivering Quality.',
     logo: '/assets/aistudio/file_00000000c7dc71fd9afe784b57bf1841_341e5562.png',
     photo: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
     photoAlt:
-      'Expansive commercial pineapple plantation in Agona Asafo Odumase, Central Region, Ghana showing uniform mulched rows and Ghanaian farm workers tending the crop',
+      'Expansive commercial pineapple plantation in Ghana showing uniform mulched rows and Ghanaian farm workers tending the crop',
     summary:
-      'Rooted in the fertile agricultural belt of Agona Asafo Odumase in Ghana’s Central Region, Cake Farms operates an expansive precision-mulched commercial pineapple plantation alongside bio-secure livestock housing, solar packhouse grading, and value-added agro-processing pipelines.',
+      'Operating across fertile agricultural belts in Ghana, Cake Farms integrates expansive pineapple and diversified crop production across multiple farm locations with an active out-grower farming network, bio-secure livestock housing, value-added agro-processing, agro-marketing, and export-ready sourcing.',
     keyMetricLabel: 'Modernized Estate & Scope',
-    keyMetricValue: 'Large Commercial Pineapple Farm · Bio-Secure Livestock',
+    keyMetricValue: 'Crop Production · Out-Growing · Agro-Processing & Marketing',
     capabilities: [
-      'Solar-pumped drip irrigation and polyethylene mulching across Sugar Loaf & MD2 pineapple blocks',
-      'Ventilated slatted livestock and poultry housing with automated drinkers and veterinary health logs',
-      'Solar-powered packhouse fruit grading, digital weight scaling, and ventilated Grade-A crate dispatch',
-      'Integrated organic nutrient cycling and structured farm-to-Accra traceability with Eulogia Logistics',
+      'Solar-pumped drip irrigation and mulching for Sugar Loaf & MD2 pineapple plus diversified crop production',
+      'Structured out-grower farming schemes providing agronomy support and assured harvest offtake',
+      'Ventilated bio-secure livestock housing alongside value-added agro-processing and packhouse grading',
+      'Dedicated agro-marketing and export-grade produce consolidation with Eulogia Logistics traceability',
     ],
   },
   {
@@ -338,7 +339,7 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     index: '02',
     name: 'Eulogia Transport & Logistics',
     shortName: 'Eulogia Logistics',
-    sector: 'Transport & Freight Logistics',
+    sector: 'Transport, Freight Logistics & Export Dispatch',
     location: 'Accra & Tema Corridor',
     region: 'Greater Accra, Ghana',
     tagline: 'Moving Goods. Connecting People. Delivering Trust.',
@@ -347,14 +348,14 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     photoAlt:
       'Commercial box truck hauling cargo along the Accra–Tema motorway corridor near Tema Harbour cranes in Greater Accra, Ghana',
     summary:
-      'Operating from Greater Accra across Ghana’s primary commercial highways and port gateways, Eulogia Transport & Logistics provides dependable road freight, port-to-warehouse clearance support, and scheduled B2B distribution.',
+      'Operating from Greater Accra across Ghana’s primary commercial highways and port gateways, Eulogia Transport & Logistics provides dependable road freight, port-to-warehouse clearance support, export corridor haulage, and scheduled B2B distribution.',
     keyMetricLabel: 'Corridor Coverage',
-    keyMetricValue: 'Greater Accra · Tema · Regional',
+    keyMetricValue: 'Greater Accra · Tema · Export Gateways',
     capabilities: [
-      'Dedicated road haulage linking Tema Harbour, Accra commercial hubs, and regional markets',
-      'Reliable agricultural produce transport connecting Central Region farms to Greater Accra buyers',
-      'Freight forwarding coordination and commercial delivery scheduling with disciplined tracking',
-      'Tailored fleet logistics for wholesalers, retail chains, and hospitality partners',
+      'Dedicated road haulage linking Tema Harbour export terminals, Accra commercial hubs, and regional markets',
+      'Reliable crop, livestock, and processed-produce transport connecting regional farm locations to Greater Accra buyers',
+      'Freight forwarding, exportation coordination, and commercial delivery scheduling with disciplined tracking',
+      'Tailored fleet logistics for wholesalers, retail chains, exporters, and hospitality partners',
     ],
   },
   {
@@ -363,7 +364,7 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     index: '03',
     name: 'Doxa Prime Stores',
     shortName: 'Doxa Prime Stores',
-    sector: 'Importation & General Goods Trading',
+    sector: 'Importation, Exportation & General Goods Trading',
     location: 'Dansoman & Greater Accra',
     region: 'Greater Accra, Ghana',
     tagline: 'Wholesale & Retail of General Goods.',
@@ -372,12 +373,12 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     photoAlt:
       'Wholesale and retail general goods warehouse and shelving of Doxa Prime Stores in Accra, Ghana',
     summary:
-      'Anchored in Greater Accra, Doxa Prime Stores manages strategic importation, wholesale distribution, and retail supply of essential general merchandise and fast-moving consumer products for businesses and households.',
+      'Anchored in Greater Accra, Doxa Prime Stores manages strategic importation, exportation, wholesale distribution, and retail supply of essential general merchandise and commercial commodities for businesses and households.',
     keyMetricLabel: 'Trade Scope',
-    keyMetricValue: 'Wholesale · Retail · B2B Supply',
+    keyMetricValue: 'Wholesale · Retail · Import & Export',
     capabilities: [
-      'Direct importation and sourcing of high-demand general merchandise and consumer essentials',
-      'Wholesale distribution programs for retail traders, institutions, and corporate buyers in Greater Accra',
+      'Direct importation, exportation, and sourcing of high-demand general merchandise and commercial commodities',
+      'Wholesale distribution and agro-marketing trade programs for retailers, institutions, and corporate buyers',
       'Structured inventory control and consistent product availability across core consumer lines',
       'Responsive B2B procurement partnerships built on transparent pricing and reliable replenishment',
     ],
@@ -415,7 +416,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     title: 'Solar Drip Irrigation & Mulched Pineapple Cultivation',
     category: 'Pineapple Cultivation',
     activityDate: 'June 2026',
-    location: 'Agona Asafo Odumase, Central Region',
+    location: 'Cake Farms · Production Estates',
     caption:
       'Polyethylene moisture-retention mulching paired with solar-pumped drip fertigation laterals across our expansive commercial Sugar Loaf and MD2 pineapple fields for year-round fruiting consistency and reduced water loss.',
     photoUrl: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
@@ -426,7 +427,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     title: 'Mechanized Tractor Bed Forming & Field Preparation',
     category: 'Pineapple Cultivation',
     activityDate: 'June 2026',
-    location: 'Agona Asafo Odumase, Central Region',
+    location: 'Cake Farms · Production Estates',
     caption:
       'Commercial tractor tillage and precision raised-bed ridging prepare aerated red-loam planting blocks efficiently for high-density pineapple and rotation crop establishment.',
     photoUrl: '/src/assets/images/natural_agona_tractor_tillage_1797056586313.jpg',
@@ -437,7 +438,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     title: 'Protected Screen-House & Seedling Propagation Nursery',
     category: 'General Farm Update',
     activityDate: 'July 2026',
-    location: 'Agona Asafo Odumase, Central Region',
+    location: 'Cake Farms · Production Estates',
     caption:
       'Climate-screened propagation tables with overhead micro-misters raise uniform pineapple suckers and vegetable seedlings under active agronomy inspection before field transplanting.',
     photoUrl: '/src/assets/images/natural_agona_nursery_shed_1797056587453.jpg',
@@ -448,7 +449,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     title: 'Automated Commercial Poultry Layer House',
     category: 'Livestock & Animal Care',
     activityDate: 'July 2026',
-    location: 'Agona Asafo Odumase, Central Region',
+    location: 'Cake Farms · Livestock Estates',
     caption:
       'High-ventilation open-sided layer housing fitted with suspended automated bell drinkers, galvanized chain-line feeders, and clean daily crate egg collection.',
     photoUrl: '/src/assets/images/natural_agona_poultry_house_1797056588001.jpg',
@@ -459,7 +460,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     title: 'Zero-Grazing Cattle & Small Ruminant Feedlot Unit',
     category: 'Livestock & Animal Care',
     activityDate: 'July 2026',
-    location: 'Agona Asafo Odumase, Central Region',
+    location: 'Cake Farms · Livestock Estates',
     caption:
       'Covered steel-truss zero-grazing stalls feeding West African cattle and goats balanced chopped green fodder and silage along clean concrete feed bunks.',
     photoUrl: '/src/assets/images/modern_farming_livestock_feedlot_1796625145779.jpg',
@@ -470,7 +471,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     title: 'Bio-Secure Slatted Goat & Poultry Housing',
     category: 'Livestock & Animal Care',
     activityDate: 'July 2026',
-    location: 'Agona Asafo Odumase, Central Region',
+    location: 'Cake Farms · Livestock Estates',
     caption:
       'Elevated slatted pens and galvanized partitions maintain dry flooring, hygienic manure collection for crop composting, and continuous automated watering.',
     photoUrl: '/src/assets/images/natural_agona_slatted_goats_1797056588518.jpg',
@@ -481,7 +482,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     title: 'Solar Packhouse Grading & Digital Batch Weighing',
     category: 'Harvest & Processing',
     activityDate: 'July 2026',
-    location: 'Agona Asafo Odumase Packhouse → Accra',
+    location: 'Cake Farms Packhouse → Accra',
     caption:
       'Harvested pineapples undergo crown inspection, digital weight grading on stainless tables, and ventilated Grade-A crate packing powered by off-grid solar inverters prior to Eulogia Logistics dispatch.',
     photoUrl: '/src/assets/images/natural_agona_packhouse_grading_1797056589288.jpg',
@@ -525,7 +526,7 @@ export const DEFAULT_STAFF_ACCOUNTS: StaffAccount[] = [
     handle: 'cakefarms',
     email: 'cakefarms@neworthprimeltd.com',
     displayName: 'Cake Farms Operations Desk',
-    title: 'Agona Asafo Odumase Estate Office',
+    title: 'Farm Operations & Estates Office',
     division: 'Cake Farms',
     hasPassword: false,
     active: true,
@@ -586,7 +587,7 @@ export const CORE_VALUES = [
   {
     title: 'Growth',
     description:
-      'Pursuing measured expansion from our large-scale Central Region pineapple plantation to Greater Accra trade hubs.',
+      'Pursuing measured expansion from our multi-site pineapple and crop estates to Greater Accra trade hubs.',
   },
   {
     title: 'Quality',
@@ -611,7 +612,7 @@ export const AVAILABLE_ASSET_PRESETS = [
     url: '/assets/aistudio/FB_IMG_1796800480348_d4a5ab38.jpg',
   },
   {
-    label: 'Cake Farms Commercial Pineapple Plantation (Agona Asafo Odumase)',
+    label: 'Cake Farms Commercial Pineapple Plantation',
     url: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
   },
   {
