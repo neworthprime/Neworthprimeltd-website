@@ -256,7 +256,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
   welcomeGreeting: 'Akwaaba — Welcome to Neworth Prime Limited',
   heroHeadline: 'Building enduring Ghanaian commerce from farm to export & hospitality.',
   heroSubheadline:
-    'Connecting our expansive pineapple and diversified crop production, out-grower network, bio-secure livestock, agro-processing, and agro-marketing across multiple Ghanaian farm locations with dependable freight logistics, wholesale trading, hospitality supplies, and exportation from Greater Accra and beyond.',
+    'Connecting our expansive pineapple and diversified crop production, out-grower network, bio-secure livestock, agro-processing, and agro-marketing across Ghana with dependable nationwide freight logistics, wholesale trading, hospitality supplies, and exportation.',
   heroPhoto: '/assets/aistudio/FB_IMG_1796800480348_d4a5ab38.jpg',
   mainLogo: '/assets/aistudio/IMG_20260515_214337_05740d2b.png',
   tagline: 'Diversified business. Sustainable growth. Trusted partnerships.',
@@ -264,15 +264,15 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
     'To build a diversified, sustainable and trusted Ghanaian enterprise that creates lasting value through commerce, agriculture, logistics and innovation.',
   mission:
     'To deliver quality products and dependable services, develop sustainable business ventures, build strong partnerships, and create long-term value for our customers, partners, investors and communities.',
-  footprintTitle: 'Connecting regional farm harvests to Greater Accra commerce & export.',
+  footprintTitle: 'Connecting nationwide Ghanaian farm harvests to national commerce & export.',
   footprintSummary:
-    'Our operating model unites Ghana’s productive agricultural belts with its primary commercial and export gateway. From pineapple and diversified crop production, out-grower partnerships, livestock housing, agro-processing, and agro-marketing across our farm locations to port-linked distribution, hospitality supply, and exportation in Greater Accra, every division reinforces the next.',
-  centralRegionTitle: 'Ghanaian Farm Estates · Multi-Site Production',
+    'Operating across all regions of Ghana, our integrated model links productive agricultural belts with nationwide trade, logistics, and export corridors. From multi-site pineapple and diversified crop production, out-grower partnerships, livestock housing, agro-processing, and agro-marketing to nationwide haulage, wholesale supply, hospitality distribution, and exportation, every division reinforces the next.',
+  centralRegionTitle: 'Nationwide Agricultural Operations',
   centralRegionSummary:
-    'Home to Cake Farms’ multi-location pineapple and diversified crop production, out-grower farming network, solar irrigation, livestock units, agro-processing, and agro-marketing.',
-  greaterAccraTitle: 'Greater Accra · Dansoman & Tema Corridor',
+    'Cake Farms operates multi-location pineapple and diversified crop production, out-grower networks, solar irrigation, livestock units, agro-processing, and agro-marketing across Ghana.',
+  greaterAccraTitle: 'Nationwide Logistics, Trade & Export Network',
   greaterAccraSummary:
-    'Headquarters and commercial base for Eulogia Transport & Logistics, Doxa Prime Stores, Doxa Essentials, and regional-to-export dispatch.',
+    'Headquartered in Accra and operating nationwide across Ghana, uniting Eulogia Transport & Logistics, Doxa Prime Stores, Doxa Essentials, and port-to-market export dispatch.',
   registrationNo: 'CS070500426',
   tin: 'C0067102522',
   companyType: 'Private Limited Company',
@@ -303,7 +303,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsData = {
     'Build long-term relationships with hotels, institutions, retailers, out-growers, and commercial customers.',
     'Use effective sales, inventory, financial, and operational monitoring systems.',
     'Scale pineapple and diversified crop production, out-grower partnerships, bio-secure livestock housing, and agro-processing across our farm locations.',
-    'Grow transport, logistics, and exportation capacity in line with market demand across Greater Accra and beyond.',
+    'Grow nationwide transport, logistics, and exportation capacity in line with market demand across Ghana and international corridors.',
   ],
 };
 
@@ -315,15 +315,15 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     name: 'Cake Farms',
     shortName: 'Cake Farms',
     sector: 'Crop Production, Out-Growing, Livestock, Agro-Processing & Marketing',
-    location: 'Multiple Farm Locations',
-    region: 'Ghana',
+    location: 'Nationwide Farm Operations',
+    region: 'Across Ghana',
     tagline: 'Cultivating Growth. Processing Value. Delivering Quality.',
     logo: '/assets/aistudio/file_00000000c7dc71fd9afe784b57bf1841_341e5562.png',
     photo: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
     photoAlt:
       'Expansive commercial pineapple plantation in Ghana showing uniform mulched rows and Ghanaian farm workers tending the crop',
     summary:
-      'Operating across fertile agricultural belts in Ghana, Cake Farms integrates expansive pineapple and diversified crop production across multiple farm locations with an active out-grower farming network, bio-secure livestock housing, value-added agro-processing, agro-marketing, and export-ready sourcing.',
+      'Operating across fertile agricultural belts nationwide in Ghana, Cake Farms integrates expansive pineapple and diversified crop production across multiple farm locations with an active out-grower farming network, bio-secure livestock housing, value-added agro-processing, agro-marketing, and export-ready sourcing.',
     keyMetricLabel: 'Modernized Estate & Scope',
     keyMetricValue: 'Crop Production · Out-Growing · Agro-Processing & Marketing',
     capabilities: [
@@ -340,20 +340,20 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     name: 'Eulogia Transport & Logistics',
     shortName: 'Eulogia Logistics',
     sector: 'Transport, Freight Logistics & Export Dispatch',
-    location: 'Accra & Tema Corridor',
-    region: 'Greater Accra, Ghana',
+    location: 'Nationwide & Port Corridors',
+    region: 'Across Ghana',
     tagline: 'Moving Goods. Connecting People. Delivering Trust.',
     logo: '/assets/aistudio/file_000000004f3071fd872e6a850a56f26f_3addc334.png',
     photo: '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
     photoAlt:
-      'Commercial box truck hauling cargo along the Accra–Tema motorway corridor near Tema Harbour cranes in Greater Accra, Ghana',
+      'Commercial box truck hauling cargo along a Ghanaian highway freight corridor near harbour cranes',
     summary:
-      'Operating from Greater Accra across Ghana’s primary commercial highways and port gateways, Eulogia Transport & Logistics provides dependable road freight, port-to-warehouse clearance support, export corridor haulage, and scheduled B2B distribution.',
+      'Operating nationwide across Ghana’s commercial highways, inland trade routes, and port gateways, Eulogia Transport & Logistics provides dependable road freight, port-to-warehouse clearance support, export haulage, and scheduled B2B distribution.',
     keyMetricLabel: 'Corridor Coverage',
-    keyMetricValue: 'Greater Accra · Tema · Export Gateways',
+    keyMetricValue: 'Nationwide · Ports · Export Gateways',
     capabilities: [
-      'Dedicated road haulage linking Tema Harbour export terminals, Accra commercial hubs, and regional markets',
-      'Reliable crop, livestock, and processed-produce transport connecting regional farm locations to Greater Accra buyers',
+      'Dedicated road haulage linking national export terminals, regional capitals, and commercial hubs across Ghana',
+      'Reliable crop, livestock, and processed-produce transport connecting farm estates nationwide to domestic and export buyers',
       'Freight forwarding, exportation coordination, and commercial delivery scheduling with disciplined tracking',
       'Tailored fleet logistics for wholesalers, retail chains, exporters, and hospitality partners',
     ],
@@ -365,15 +365,15 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     name: 'Doxa Prime Stores',
     shortName: 'Doxa Prime Stores',
     sector: 'Importation, Exportation & General Goods Trading',
-    location: 'Dansoman & Greater Accra',
-    region: 'Greater Accra, Ghana',
+    location: 'Nationwide Distribution',
+    region: 'Across Ghana',
     tagline: 'Wholesale & Retail of General Goods.',
     logo: '/assets/aistudio/IMG-20261112-WA0000_9247ebf6.jpg',
     photo: '/src/assets/images/doxa_prime_warehouse_logo_1796671445096.jpg',
     photoAlt:
-      'Wholesale and retail general goods warehouse and shelving of Doxa Prime Stores in Accra, Ghana',
+      'Wholesale and retail general goods warehouse and shelving of Doxa Prime Stores in Ghana',
     summary:
-      'Anchored in Greater Accra, Doxa Prime Stores manages strategic importation, exportation, wholesale distribution, and retail supply of essential general merchandise and commercial commodities for businesses and households.',
+      'Headquartered in Accra and serving markets nationwide across Ghana, Doxa Prime Stores manages strategic importation, exportation, wholesale distribution, and retail supply of essential general merchandise and commercial commodities for businesses and households.',
     keyMetricLabel: 'Trade Scope',
     keyMetricValue: 'Wholesale · Retail · Import & Export',
     capabilities: [
@@ -390,21 +390,21 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     name: 'Doxa Essentials',
     shortName: 'Doxa Essentials',
     sector: 'Hospitality & Hotel Guest Supplies',
-    location: 'Accra Hospitality Belt',
-    region: 'Greater Accra, Ghana',
+    location: 'Nationwide Hospitality Supply',
+    region: 'Across Ghana',
     tagline: 'Quality Essentials. Better Living.',
     logo: '/assets/aistudio/file_00000000337471f89d9de2c1aabfa501_f2c68798.png',
     photo: '/src/assets/images/natural_doxa_essentials_hospitality_1797056587371.jpg',
     photoAlt:
-      'Daylit Accra hotel suite vanity stocked with folded crisp white cotton towels, plain amber soap dispensers, and guest amenities from Doxa Essentials',
+      'Daylit hotel suite vanity stocked with folded crisp white cotton towels, plain amber soap dispensers, and guest amenities from Doxa Essentials',
     summary:
-      'Serving hotels, resorts, serviced apartments, and institutions across Greater Accra and beyond, Doxa Essentials supplies curated hotel guest amenities, bathroom consumables, and disposable hospitality essentials.',
+      'Serving hotels, resorts, serviced apartments, and institutions nationwide across Ghana, Doxa Essentials supplies curated hotel guest amenities, bathroom consumables, and disposable hospitality essentials.',
     keyMetricLabel: 'Clientele Focus',
     keyMetricValue: 'Hotels · Resorts · Institutions',
     capabilities: [
       'Complete room and bath guest amenity kits including soaps, lotions, dental kits, and dispensers',
       'Institutional hospitality consumables, paper products, and disposable guest-room essentials',
-      'Consistent bulk fulfillment schedules tailored to boutique hotels and executive residences in Accra',
+      'Consistent bulk fulfillment schedules tailored to boutique hotels, resorts, and executive residences across Ghana',
       'Quality-assured home, bathroom, and guest-care items elevating Ghanaian hospitality standards',
     ],
   },
@@ -482,9 +482,9 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     title: 'Solar Packhouse Grading & Digital Batch Weighing',
     category: 'Harvest & Processing',
     activityDate: 'July 2026',
-    location: 'Cake Farms Packhouse → Accra',
+    location: 'Cake Farms Packhouses · Nationwide Dispatch',
     caption:
-      'Harvested pineapples undergo crown inspection, digital weight grading on stainless tables, and ventilated Grade-A crate packing powered by off-grid solar inverters prior to Eulogia Logistics dispatch.',
+      'Harvested pineapples undergo crown inspection, digital weight grading on stainless tables, and ventilated Grade-A crate packing powered by off-grid solar inverters prior to Eulogia Logistics nationwide & export dispatch.',
     photoUrl: '/src/assets/images/natural_agona_packhouse_grading_1797056589288.jpg',
     sortOrder: 7,
   },
@@ -587,7 +587,7 @@ export const CORE_VALUES = [
   {
     title: 'Growth',
     description:
-      'Pursuing measured expansion from our multi-site pineapple and crop estates to Greater Accra trade hubs.',
+      'Pursuing measured nationwide expansion across our pineapple and crop estates, logistics corridors, and commercial trade hubs in Ghana.',
   },
   {
     title: 'Quality',

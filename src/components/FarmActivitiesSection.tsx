@@ -97,7 +97,7 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
             <p className="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">
               Live field documentation across our multi-site pineapple and diversified crop
               production, partner out-grower blocks, ventilated bio-secure livestock housing,
-              agro-processing, agro-marketing, and scheduled farm-to-Accra export harvests.
+              agro-processing, agro-marketing, and scheduled nationwide &amp; export harvests.
             </p>
           </div>
         </div>

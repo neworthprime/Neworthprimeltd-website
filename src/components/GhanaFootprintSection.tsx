@@ -18,7 +18,7 @@ export function GhanaFootprintSection({ siteSettings }: GhanaFootprintSectionPro
             <div className="flex items-center gap-3 text-[#D4AA54] mb-3">
               <AdinkraSeal className="w-6 h-6" />
               <span className="text-xs font-mono tracking-wider">
-                GHANAIAN REGIONAL FOOTPRINT
+                NATIONWIDE GHANA FOOTPRINT
               </span>
             </div>
             <h2

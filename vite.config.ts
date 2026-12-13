@@ -64,7 +64,7 @@ function downlevelModernCss(code: string): string {
     /oklab\(\s*([^\s/]+)\s+([^\s/]+)\s+([^\s/)]+)(?:\s*\/\s*([^)]+))?\s*\)/g,
     (_full, l, a, b, alpha) => oklabToRgba(l, a, b, alpha)
   );
-  out = out.replace(/\s+in\s+oklab\b/g, '');
+  out = out.replace(/color-mix\(\s*in\s+oklab\s*,/g, 'color-mix(in srgb,');
   return out;
 }
 
@@ -87,8 +87,12 @@ export default defineConfig(() => {
         },
         generateBundle(_options, bundle) {
           for (const chunk of Object.values(bundle)) {
-            if (chunk.type === 'asset' && chunk.fileName.endsWith('.css') && typeof chunk.source === 'string') {
-              chunk.source = downlevelModernCss(chunk.source);
+            if (chunk.type === 'asset' && chunk.fileName.endsWith('.css')) {
+              const rawCss =
+                typeof chunk.source === 'string'
+                  ? chunk.source
+                  : Buffer.from(chunk.source).toString('utf8');
+              chunk.source = downlevelModernCss(rawCss);
             }
           }
         },
@@ -103,8 +107,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -114,7 +118,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     build: {

@@ -124,7 +124,7 @@ export function ContactFooterSection({
               </h2>
               <p className="text-base text-stone-700 leading-relaxed mb-8">
                 Reach our team directly by phone, WhatsApp, or enquiry form for crop production,
-                out-growing, agro-processing, agro-marketing, livestock supply, Accra–Tema
+                out-growing, agro-processing, agro-marketing, livestock supply, nationwide
                 logistics, exportation, wholesale trading, or hotel amenity contracts.
               </p>
 
@@ -184,7 +184,7 @@ export function ContactFooterSection({
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#B58938] shrink-0 mt-1" />
                   <div>
-                    <p className="text-xs text-stone-500">Greater Accra Head Office</p>
+                    <p className="text-xs text-stone-500">Corporate Head Office</p>
                     <p className="font-medium text-[#080D1B]">{siteSettings.registeredAddress}</p>
                     <p className="font-mono text-xs text-stone-500 mt-0.5 tabular-nums">
                       {siteSettings.postalAddress}
@@ -429,7 +429,7 @@ export function ContactFooterSection({
                 {siteSettings.postalAddress}
               </p>
               <p className="text-stone-300 pt-1">
-                Farm Operations: Multiple Farming Estates across Ghana
+                Operations: Nationwide Multi-Site Estates, Logistics &amp; Trade across Ghana
               </p>
               <p className="font-mono text-xs text-stone-200 pt-1 tabular-nums break-words">
                 {siteSettings.primaryPhoneDisplay} · {siteSettings.secondaryPhoneDisplay} ·{' '}
@@ -442,7 +442,7 @@ export function ContactFooterSection({
             <p>
               © {new Date().getFullYear()} {siteSettings.companyName}. All rights reserved.
             </p>
-            <span>Greater Accra &amp; Regional Operations, Republic of Ghana</span>
+            <span>Nationwide Operations · Republic of Ghana</span>
           </div>
         </div>
       </footer>

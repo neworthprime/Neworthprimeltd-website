@@ -30,8 +30,8 @@ export function HeroSection({
       label: siteSettings.estateAcreageDesc,
     },
     {
-      value: 'Multi-Site',
-      label: 'Regional Farm Operations & Greater Accra Trade & Export',
+      value: 'Nationwide',
+      label: 'Multi-Site Operations, Trade & Export Across Ghana',
     },
     {
       value: siteSettings.registrationNo,
@@ -51,7 +51,7 @@ export function HeroSection({
               alt="Jubilee House and landscaped Accra grounds with the Ghanaian national flag in natural daylight"
               className="absolute inset-0 w-full h-full object-cover object-center"
               fallbackTitle={siteSettings.companyName}
-              fallbackSubtitle="Greater Accra &amp; Multi-Site Ghana Operations"
+              fallbackSubtitle="Nationwide Operations · Republic of Ghana"
             />
             <div
               className="absolute inset-0 hero-scrim pointer-events-none"
@@ -74,7 +74,7 @@ export function HeroSection({
                     {siteSettings.shortName}
                   </p>
                   <p className="text-xs text-[#D4AA54] font-medium tracking-wide mt-0.5">
-                    Headquarters: Accra · Republic of Ghana
+                    Headquarters: Accra · Nationwide Ghana Operations
                   </p>
                 </div>
               </div>
