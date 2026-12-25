@@ -81,6 +81,7 @@ export default function App() {
           siteSettings={siteSettings}
           divisions={divisions}
           selectedDivision={selectedDivision}
+          onSelectDivision={handleHeroDivisionSelect}
         />
       </main>
     </div>

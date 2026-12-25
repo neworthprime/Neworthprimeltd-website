@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -74,6 +74,27 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
     const nextIdx = (selectedIndex + delta + filteredPosts.length) % filteredPosts.length;
     setSelectedPost(filteredPosts[nextIdx]);
   };
+
+  useEffect(() => {
+    if (!selectedPost) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedPost(null);
+      } else if (event.key === 'ArrowLeft' && filteredPosts.length > 1) {
+        const idx = filteredPosts.findIndex((p) => p.id === selectedPost.id);
+        if (idx >= 0) {
+          setSelectedPost(filteredPosts[(idx - 1 + filteredPosts.length) % filteredPosts.length]);
+        }
+      } else if (event.key === 'ArrowRight' && filteredPosts.length > 1) {
+        const idx = filteredPosts.findIndex((p) => p.id === selectedPost.id);
+        if (idx >= 0) {
+          setSelectedPost(filteredPosts[(idx + 1) % filteredPosts.length]);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPost, filteredPosts]);
 
   return (
     <section
@@ -286,6 +307,11 @@ export function FarmActivitiesSection({ posts }: FarmActivitiesSectionProps) {
           role="dialog"
           aria-modal="true"
           aria-label={selectedPost.title}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setSelectedPost(null);
+            }
+          }}
         >
           <div className="bg-white rounded-xl max-w-3xl w-full max-h-[92vh] overflow-y-auto border border-stone-300 shadow-2xl">
             <div className="relative aspect-[4/3] max-h-[58vh] bg-[#080D1B]">

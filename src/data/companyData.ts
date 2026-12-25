@@ -216,7 +216,9 @@ const LEGACY_IMAGE_UPGRADE_MAP: Record<string, string> = {
   '/src/assets/images/cake_farms_pineapple_agona_1796527657180.jpg':
     '/src/assets/images/real_cake_farms_agona_livestock_1796623839300.jpg',
   '/src/assets/images/modern_farms_drip_irrigation_1796624962074.jpg':
-    '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
+    '/src/assets/images/cake_farms_pineapple_beautified_1798210213705.jpg',
+  '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg':
+    '/src/assets/images/cake_farms_pineapple_beautified_1798210213705.jpg',
   '/src/assets/images/eulogia_logistics_tema_corridor_1796527657772.jpg':
     '/src/assets/images/eulogia_container_small_logo_1796670842770.jpg',
   '/src/assets/images/real_eulogia_tema_freight_1796623840169.jpg':
@@ -319,9 +321,9 @@ export const DEFAULT_DIVISIONS: DivisionItem[] = [
     region: 'Across Ghana',
     tagline: 'Cultivating Growth. Processing Value. Delivering Quality.',
     logo: '/assets/aistudio/file_00000000c7dc71fd9afe784b57bf1841_341e5562.png',
-    photo: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
+    photo: '/src/assets/images/cake_farms_pineapple_beautified_1798210213705.jpg',
     photoAlt:
-      'Expansive commercial pineapple plantation in Ghana showing uniform mulched rows and Ghanaian farm workers tending the crop',
+      'Expansive commercial pineapple farm in Ghana showing long uniform rows of young pineapple plants across reddish-brown soil beneath sunlit clouds',
     summary:
       'Operating across fertile agricultural belts nationwide in Ghana, Cake Farms integrates expansive pineapple and diversified crop production across multiple farm locations with an active out-grower farming network, bio-secure livestock housing, value-added agro-processing, agro-marketing, and export-ready sourcing.',
     keyMetricLabel: 'Modernized Estate & Scope',
@@ -419,7 +421,7 @@ export const DEFAULT_FARM_ACTIVITIES: FarmActivityPost[] = [
     location: 'Cake Farms · Production Estates',
     caption:
       'Polyethylene moisture-retention mulching paired with solar-pumped drip fertigation laterals across our expansive commercial Sugar Loaf and MD2 pineapple fields for year-round fruiting consistency and reduced water loss.',
-    photoUrl: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
+    photoUrl: '/src/assets/images/cake_farms_pineapple_beautified_1798210213705.jpg',
     sortOrder: 1,
   },
   {
@@ -613,7 +615,7 @@ export const AVAILABLE_ASSET_PRESETS = [
   },
   {
     label: 'Cake Farms Commercial Pineapple Plantation',
-    url: '/src/assets/images/ghana_large_pineapple_plantation_1796700723290.jpg',
+    url: '/src/assets/images/cake_farms_pineapple_beautified_1798210213705.jpg',
   },
   {
     label: 'Cake Farms Mechanized Tractor Bed Forming',

@@ -1,4 +1,9 @@
+import { useId } from 'react';
+
 export function KenteAccentStrip({ className = '' }: { className?: string }) {
+  const rawId = useId();
+  const patternId = `kente-weave-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
   return (
     <div className={`w-full overflow-hidden select-none ${className}`} aria-hidden="true">
       <svg
@@ -8,7 +13,7 @@ export function KenteAccentStrip({ className = '' }: { className?: string }) {
       >
         <defs>
           <pattern
-            id="kente-weave-pattern"
+            id={patternId}
             x="0"
             y="0"
             width="120"
@@ -23,7 +28,7 @@ export function KenteAccentStrip({ className = '' }: { className?: string }) {
             <line x1="0" y1="5" x2="120" y2="5" stroke="#FAF9F6" strokeOpacity="0.25" strokeWidth="1" />
           </pattern>
         </defs>
-        <rect x="0" y="0" width="1200" height="10" fill="url(#kente-weave-pattern)" />
+        <rect x="0" y="0" width="1200" height="10" fill={`url(#${patternId})`} />
       </svg>
     </div>
   );

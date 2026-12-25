@@ -38,6 +38,41 @@ function oklabToRgba(LStr: string, aStr: string, bStr: string, alphaStr?: string
   return `rgb(${r}, ${g}, ${bl})`;
 }
 
+const COLOR_TOKEN_RGB: Record<string, [number, number, number]> = {
+  '--color-white': [255, 255, 255],
+  '--color-black': [0, 0, 0],
+  '--color-stone-100': [245, 245, 244],
+  '--color-stone-200': [231, 229, 228],
+  '--color-stone-300': [214, 211, 209],
+  '--color-stone-400': [168, 162, 158],
+  '--color-stone-500': [120, 113, 108],
+  '--color-stone-600': [87, 83, 78],
+  '--color-stone-700': [68, 64, 60],
+  '--color-stone-800': [41, 37, 36],
+  '--color-obsidian': [8, 13, 27],
+  '--color-sovereign-gold': [181, 137, 56],
+  '--color-sovereign-gold-light': [212, 170, 84],
+  '--color-kente-forest': [27, 67, 50],
+};
+
+function resolveColorToRgb(token: string): [number, number, number] | null {
+  const trimmed = token.trim();
+  const varMatch = trimmed.match(/^var\((--[a-zA-Z0-9-]+)\)$/);
+  if (varMatch && COLOR_TOKEN_RGB[varMatch[1]]) {
+    return COLOR_TOKEN_RGB[varMatch[1]];
+  }
+  const hexMatch = trimmed.match(/^#([0-9a-fA-F]{6})$/);
+  if (hexMatch) {
+    const hex = hexMatch[1];
+    return [
+      parseInt(hex.slice(0, 2), 16),
+      parseInt(hex.slice(2, 4), 16),
+      parseInt(hex.slice(4, 6), 16),
+    ];
+  }
+  return null;
+}
+
 function downlevelModernCss(code: string): string {
   let out = code.replace(/@layer\s+[a-zA-Z0-9_-]+\s*;/g, '');
   const layerPattern = /@layer\s+[^{]+\{/g;
@@ -65,6 +100,15 @@ function downlevelModernCss(code: string): string {
     (_full, l, a, b, alpha) => oklabToRgba(l, a, b, alpha)
   );
   out = out.replace(/color-mix\(\s*in\s+oklab\s*,/g, 'color-mix(in srgb,');
+  out = out.replace(
+    /([a-z-]+)\s*:\s*color-mix\(\s*in\s+srgb\s*,\s*([^,]+?)\s+([0-9.]+)%\s*,\s*transparent\s*\)\s*;/g,
+    (full, prop: string, colorExpr: string, pctStr: string) => {
+      const rgb = resolveColorToRgb(colorExpr);
+      if (!rgb) return full;
+      const alpha = Number((parseFloat(pctStr) / 100).toFixed(3));
+      return `${prop}: rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha}); ${full}`;
+    }
+  );
   return out;
 }
 

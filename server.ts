@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
+import type { NextFunction, Request, Response } from 'express';
 import {
   DEFAULT_DIVISIONS,
   DEFAULT_FARM_ACTIVITIES,
@@ -89,6 +89,28 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '256kb' }));
 
+  app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+    if (
+      err &&
+      typeof err === 'object' &&
+      'type' in err &&
+      (err as { type?: string }).type === 'entity.parse.failed'
+    ) {
+      res.status(400).json({ error: 'Invalid JSON payload.' });
+      return;
+    }
+    if (
+      err &&
+      typeof err === 'object' &&
+      'type' in err &&
+      (err as { type?: string }).type === 'entity.too.large'
+    ) {
+      res.status(413).json({ error: 'Request payload is too large.' });
+      return;
+    }
+    next(err);
+  });
+
   loadStore();
 
   // --- Public Site Content & Enquiries ---
@@ -110,19 +132,26 @@ async function startServer() {
       return;
     }
 
-    const body = req.body as Record<string, unknown>;
-    const name = typeof body?.name === 'string' ? body.name.trim() : '';
-    const organization = typeof body?.organization === 'string' ? body.organization.trim() : '';
-    const contact = typeof body?.contact === 'string' ? body.contact.trim() : '';
+    const body =
+      req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+        ? (req.body as Record<string, unknown>)
+        : {};
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const organization = typeof body.organization === 'string' ? body.organization.trim() : '';
+    const contact = typeof body.contact === 'string' ? body.contact.trim() : '';
     const division =
-      typeof body?.division === 'string' ? body.division.trim() : 'General Corporate Enquiry';
-    const message = typeof body?.message === 'string' ? body.message.trim() : '';
+      typeof body.division === 'string' && body.division.trim()
+        ? body.division.trim()
+        : 'General Corporate Enquiry';
+    const message = typeof body.message === 'string' ? body.message.trim() : '';
 
     if (name.length < 2 || name.length > 120) {
       res.status(400).json({ error: 'Please provide your full name.' });
       return;
     }
-    if (contact.length < 5 || contact.length > 140) {
+    const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const looksLikePhone = /^[+\d\s()-]{7,20}$/.test(contact);
+    if ((!looksLikeEmail && !looksLikePhone) || contact.length > 140) {
       res.status(400).json({ error: 'Please provide a valid phone number or email address.' });
       return;
     }
@@ -153,8 +182,13 @@ async function startServer() {
     res.status(201).json({ ok: true, id: record.id });
   });
 
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
   // --- Vite Dev Middleware or Static Production Build ---
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -168,8 +202,12 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`Neworth Prime Limited server listening on http://0.0.0.0:${PORT}`);
+  });
+  server.on('error', (error) => {
+    console.error('Server failed to start:', error);
+    process.exitCode = 1;
   });
 }
 

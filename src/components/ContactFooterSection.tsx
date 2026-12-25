@@ -16,12 +16,14 @@ interface ContactFooterSectionProps {
   siteSettings: SiteSettingsData;
   divisions: DivisionItem[];
   selectedDivision: string;
+  onSelectDivision?: (divisionId: string) => void;
 }
 
 export function ContactFooterSection({
   siteSettings,
   divisions,
   selectedDivision,
+  onSelectDivision,
 }: ContactFooterSectionProps) {
   const [name, setName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -410,6 +412,12 @@ export function ContactFooterSection({
                   <li key={d.id}>
                     <a
                       href="#divisions"
+                      onClick={(e) => {
+                        if (onSelectDivision) {
+                          e.preventDefault();
+                          onSelectDivision(d.id);
+                        }
+                      }}
                       className="text-stone-300 hover:text-white transition-colors"
                     >
                       {d.name}
