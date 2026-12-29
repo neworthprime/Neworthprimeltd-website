@@ -1,6 +1,6 @@
 {
   "name": "Neworth Prime Limited",
-  "description": "Diversified Ghanaian enterprise operating nationwide across Cake Farms (crop production, out-growing, livestock, agro-processing, agro-marketing), Eulogia Transport & Logistics, Doxa Prime Stores, Doxa Essentials, and exportation.",
+  "description": "Diversified Ghanaian enterprise operating nationwide across Cake Farms (crop production, out-growing, livestock, agro-processing, agro-marketing), Eulogia Transport & Logistics, Doxa Prime Merchant (general goods trading, import/export, hospitality supply & unified accounting), and exportation.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

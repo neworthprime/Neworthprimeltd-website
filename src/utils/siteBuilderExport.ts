@@ -585,7 +585,7 @@ export function generateSiteBuilderCode(
 
         <div style="padding-top:16px;border-top:1px solid #e7e5e4;font-size:14px;color:#44403c;">
           <p style="margin:0 0 6px;"><strong>Email:</strong> <a href="mailto:${escapeHtml(settings.email)}">${escapeHtml(settings.email)}</a></p>
-          <p class="np-mono" style="margin:0 0 8px;font-size:12px;color:#57534e;">cakefarms@neworthprimeltd.com · logistics@neworthprimeltd.com · stores@neworthprimeltd.com · essentials@neworthprimeltd.com</p>
+          <p class="np-mono" style="margin:0 0 8px;font-size:12px;color:#57534e;">cakefarms@neworthprimeltd.com · logistics@neworthprimeltd.com · merchant@neworthprimeltd.com</p>
           <p style="margin:0;"><strong>Head Office:</strong> ${escapeHtml(settings.registeredAddress)}</p>
         </div>
       </div>

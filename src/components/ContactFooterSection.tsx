@@ -179,7 +179,7 @@ export function ContactFooterSection({
                     </a>
                     <p className="font-mono text-xs text-stone-600 mt-1 leading-relaxed break-words">
                       cakefarms@neworthprimeltd.com · logistics@neworthprimeltd.com ·
-                      stores@neworthprimeltd.com · essentials@neworthprimeltd.com
+                      merchant@neworthprimeltd.com
                     </p>
                   </div>
                 </div>
